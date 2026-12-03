@@ -46,7 +46,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 </style>
 <header class="band hero">
 <div class="wrap">
-<h1>Día 1: regiones anatómicas, esqueleto y sistema cardiovascular</h1>
+<h1>Regiones anatómicas, esqueleto y sistema cardiovascular</h1>
 <p class="sub">Módulo 2, Parte I · páginas 3–17 de los apuntes. Pulsa cada término y míralo sobre el perro.</p>
 <div class="terms" id="terms"></div>
 <div class="lam">
@@ -67,8 +67,10 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 <line x1="414" y1="292" x2="452" y2="292" stroke="var(--mute)" stroke-dasharray="3 3"/>
 <text x="258" y="296" font-size="13" fill="var(--mute)">carpo</text>
 <text x="408" y="296" font-size="13" fill="var(--mute)" text-anchor="end">tarso</text>
-<g data-t="proximal"><rect class="r" x="217" y="225" width="32" height="66" rx="4" fill="none" stroke-width="3"/></g>
-<g data-t="distal"><rect class="r" x="217" y="293" width="32" height="59" rx="4" fill="none" stroke-width="3"/></g>
+<g data-t="proximal"><rect class="r" x="217" y="225" width="32" height="66" rx="4" fill="none" stroke-width="3"/><rect class="r" x="417" y="225" width="32" height="66" rx="4" fill="none" stroke-width="3"/></g>
+<g data-t="distal"><rect class="r" x="217" y="293" width="32" height="59" rx="4" fill="none" stroke-width="3"/><rect class="r" x="417" y="293" width="32" height="59" rx="4" fill="none" stroke-width="3"/></g>
+<g data-t="cranealpata"><line class="r" x1="215" y1="242" x2="215" y2="287" stroke-width="5"/><line class="r" x1="415" y1="242" x2="415" y2="287" stroke-width="5"/></g>
+<g data-t="caudalpata"><line class="r" x1="251" y1="242" x2="251" y2="287" stroke-width="5"/><line class="r" x1="451" y1="242" x2="451" y2="287" stroke-width="5"/></g>
 <g data-t="dorsalpata"><line class="r" x1="215" y1="297" x2="215" y2="348" stroke-width="5"/><line class="r" x1="415" y1="297" x2="415" y2="348" stroke-width="5"/></g>
 <g data-t="palmar"><line class="r" x1="251" y1="297" x2="251" y2="348" stroke-width="5"/></g>
 <g data-t="plantar"><line class="r" x1="451" y1="297" x2="451" y2="348" stroke-width="5"/></g>
@@ -273,20 +275,6 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 <div id="quiz"></div>
 </div></section>
 
-<section class="band" id="plan"><div class="wrap">
-<h2>Cómo repartir las 3–4 horas de hoy</h2>
-<table class="stack">
-<thead><tr><th>Bloque</th><th>Tiempo</th><th>Qué hacer</th></tr></thead>
-<tbody>
-<tr><td>Términos de posición</td><td>45 min</td><td>Practica con el perro de arriba. Luego dibuja un perro de memoria y escribe todos los términos hasta que salga sin mirar.</td></tr>
-<tr><td>Esqueleto y corazón</td><td>45 min</td><td>Memoriza 7‑13‑7‑3 y dibuja de memoria el recorrido de la sangre.</td></tr>
-<tr><td>Descanso</td><td>10–15 min</td><td>Levántate de la mesa.</td></tr>
-<tr><td>Patologías</td><td>60 min</td><td>Haz una ficha de cada una: qué es, a quién afecta, diagnóstico y tratamiento.</td></tr>
-<tr><td>Test</td><td>20 min</td><td>Repite el test hasta acertar las 10.</td></tr>
-</tbody></table>
-<p style="margin-top:16px"><b>Mañana, antes del día 2:</b> 10 minutos recordando sin mirar la secuencia 7‑13‑7‑3, el recorrido de la sangre y las razas de cada patología.</p>
-<p class="mute" style="font-size:14px">Contenido basado en los Apuntes del Módulo 2, Parte I (ATV), páginas 3–17.</p>
-</div></section>
 
 <script>
 {
@@ -298,8 +286,10 @@ caudal:["Caudal","Más cerca de la cola. Dentro de la cabeza, también es lo que
 rostral:["Rostral","Solo para estructuras de la cabeza: más cerca del hocico. Fuera de la cabeza se dice craneal."],
 medial:["Medial","Más cerca del plano medio (sagital), la línea discontinua que divide al animal en mitad derecha e izquierda."],
 lateral:["Lateral","Más cerca del flanco, alejándose del plano medio. Su opuesto es medial."],
-proximal:["Proximal","En la extremidad, más cerca de la unión con el cuerpo. Por encima del carpo o tarso, delante es craneal y detrás caudal."],
-distal:["Distal","En la extremidad, más lejos de la unión con el cuerpo. Su opuesto es proximal."],
+proximal:["Proximal","En la extremidad, más cerca de la unión con el cuerpo. Su opuesto es distal. Se usa igual en las cuatro patas."],
+distal:["Distal","En la extremidad, más lejos de la unión con el cuerpo. Su opuesto es proximal. Se usa igual en las cuatro patas."],
+cranealpata:["Craneal (en la pata)","Por encima del carpo o del tarso, la cara de delante de la pata se llama craneal, en las dos extremidades."],
+caudalpata:["Caudal (en la pata)","Por encima del carpo o del tarso, la cara de detrás de la pata se llama caudal, en las dos extremidades."],
 dorsalpata:["Dorsal (en la pata)","Por debajo del carpo o del tarso, la cara de delante de la pata se llama dorsal, en las dos extremidades."],
 palmar:["Palmar","Por debajo del carpo, la cara de detrás de la pata delantera. Piensa en la palma de la mano."],
 plantar:["Plantar","Por debajo del tarso, la cara de detrás de la pata trasera. Piensa en la planta del pie."]};
