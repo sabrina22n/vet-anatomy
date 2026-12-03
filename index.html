@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Día 1: anatomía básica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico y claro, como una lámina de anatomía de aula
+   IDEA: una lámina didáctica de veterinaria que se puede tocar
+   PICTURE: el perro de perfil con flechas de posición, grande y operable
+   COLOUR and TYPE: tinta azul profunda, sangre venosa azul y arterial roja, acento coral; Manrope + Inter
+   LAYOUT: banda superior con el perro, secciones en una columna con tablas y esquemas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1720);--soft:light-dark(#f1f5f9,#16222e);--ink:light-dark(#10202e,#e6edf3);--mute:light-dark(#4a5a69,#9fb0bf);--line:light-dark(#d7dfe7,#2a3a4a);--deep:light-dark(#123c69,#0b2744);--on-deep:#eef4fb;--acc:light-dark(#d9480f,#ff7a45);--ven:light-dark(#2563a8,#6aa7e8);--art:light-dark(#b42318,#f07167);--venbg:light-dark(#e3eefa,#13304d);--artbg:light-dark(#fbe7e5,#4a1a17);--dog:light-dark(#d9dee4,#3a4a5a);--dogl:light-dark(#9aa7b4,#6b7d8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:19px;font-weight:700}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+p{max-width:68ch}.mute{color:var(--mute)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Manrope;font-weight:700}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:var(--on-deep)}
+.hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;margin-bottom:.3em}
+.hero .sub{color:#c4d4e6;margin:0 0 20px}
+.lam{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.lam svg{width:100%;height:auto;background:var(--bg);border-radius:14px;display:block}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.terms button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #4d6f95;background:transparent;color:var(--on-deep);font-size:14px}
+.terms button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.def{background:#0a2440;border-radius:12px;padding:16px 18px;min-height:120px}
+.def b{font-family:Manrope;font-size:22px;display:block;margin-bottom:4px}
+.pairs{margin-top:16px;font-size:14.5px;color:#c4d4e6}.pairs li{margin-bottom:4px}
+@media(max-width:820px){.lam{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+<div class="wrap">
+<h1>Día 1: regiones anatómicas, esqueleto y sistema cardiovascular</h1>
+<p class="sub">Módulo 2, Parte I · páginas 3–17 de los apuntes. Pulsa cada término y míralo sobre el perro.</p>
+<div class="terms" id="terms"></div>
+<div class="lam">
+<svg id="dog" viewBox="0 0 680 400" role="img" aria-label="Perro de perfil con los términos de posición">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g fill="var(--dog)" stroke="var(--dogl)" stroke-width="1">
+<path d="M455 175 Q500 150 515 110" fill="none" stroke="var(--dog)" stroke-width="11" stroke-linecap="round"/>
+<rect x="150" y="118" width="80" height="50" rx="10"/>
+<rect x="200" y="150" width="260" height="90" rx="40"/>
+<circle cx="150" cy="120" r="36"/>
+<rect x="88" y="116" width="50" height="24" rx="8"/>
+<path d="M140 92 L156 70 L166 96 Z"/>
+<rect x="220" y="225" width="26" height="125" rx="6"/>
+<rect x="420" y="225" width="26" height="125" rx="6"/>
+</g>
+<circle cx="132" cy="112" r="3.5" fill="var(--ink)"/>
+<line x1="214" y1="292" x2="252" y2="292" stroke="var(--mute)" stroke-dasharray="3 3"/>
+<line x1="414" y1="292" x2="452" y2="292" stroke="var(--mute)" stroke-dasharray="3 3"/>
+<text x="258" y="296" font-size="13" fill="var(--mute)">carpo</text>
+<text x="408" y="296" font-size="13" fill="var(--mute)" text-anchor="end">tarso</text>
+<g data-t="proximal"><rect class="r" x="217" y="225" width="32" height="66" rx="4" fill="none" stroke-width="3"/></g>
+<g data-t="distal"><rect class="r" x="217" y="293" width="32" height="59" rx="4" fill="none" stroke-width="3"/></g>
+<g data-t="dorsalpata"><line class="r" x1="215" y1="297" x2="215" y2="348" stroke-width="5"/><line class="r" x1="415" y1="297" x2="415" y2="348" stroke-width="5"/></g>
+<g data-t="palmar"><line class="r" x1="251" y1="297" x2="251" y2="348" stroke-width="5"/></g>
+<g data-t="plantar"><line class="r" x1="451" y1="297" x2="451" y2="348" stroke-width="5"/></g>
+<g data-t="dorsal"><line class="a" x1="330" y1="142" x2="330" y2="92" stroke-width="2.5" marker-end="url(#ah)"/><text x="340" y="102" font-size="14">Dorsal</text></g>
+<g data-t="ventral"><line class="a" x1="330" y1="248" x2="330" y2="298" stroke-width="2.5" marker-end="url(#ah)"/><text x="340" y="276" font-size="14">Ventral</text></g>
+<g data-t="craneal"><line class="a" x1="320" y1="50" x2="240" y2="50" stroke-width="2.5" marker-end="url(#ah)"/><text x="240" y="36" font-size="14">Craneal</text></g>
+<g data-t="caudal"><line class="a" x1="340" y1="50" x2="420" y2="50" stroke-width="2.5" marker-end="url(#ah)"/><text x="420" y="36" font-size="14" text-anchor="end">Caudal</text></g>
+<g data-t="rostral"><line class="a" x1="162" y1="64" x2="96" y2="64" stroke-width="2.5" marker-end="url(#ah)"/><text x="60" y="52" font-size="14">Rostral</text></g>
+<rect x="540" y="236" width="116" height="148" rx="10" fill="none" stroke="var(--line)"/>
+<text x="598" y="256" font-size="13" fill="var(--mute)" text-anchor="middle">Vista superior</text>
+<ellipse cx="598" cy="318" rx="20" ry="44" fill="var(--dog)" stroke="var(--dogl)"/>
+<circle cx="598" cy="268" r="10" fill="var(--dog)" stroke="var(--dogl)"/>
+<line x1="598" y1="262" x2="598" y2="376" stroke="var(--mute)" stroke-dasharray="4 3"/>
+<g data-t="medial"><line class="a" x1="648" y1="300" x2="603" y2="300" stroke-width="2.5" marker-end="url(#ah)"/></g>
+<g data-t="lateral"><line class="a" x1="593" y1="338" x2="548" y2="338" stroke-width="2.5" marker-end="url(#ah)"/></g>
+</svg>
+<div>
+<div class="def" id="def" aria-live="polite"></div>
+<ul class="pairs">
+<li>Los términos son siempre <b>relativos</b>: algo es "más dorsal que" otra cosa.</li>
+<li>Palmar = <b>palma</b> de la mano (pata delantera). Plantar = <b>planta</b> del pie (pata trasera).</li>
+<li>Axial / abaxial: en los dedos, cerca o lejos del eje central.</li>
+<li>También se usan externo / interno y superficial / profundo.</li>
+</ul>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.nav .scroll{display:flex;gap:4px;max-width:1100px;margin:0 auto}
+.nav a{flex:none;padding:14px 12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{color:var(--acc)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Secciones"><div class="scroll">
+<a href="#terminos">Términos</a><a href="#esqueleto">Esqueleto</a><a href="#corazon">Corazón</a><a href="#vasos">Vasos y sangre</a><a href="#patologias">Patologías</a><a href="#test">Test</a><a href="#plan">Plan de la sesión</a>
+</div></nav>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{background:var(--soft);border-radius:14px;padding:18px 20px}
+.card ul{margin:0;padding-left:1.1em}.card li{margin-bottom:6px}
+.k{font-family:Manrope;font-weight:700}
+</style>
+<section class="band" id="terminos"><div class="wrap">
+<h2>Los términos de posición van por parejas de opuestos</h2>
+<div class="grid2">
+<div class="card"><h3>En el cuerpo</h3><ul>
+<li><span class="k">Dorsal / ventral:</span> hacia el lomo / hacia el vientre.</li>
+<li><span class="k">Craneal / caudal:</span> hacia la cabeza / hacia la cola.</li>
+<li><span class="k">Rostral:</span> solo dentro de la cabeza, hacia el hocico. Lo que se aleja del hocico es caudal.</li>
+<li><span class="k">Medial / lateral:</span> hacia el plano medio (sagital) / hacia el flanco. Un plano paralelo al medio es parasagital o paramediano.</li>
+</ul></div>
+<div class="card"><h3>En las extremidades</h3><ul>
+<li><span class="k">Proximal / distal:</span> cerca / lejos de la unión con el cuerpo.</li>
+<li><span class="k">Por encima del carpo o tarso:</span> delante es craneal, detrás es caudal.</li>
+<li><span class="k">Por debajo del carpo o tarso:</span> delante es dorsal; detrás es palmar (pata anterior) o plantar (pata posterior).</li>
+<li><span class="k">Axial / abaxial:</span> en los dedos, cerca / lejos del eje.</li>
+</ul></div>
+</div>
+<p class="mute" style="margin-top:16px">Para comprobarlo: el ojo es caudal respecto a la nariz (más lejos del hocico dentro de la cabeza). La almohadilla de la pata trasera está en la cara plantar y distal.</p>
+</div></section>
+
+<style>
+.spine{display:flex;gap:6px;margin:18px 0 22px;flex-wrap:wrap}
+.vt{display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:10px;padding:12px 8px;min-height:84px;text-align:center}
+.vt b{font-family:Manrope;font-size:28px;line-height:1}.vt span{font-size:13px}
+.num{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.num div{background:var(--soft);border-radius:12px;padding:14px 18px}.num b{font-family:Manrope;font-size:30px;display:block}
+</style>
+<section class="band" id="esqueleto" style="background:var(--soft)"><div class="wrap">
+<h2>Columna del perro: 7, 13, 7, 3 y la cola</h2>
+<div class="num">
+<div><b>244</b>huesos en el gato (aprox.)</div>
+<div><b>279–282</b>huesos en el perro</div>
+<div><b>48–52</b>vértebras en el perro</div>
+</div>
+<p class="mute">La variación se debe a las vértebras de la cola (coccígeas o caudales).</p>
+<div class="spine">
+<div class="vt" style="flex:7;background:var(--venbg);color:var(--ven)"><b>7</b><span>Cervicales</span></div>
+<div class="vt" style="flex:13;background:var(--deep);color:var(--on-deep)"><b>13</b><span>Torácicas</span></div>
+<div class="vt" style="flex:7;background:var(--venbg);color:var(--ven)"><b>7</b><span>Lumbares</span></div>
+<div class="vt" style="flex:4;background:var(--artbg);color:var(--art)"><b>3</b><span>Sacras</span></div>
+<div class="vt" style="flex:6;border:2px dashed var(--line);color:var(--mute)"><b>?</b><span>Caudales</span></div>
+</div>
+<table class="stack">
+<thead><tr><th>Región</th><th>Número</th><th>Qué forma</th></tr></thead>
+<tbody>
+<tr><td>Cervicales</td><td>7</td><td>Base ósea del cuello</td></tr>
+<tr><td>Torácicas</td><td>13</td><td>Se articulan con las costillas (13 pares)</td></tr>
+<tr><td>Lumbares</td><td>7</td><td>Base esquelética del lomo</td></tr>
+<tr><td>Sacras</td><td>3 fusionadas</td><td>Forman la pelvis junto con los coxales</td></tr>
+<tr><td>Caudales o coccígeas</td><td>Variable</td><td>Estructura ósea de la cola</td></tr>
+</tbody></table>
+<p style="margin-top:14px"><b>Truco:</b> cuello y lomo tienen las mismas, 7 cada uno, con las 13 torácicas en medio.</p>
+</div></section>
+
+<style>
+.heart{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.heart svg{width:100%;height:auto}
+.heart text{font-family:Inter,sans-serif}
+.rule{border-left:4px solid var(--acc);padding:10px 16px;background:var(--soft);margin:14px 0}
+@media(max-width:820px){.heart{grid-template-columns:1fr}}
+</style>
+<section class="band" id="corazon"><div class="wrap">
+<h2>El corazón: cuatro cámaras y dos circuitos</h2>
+<div class="heart">
+<svg viewBox="0 0 680 540" role="img" aria-label="Recorrido de la sangre por el corazón">
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g font-size="17" font-weight="600" text-anchor="middle" dominant-baseline="central">
+<rect x="240" y="30" width="200" height="48" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="340" y="54" fill="var(--ink)">Cuerpo</text>
+<rect x="240" y="430" width="200" height="48" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="340" y="454" fill="var(--ink)">Pulmones</text>
+<g fill="var(--venbg)" stroke="var(--ven)">
+<rect x="70" y="110" width="210" height="48" rx="8"/><rect x="70" y="190" width="210" height="48" rx="8"/><rect x="70" y="270" width="210" height="48" rx="8"/><rect x="70" y="350" width="210" height="48" rx="8"/></g>
+<g fill="var(--ven)" stroke="none"><text x="175" y="134">Venas cavas</text><text x="175" y="214">Aurícula derecha</text><text x="175" y="294">Ventrículo derecho</text><text x="175" y="374">Arteria pulmonar</text></g>
+<g fill="var(--artbg)" stroke="var(--art)">
+<rect x="400" y="110" width="210" height="48" rx="8"/><rect x="400" y="190" width="210" height="48" rx="8"/><rect x="400" y="270" width="210" height="48" rx="8"/><rect x="400" y="350" width="210" height="48" rx="8"/></g>
+<g fill="var(--art)" stroke="none"><text x="505" y="134">Aorta</text><text x="505" y="214">Ventrículo izquierdo</text><text x="505" y="294">Aurícula izquierda</text><text x="505" y="374">Venas pulmonares</text></g>
+</g>
+<g fill="none" stroke="var(--mute)" stroke-width="1.6">
+<path d="M240 54 L175 54 L175 106" marker-end="url(#ah2)"/>
+<line x1="175" y1="158" x2="175" y2="186" marker-end="url(#ah2)"/>
+<line x1="175" y1="238" x2="175" y2="266" marker-end="url(#ah2)"/>
+<line x1="175" y1="318" x2="175" y2="346" marker-end="url(#ah2)"/>
+<path d="M175 398 L175 454 L236 454" marker-end="url(#ah2)"/>
+<path d="M440 454 L505 454 L505 402" marker-end="url(#ah2)"/>
+<line x1="505" y1="350" x2="505" y2="322" marker-end="url(#ah2)"/>
+<line x1="505" y1="270" x2="505" y2="242" marker-end="url(#ah2)"/>
+<line x1="505" y1="190" x2="505" y2="162" marker-end="url(#ah2)"/>
+<path d="M505 110 L505 54 L444 54" marker-end="url(#ah2)"/>
+</g>
+<text x="165" y="257" font-size="15" fill="var(--acc)" text-anchor="end" font-weight="600">Tricúspide</text>
+<text x="515" y="257" font-size="15" fill="var(--acc)" font-weight="600">Mitral</text>
+<rect x="150" y="504" width="16" height="16" rx="3" fill="var(--venbg)" stroke="var(--ven)"/><text x="174" y="517" font-size="15" fill="var(--ink)">Sangre desoxigenada</text>
+<rect x="380" y="504" width="16" height="16" rx="3" fill="var(--artbg)" stroke="var(--art)"/><text x="404" y="517" font-size="15" fill="var(--ink)">Sangre oxigenada</text>
+</svg>
+<div>
+<p>El corazón es el órgano central del sistema cardiovascular. Bombea la sangre con su contracción rítmica, que marca su propio <b>sistema marcapasos</b>.</p>
+<p><b>Cuatro cámaras:</b> aurícula (atrio) derecha e izquierda arriba, ventrículo derecho e izquierdo abajo. Cada aurícula se comunica con su ventrículo por el agujero atrioventricular, donde está la válvula: <b>tricúspide a la derecha</b> y <b>mitral a la izquierda</b>.</p>
+<div class="rule"><b>Regla clave:</b> las arterias salen del corazón por los ventrículos; las venas llegan por las aurículas. Por eso la arteria pulmonar lleva sangre sin oxígeno: es arteria porque sale del corazón.</div>
+<h3>Funciones del sistema cardiovascular</h3>
+<ul><li>Transportar nutrientes y oxígeno a todas las células.</li><li>Recoger sustancias tóxicas y llevarlas a los órganos de excreción.</li><li>Servir de vía para las hormonas.</li><li>Participar en la defensa inmunitaria.</li><li>Mantener la homeostasis (equilibrio del medio interno).</li></ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="vasos" style="background:var(--soft)"><div class="wrap">
+<h2>Arterias, venas y la sangre</h2>
+<div class="grid2">
+<div class="card" style="background:var(--bg)"><h3>Arterias y venas</h3><ul>
+<li>Las <b>arterias</b> tienen una capa muscular más gruesa y más fibras elásticas, porque aguantan la presión que llega del corazón.</li>
+<li><b>Las arterias tienen pulso; las venas no.</b></li>
+<li>El corazón se ve en una radiografía de tórax.</li></ul></div>
+<div class="card" style="background:var(--bg)"><h3>La sangre</h3><p style="margin-top:0">Es un tejido conectivo líquido. Debe su color rojo a la hemoglobina de los glóbulos rojos.</p><ul>
+<li><b>Funciones:</b> transporte (gases, nutrientes, desechos, hormonas, vitaminas, enzimas), regulación del pH y la temperatura, defensa e inmunidad, y coagulación.</li></ul></div>
+<div class="card" style="background:var(--bg)"><h3>Fase sólida o celular</h3><ul>
+<li><b>Eritrocitos</b> (glóbulos rojos): llevan oxígeno a las células.</li>
+<li><b>Leucocitos</b> (glóbulos blancos): defensa. Son neutrófilos, eosinófilos, basófilos, monocitos y linfocitos.</li>
+<li><b>Plaquetas:</b> coagulación, evitan hemorragias.</li></ul></div>
+<div class="card" style="background:var(--bg)"><h3>Fase líquida</h3><ul>
+<li><b>Plasma:</b> transporta las células, ayuda a mantener la presión arterial y regula la temperatura corporal.</li></ul>
+<p style="margin-bottom:0"><b>Truco para los leucocitos:</b> "Never Let Monkeys Eat Bananas", de más a menos abundante: Neutrófilos, Linfocitos, Monocitos, Eosinófilos, Basófilos.</p></div>
+</div>
+</div></section>
+
+<style>
+.pat td:first-child{font-family:Manrope;font-weight:700;width:14em}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--artbg);color:var(--art);margin-top:4px;font-family:Inter;font-weight:500}
+.tag.c{background:var(--venbg);color:var(--ven)}
+</style>
+<section class="band" id="patologias"><div class="wrap">
+<h2>Cuatro patologías: todas se confirman con ecocardiografía</h2>
+<p>Casi todas se detectan primero por un <b>soplo</b>. Tres son congénitas; la cardiomiopatía dilatada es adquirida y progresiva.</p>
+<div class="scroll">
+<table class="stack pat">
+<thead><tr><th>Patología</th><th>Qué es</th><th>A quién afecta</th><th>Diagnóstico</th><th>Tratamiento</th></tr></thead>
+<tbody>
+<tr><td>Cardiomiopatía dilatada<br><span class="tag">Adquirida</span></td><td>El miocardio se dilata y pierde fuerza para contraerse. Lleva a hipotensión, debilidad, intolerancia al ejercicio y a menudo insuficiencia cardíaca. Larga fase sin síntomas. Perros y gatos.</td><td>Perros de más de 15 kg, de 4 a 8 años: Bóxer, Dogo alemán, Dobermann, Terranova.</td><td>Taquicardia, ritmo de galope, soplo sistólico, taquipnea, disnea. Radiografía: cardiomegalia generalizada. Se confirma con ecocardiografía.</td><td>Causa desconocida: diuréticos, antiarrítmicos, dieta baja en sodio, vitamina E y aceites de pescado.</td></tr>
+<tr><td>Estenosis pulmonar<br><span class="tag c">Congénita</span></td><td>Estrechamiento de la válvula pulmonar (entre ventrículo derecho y arteria pulmonar). Baja el flujo pulmonar y sube la presión del ventrículo derecho. Si es grave: fallo congestivo derecho, arritmias, síncopes, muerte súbita.</td><td>Rara en gatos. Beagle, Bóxer, Chihuahua, Cocker inglés, Bulldog inglés, Bullmastiff, Samoyedo, Schnauzer miniatura, Westie.</td><td>Soplo en una auscultación rutinaria. Electrocardiografía, radiografía torácica y ecocardiografía (la más precisa).</td><td>Betabloqueantes cuando hay fallo congestivo derecho. En casos graves, valvuloplastia de balón.</td></tr>
+<tr><td>Defecto del septo interventricular<br><span class="tag c">Congénita</span></td><td>Orificio en el tabique entre ventrículos; la sangre pasa de izquierda a derecha. Suele ser asintomático; si es grave: insuficiencia cardíaca, disnea con tos seca, intolerancia al ejercicio, síncope.</td><td>Bulldog inglés, Basset hound, Westie, Caniche.</td><td>Soplo: cuanto más pequeño el agujero, más intenso. Radiografía: cardiomegalia. Se confirma con ecocardiografía.</td><td>Tratar la insuficiencia cardíaca; a veces cirugía por cateterismo o a corazón abierto.</td></tr>
+<tr><td>Conducto arterioso persistente<br><span class="tag c">Congénita</span></td><td>El conducto fetal entre arteria pulmonar y aorta no se cierra al nacer (debería convertirse en ligamento arterioso). La sangre pasa de la aorta a la arteria pulmonar y sobrecarga la circulación pulmonar y el lado izquierdo.</td><td><b>La cardiopatía congénita más frecuente en perros.</b> Pastor alemán, Caniche, Bichón maltés, Collie, Pomerania, Yorkshire.</td><td>Soplo en ambas fases del ciclo cardíaco. Radiografía latero-lateral: dilatación del arco aórtico y del lado izquierdo. Se confirma con ecocardiografía.</td><td>Medicación si hay insuficiencia o arritmias, pero lo indicado es cirugía: toracotomía con ligadura o cierre por cateterismo.</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<style>
+.quiz{max-width:760px}
+.qbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}.qbar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.qp{font-family:Manrope;font-size:22px;font-weight:700;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;min-height:48px;padding:12px 16px;margin-bottom:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt:hover{border-color:var(--ink)}
+.opt.ok{border-color:#2f855a;background:light-dark(#e6f4ea,#173a24)}.opt.bad{border-color:var(--art);background:var(--artbg)}
+.exp{background:var(--soft);border-radius:10px;padding:12px 16px;margin:6px 0 14px}
+.qbtn{min-height:44px;padding:10px 20px;border-radius:10px;border:0;background:var(--deep);color:var(--on-deep);font-weight:600}
+</style>
+<section class="band" id="test" style="background:var(--soft)"><div class="wrap quiz">
+<h2>Ponte a prueba</h2>
+<div class="mute" id="qcount"></div>
+<div class="qbar"><i id="qfill"></i></div>
+<div id="quiz"></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+<h2>Cómo repartir las 3–4 horas de hoy</h2>
+<table class="stack">
+<thead><tr><th>Bloque</th><th>Tiempo</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td>Términos de posición</td><td>45 min</td><td>Practica con el perro de arriba. Luego dibuja un perro de memoria y escribe todos los términos hasta que salga sin mirar.</td></tr>
+<tr><td>Esqueleto y corazón</td><td>45 min</td><td>Memoriza 7‑13‑7‑3 y dibuja de memoria el recorrido de la sangre.</td></tr>
+<tr><td>Descanso</td><td>10–15 min</td><td>Levántate de la mesa.</td></tr>
+<tr><td>Patologías</td><td>60 min</td><td>Haz una ficha de cada una: qué es, a quién afecta, diagnóstico y tratamiento.</td></tr>
+<tr><td>Test</td><td>20 min</td><td>Repite el test hasta acertar las 10.</td></tr>
+</tbody></table>
+<p style="margin-top:16px"><b>Mañana, antes del día 2:</b> 10 minutos recordando sin mirar la secuencia 7‑13‑7‑3, el recorrido de la sangre y las razas de cada patología.</p>
+<p class="mute" style="font-size:14px">Contenido basado en los Apuntes del Módulo 2, Parte I (ATV), páginas 3–17.</p>
+</div></section>
+
+<script>
+{
+const T={
+dorsal:["Dorsal","Más cerca del lomo o dorso del animal. Su opuesto es ventral."],
+ventral:["Ventral","Más cerca del vientre. Su opuesto es dorsal."],
+craneal:["Craneal","Más cerca de la cabeza. Su opuesto es caudal."],
+caudal:["Caudal","Más cerca de la cola. Dentro de la cabeza, también es lo que se aleja del hocico."],
+rostral:["Rostral","Solo para estructuras de la cabeza: más cerca del hocico. Fuera de la cabeza se dice craneal."],
+medial:["Medial","Más cerca del plano medio (sagital), la línea discontinua que divide al animal en mitad derecha e izquierda."],
+lateral:["Lateral","Más cerca del flanco, alejándose del plano medio. Su opuesto es medial."],
+proximal:["Proximal","En la extremidad, más cerca de la unión con el cuerpo. Por encima del carpo o tarso, delante es craneal y detrás caudal."],
+distal:["Distal","En la extremidad, más lejos de la unión con el cuerpo. Su opuesto es proximal."],
+dorsalpata:["Dorsal (en la pata)","Por debajo del carpo o del tarso, la cara de delante de la pata se llama dorsal, en las dos extremidades."],
+palmar:["Palmar","Por debajo del carpo, la cara de detrás de la pata delantera. Piensa en la palma de la mano."],
+plantar:["Plantar","Por debajo del tarso, la cara de detrás de la pata trasera. Piensa en la planta del pie."]};
+const order=Object.keys(T);
+const box=document.getElementById('terms');
+box.innerHTML=order.map(k=>`<button type="button" data-k="${k}">${T[k][0]}</button>`).join('');
+const sel=k=>{
+box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+document.querySelectorAll('#dog g[data-t]').forEach(g=>{const on=g.dataset.t===k;
+g.querySelectorAll('.a').forEach(e=>e.setAttribute('stroke',on?'var(--acc)':'var(--dogl)'));
+g.querySelectorAll('.r').forEach(e=>e.setAttribute('stroke',on?'var(--acc)':'transparent'));
+g.querySelectorAll('text').forEach(e=>{e.setAttribute('fill',on?'var(--acc)':'var(--mute)');e.setAttribute('font-weight',on?'700':'400')});});
+document.getElementById('def').innerHTML=`<b>${T[k][0]}</b>${T[k][1]}`;};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(b.dataset.k)});
+sel('dorsal');
+
+const Q=[
+["En la pata delantera, por debajo del carpo, ¿cómo se llama la cara de detrás?",["Caudal","Plantar","Palmar","Ventral"],2,"Por debajo del carpo, la cara posterior de la pata anterior es palmar. Plantar es en la pata posterior; por encima del carpo se diría caudal."],
+["¿Qué término solo se usa para estructuras de la cabeza?",["Craneal","Rostral","Dorsal","Axial"],1,"Rostral significa más cerca del hocico y solo se usa en la cabeza."],
+["Un hueso del brazo está más cerca de la unión con el cuerpo que otro. ¿Cómo se describe?",["Medial","Craneal","Distal","Proximal"],3,"Proximal es lo más cercano a la unión de la extremidad con el cuerpo."],
+["¿Cuántas vértebras torácicas tiene el perro?",["7","13","3","12"],1,"Secuencia: 7 cervicales, 13 torácicas, 7 lumbares, 3 sacras y caudales variables."],
+["¿Qué vaso lleva sangre desoxigenada del corazón a los pulmones?",["Vena pulmonar","Aorta","Arteria pulmonar","Vena cava"],2,"La arteria pulmonar sale del ventrículo derecho. Es arteria porque sale del corazón."],
+["¿Qué válvula separa la aurícula izquierda del ventrículo izquierdo?",["Tricúspide","Mitral","Pulmonar","Aórtica"],1,"Mitral a la izquierda, tricúspide a la derecha."],
+["¿Qué componente de la sangre se encarga de la coagulación?",["Eritrocitos","Linfocitos","Plasma","Plaquetas"],3,"Las plaquetas forman el coágulo y evitan hemorragias."],
+["¿Cuál es la cardiopatía congénita más frecuente en perros?",["Conducto arterioso persistente","Cardiomiopatía dilatada","Estenosis pulmonar","Defecto del septo interventricular"],0,"El conducto arterioso persistente; la dilatada ni siquiera es congénita."],
+["Un Dobermann de 6 años tiene intolerancia al ejercicio, taquicardia y ritmo de galope. ¿Qué sospechas?",["Estenosis pulmonar","Conducto arterioso persistente","Cardiomiopatía dilatada","Defecto del septo interventricular"],2,"Raza grande, 4–8 años, taquicardia y galope: cuadro típico de cardiomiopatía dilatada."],
+["En el defecto del septo interventricular, ¿cuándo es más intenso el soplo?",["Cuando el agujero es grande","Cuando el agujero es pequeño","Nunca hay soplo","Solo en gatos"],1,"Por un agujero pequeño la sangre pasa con más presión, y el soplo suena más."],
+["¿Qué vasos tienen pulso?",["Las venas","Las arterias","Ambos","Ninguno"],1,"Las arterias, por su capa muscular gruesa y la presión que reciben del corazón."],
+["¿Cuántos huesos tiene aproximadamente el gato?",["206","244","279","321"],1,"Unos 244; el perro entre 279 y 282, según la cola."]];
+let i=0,score=0,answered=false;
+const qz=document.getElementById('quiz'),qc=document.getElementById('qcount'),qf=document.getElementById('qfill');
+const render=()=>{
+answered=false;
+qf.style.width=(i/Q.length*100)+'%';
+if(i>=Q.length){qc.textContent='Terminado';qz.innerHTML=`<p class="qp">Has acertado ${score} de ${Q.length}</p><p>${score===Q.length?'Perfecto, lo tienes dominado.':'Repasa las que fallaste y vuelve a intentarlo.'}</p><button class="qbtn" type="button" id="again">Repetir el test</button>`;return;}
+const q=Q[i];qc.textContent=`Pregunta ${i+1} de ${Q.length} · aciertos: ${score}`;
+qz.innerHTML=`<p class="qp">${q[0]}</p>`+q[1].map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join('')+`<div id="after"></div>`;};
+qz.addEventListener('click',e=>{
+if(e.target.id==='again'){i=0;score=0;render();return;}
+if(e.target.id==='next'){i++;render();return;}
+const b=e.target.closest('.opt');if(!b||answered)return;
+answered=true;const q=Q[i],j=+b.dataset.j;
+if(j===q[2])score++;
+qz.querySelectorAll('.opt').forEach(o=>{const k=+o.dataset.j;if(k===q[2])o.classList.add('ok');else if(k===j)o.classList.add('bad');});
+document.getElementById('after').innerHTML=`<div class="exp"><b>${j===q[2]?'Correcto.':'No es esa.'}</b> ${q[3]}</div><button class="qbtn" type="button" id="next">${i===Q.length-1?'Ver resultado':'Siguiente'}</button>`;
+qc.textContent=`Pregunta ${i+1} de ${Q.length} · aciertos: ${score}`;});
+render();
+}
+</script>
+</body>
+</html>
