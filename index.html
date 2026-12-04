@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Día 1: anatomía básica</title>
+<title>Anatomía veterinaria: regiones, esqueleto y sistema cardiovascular</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -11,8 +11,8 @@
    IDEA: una lámina didáctica de veterinaria que se puede tocar
    PICTURE: el perro de perfil con flechas de posición, grande y operable
    COLOUR and TYPE: tinta azul profunda, sangre venosa azul y arterial roja, acento coral; Manrope + Inter
-   LAYOUT: banda superior con el perro, secciones en una columna con tablas y esquemas */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1720);--soft:light-dark(#f1f5f9,#16222e);--ink:light-dark(#10202e,#e6edf3);--mute:light-dark(#4a5a69,#9fb0bf);--line:light-dark(#d7dfe7,#2a3a4a);--deep:light-dark(#123c69,#0b2744);--on-deep:#eef4fb;--acc:light-dark(#d9480f,#ff7a45);--ven:light-dark(#2563a8,#6aa7e8);--art:light-dark(#b42318,#f07167);--venbg:light-dark(#e3eefa,#13304d);--artbg:light-dark(#fbe7e5,#4a1a17);--dog:light-dark(#d9dee4,#3a4a5a);--dogl:light-dark(#9aa7b4,#6b7d8f)}
+   LAYOUT: cabecera con pestañas; cada pestaña es un tema con su lámina, sus tablas y su test */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1720);--soft:light-dark(#f1f5f9,#16222e);--ink:light-dark(#10202e,#e6edf3);--mute:light-dark(#4a5a69,#9fb0bf);--line:light-dark(#d7dfe7,#2a3a4a);--deep:light-dark(#123c69,#0b2744);--on-deep:#eef4fb;--acc:light-dark(#d9480f,#ff7a45);--ven:light-dark(#2563a8,#6aa7e8);--art:light-dark(#b42318,#f07167);--venbg:light-dark(#e3eefa,#13304d);--artbg:light-dark(#fbe7e5,#4a1a17);--dog:light-dark(#d9dee4,#3a4a5a);--dogl:light-dark(#9aa7b4,#6b7d8f);--ok:light-dark(#2f855a,#48bb78);--bone:light-dark(#efe4cc,#6e6450);--bonehi:light-dark(#f7d9a8,#8a7a58);--bone2:light-dark(#e2dccf,#4a463e);--bline:light-dark(#9c8a6a,#241f17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -31,8 +31,37 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 <body>
 
 <style>
+.top{background:var(--deep);color:var(--on-deep);padding:clamp(22px,3vw,40px) max(5vw,16px) 8px}
+.top h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;margin-bottom:.25em}
+.top .sub{color:#c4d4e6;margin:0}
+.tabs{position:sticky;top:0;z-index:5;background:var(--deep);padding:0 max(5vw,16px);box-shadow:0 1px 0 #0003}
+.tabs .scroll{display:flex;gap:4px;max-width:1100px;margin:0 auto}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;padding:14px 14px 12px;color:#c4d4e6;text-decoration:none;font-family:Manrope;font-weight:700;font-size:16px;border-bottom:3px solid transparent}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current=page]{color:#fff;border-bottom-color:var(--acc)}
+.tabs a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffffff1f;font-size:13px}
+.tabs a[aria-current=page] span{background:var(--acc)}
+.panel[hidden]{display:none}
+</style>
+<header class="top">
+<div class="wrap">
+<h1>Anatomía veterinaria</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Temas"><div class="scroll">
+<a href="#regiones"><span>1</span>Regiones anatómicas</a>
+<a href="#esqueleto"><span>2</span>Esqueleto</a>
+<a href="#cardiovascular"><span>3</span>Sistema cardiovascular</a>
+<a href="#externa"><span>4</span>Anatomía externa</a>
+</div></nav>
+
+<main>
+
+<!-- ============ 1. REGIONES ANATÓMICAS ============ -->
+<div class="panel" id="p-regiones">
+
+<style>
 .hero{background:var(--deep);color:var(--on-deep)}
-.hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;margin-bottom:.3em}
 .hero .sub{color:#c4d4e6;margin:0 0 20px}
 .lam{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
 .lam svg{width:100%;height:auto;background:var(--bg);border-radius:14px;display:block}
@@ -44,10 +73,10 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .pairs{margin-top:16px;font-size:14.5px;color:#c4d4e6}.pairs li{margin-bottom:4px}
 @media(max-width:820px){.lam{grid-template-columns:1fr}}
 </style>
-<header class="band hero">
+<section class="band hero">
 <div class="wrap">
-<h1>Regiones anatómicas, esqueleto y sistema cardiovascular</h1>
-<p class="sub">Módulo 2, Parte I · páginas 3–17 de los apuntes. Pulsa cada término y míralo sobre el perro.</p>
+<h2>Regiones anatómicas y términos de posición</h2>
+<p class="sub">Pulsa cada término y míralo sobre el perro.</p>
 <div class="terms" id="terms"></div>
 <div class="lam">
 <svg id="dog" viewBox="0 0 680 400" role="img" aria-label="Perro de perfil con los términos de posición">
@@ -98,18 +127,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 </div>
 </div>
 </div>
-</header>
-
-<style>
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.nav .scroll{display:flex;gap:4px;max-width:1100px;margin:0 auto}
-.nav a{flex:none;padding:14px 12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
-.nav a:hover{color:var(--acc)}
-@media(max-width:900px){.nav{position:static}}
-</style>
-<nav class="nav" aria-label="Secciones"><div class="scroll">
-<a href="#terminos">Términos</a><a href="#esqueleto">Esqueleto</a><a href="#corazon">Corazón</a><a href="#vasos">Vasos y sangre</a><a href="#patologias">Patologías</a><a href="#test">Test</a><a href="#plan">Plan de la sesión</a>
-</div></nav>
+</section>
 
 <style>
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
@@ -136,14 +154,101 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 <p class="mute" style="margin-top:16px">Para comprobarlo: el ojo es caudal respecto a la nariz (más lejos del hocico dentro de la cabeza). La almohadilla de la pata trasera está en la cara plantar y distal.</p>
 </div></section>
 
+<section class="band" style="background:var(--soft)"><div class="wrap quiz" data-quiz="regiones">
+<h2>Ponte a prueba: regiones anatómicas</h2>
+<div class="mute qcount"></div>
+<div class="qbar"><i class="qfill"></i></div>
+<div class="qbody"></div>
+</div></section>
+
+</div>
+
+<!-- ============ 2. ESQUELETO ============ -->
+<div class="panel" id="p-esqueleto" hidden>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;align-items:start}
+.sk svg{width:100%;height:auto;background:var(--soft);border-radius:14px;display:block;touch-action:manipulation}
+.sk svg text{font-family:Inter,sans-serif}
+@media(max-width:900px){.sk{grid-template-columns:1fr}}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--deep);color:var(--on-deep)}
+.tools label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.tools select{font:inherit;font-size:15px;min-height:40px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.bone{cursor:pointer;outline:none}
+.bone .o{fill:var(--bline);stroke:var(--bline);stroke-width:3;stroke-linejoin:round}
+.bone .f{fill:var(--bone);transition:fill .15s}
+.bone .os{fill:none;stroke:var(--bline);stroke-width:5.5;stroke-linecap:round}
+.bone .fs{fill:none;stroke:var(--bone);stroke-width:3;stroke-linecap:round;transition:stroke .15s}
+.bone:hover .f,.bone:focus-visible .f{fill:var(--bonehi)}.bone:hover .fs,.bone:focus-visible .fs{stroke:var(--bonehi)}
+.bone:focus-visible .o,.bone:focus-visible .os{stroke:var(--acc)}
+.bone.on .f{fill:var(--acc)}.bone.on .fs{stroke:var(--acc)}
+.bone.ok .f{fill:var(--ok)}.bone.ok .fs{stroke:var(--ok)}
+.bone.bad .f{fill:var(--art)}.bone.bad .fs{stroke:var(--art)}
+.nb{fill:var(--bone2);stroke:var(--bline);stroke-width:1.5}
+.lbl{display:none;pointer-events:none}.lbl.show{display:inline}
+.lbl text{font-size:13px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.lbl line{stroke:var(--mute);stroke-width:1.2}
+.lbl.hot text{fill:var(--acc)}.lbl.hot line{stroke:var(--acc);stroke-width:2}
+.side{display:flex;flex-direction:column;gap:14px}
+.info{background:var(--deep);color:var(--on-deep);border-radius:14px;padding:16px 18px;min-height:150px}
+.info .rg{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#9fc0e4;font-weight:600}
+.info b.n{font-family:Manrope;font-size:26px;display:block;margin:2px 0 6px;line-height:1.15}
+.info p{margin:0 0 8px}.info .tip{color:#ffd2b8}
+.info .score{font-family:Manrope;font-size:15px;color:#c4d4e6;margin-bottom:6px}
+.info .big{font-family:Manrope;font-size:28px;font-weight:800;color:#fff;display:block;margin-bottom:8px}
+.info .opts{display:grid;gap:8px;margin-top:10px}
+.info .opts button,.info .nx{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #4d6f95;background:transparent;color:var(--on-deep);text-align:left}
+.info .opts button:hover{border-color:#fff}
+.info .opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.info .opts button.bad{background:var(--art);border-color:var(--art);color:#fff}
+.info .nx{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600;margin-top:10px;text-align:center}
+.grp h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.chips button:hover{border-color:var(--ink)}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button.done{border-color:var(--ok);color:var(--ok)}
+</style>
+<section class="band" id="huesos"><div class="wrap">
+<h2>Los huesos del perro</h2>
+<p class="mute" style="margin-top:-4px">Explora el esqueleto tocando cada hueso. Cuando lo tengas claro, pasa a <b>¿Dónde está?</b> (te digo un nombre y lo tocas) o a <b>¿Qué hueso es?</b> (te lo marco y eliges el nombre). Los que falles vuelven a salir al final de la ronda.</p>
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio">
+<button type="button" data-m="explore" aria-pressed="true">Explorar</button>
+<button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button>
+<button type="button" data-m="which" aria-pressed="false">¿Qué hueso es?</button>
+</div>
+<label>Zona <select id="skzone">
+<option value="all">Todo el esqueleto</option>
+<option value="cabeza">Cabeza</option>
+<option value="columna">Columna vertebral</option>
+<option value="torax">Tórax</option>
+<option value="mtor">Miembro torácico (delantero)</option>
+<option value="mpel">Miembro pélvico (trasero)</option>
+</select></label>
+<label id="sklblwrap"><input type="checkbox" id="sklbl"> Mostrar todos los nombres</label>
+</div>
+<div class="sk">
+<svg id="skel" viewBox="0 0 800 480" role="group" aria-label="Esqueleto de perro de perfil, mirando a la derecha. Cada hueso se puede pulsar."></svg>
+<div class="side">
+<div class="info" id="skinfo" aria-live="polite"></div>
+<div id="sklist"></div>
+</div>
+</div>
+</div></section>
+
 <style>
 .spine{display:flex;gap:6px;margin:18px 0 22px;flex-wrap:wrap}
 .vt{display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:10px;padding:12px 8px;min-height:84px;text-align:center}
 .vt b{font-family:Manrope;font-size:28px;line-height:1}.vt span{font-size:13px}
 .num{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.num div{background:var(--soft);border-radius:12px;padding:14px 18px}.num b{font-family:Manrope;font-size:30px;display:block}
+.num div{background:var(--bg);border-radius:12px;padding:14px 18px}.num b{font-family:Manrope;font-size:30px;display:block}
 </style>
-<section class="band" id="esqueleto" style="background:var(--soft)"><div class="wrap">
+<section class="band" id="columna" style="background:var(--soft)"><div class="wrap">
 <h2>Columna del perro: 7, 13, 7, 3 y la cola</h2>
 <div class="num">
 <div><b>244</b>huesos en el gato (aprox.)</div>
@@ -169,6 +274,35 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 </tbody></table>
 <p style="margin-top:14px"><b>Truco:</b> cuello y lomo tienen las mismas, 7 cada uno, con las 13 torácicas en medio.</p>
 </div></section>
+
+<section class="band" id="extremidades"><div class="wrap">
+<h2>Las dos patas se leen igual, de arriba abajo</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Segmento</th><th>Miembro torácico (delantero)</th><th>Miembro pélvico (trasero)</th></tr></thead>
+<tbody>
+<tr><td>Cintura</td><td>Escápula</td><td>Pelvis (coxales)</td></tr>
+<tr><td>Brazo / muslo</td><td>Húmero</td><td>Fémur</td></tr>
+<tr><td>Antebrazo / pierna</td><td>Radio (craneal) y cúbito (caudal)</td><td>Tibia (gruesa) y peroné (fino)</td></tr>
+<tr><td>Muñeca / tobillo</td><td>Carpo</td><td>Tarso (corvejón)</td></tr>
+<tr><td>Mano / pie</td><td>Metacarpo</td><td>Metatarso</td></tr>
+<tr><td>Dedos</td><td>Falanges</td><td>Falanges</td></tr>
+</tbody></table>
+</div>
+<p style="margin-top:14px"><b>Truco:</b> "carpo y metacarpo" van delante (como la mano: <b>c</b> de <b>c</b>abeza); "tarso y metatarso" van detrás (como el pie: <b>t</b> de <b>t</b>rasero). La rodilla del perro es la articulación entre fémur y tibia; lo que parece una "rodilla al revés" en la pata trasera es el tarso.</p>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap quiz" data-quiz="esqueleto">
+<h2>Ponte a prueba: esqueleto</h2>
+<div class="mute qcount"></div>
+<div class="qbar"><i class="qfill"></i></div>
+<div class="qbody"></div>
+</div></section>
+
+</div>
+
+<!-- ============ 3. SISTEMA CARDIOVASCULAR ============ -->
+<div class="panel" id="p-cardiovascular" hidden>
 
 <style>
 .heart{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
@@ -258,6 +392,106 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 </div>
 </div></section>
 
+<section class="band" style="background:var(--soft)"><div class="wrap quiz" data-quiz="cardiovascular">
+<h2>Ponte a prueba: sistema cardiovascular</h2>
+<div class="mute qcount"></div>
+<div class="qbar"><i class="qfill"></i></div>
+<div class="qbody"></div>
+</div></section>
+
+</div>
+
+<!-- ============ 4. ANATOMÍA EXTERNA ============ -->
+<div class="panel" id="p-externa" hidden>
+
+<style>
+#p-externa{--z1:light-dark(#3b7dd8,#7fb0f0);--z2:light-dark(#e2622b,#ff9a66);--z3:light-dark(#1f8a62,#5fd1a3);--z4:light-dark(#22447a,#9db6e0);--z5:light-dark(#c2407c,#f08cba)}
+#exdog{width:100%;height:auto;background:var(--soft);border-radius:14px;display:block;touch-action:manipulation}
+#exdog .shape{fill-opacity:.22;stroke-width:1.6;transition:fill-opacity .15s,stroke-opacity .15s}
+#exdog .shape.dim{fill-opacity:.06;stroke-opacity:.3}
+#exdog #extop.dim{stroke-opacity:.3}
+.expt{cursor:pointer;outline:none}
+.expt circle{fill:var(--bg);stroke-width:2.5}
+.expt text{font:700 12px Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.expt:hover circle{stroke-width:4}
+.expt:focus-visible circle{stroke:var(--acc)!important;stroke-width:4}
+.expt.on circle{fill:var(--acc);stroke:var(--acc)!important}.expt.on text{fill:#fff}
+.expt.ok circle{fill:var(--ok);stroke:var(--ok)!important}.expt.ok text{fill:#fff}
+.expt.bad circle{fill:var(--art);stroke:var(--art)!important}.expt.bad text{fill:#fff}
+.expt.dim{opacity:.3}
+.exname{display:none;pointer-events:none;font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.exname.show{display:inline}
+.info .zc{display:inline-flex;align-items:center;gap:7px}
+.info .zc i,.exlegend i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.info input{font:inherit;width:100%;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid #4d6f95;background:var(--bg);color:var(--ink);margin-top:8px}
+.info .zc i{box-shadow:0 0 0 1.5px #ffffffa0}
+.info .row{display:flex;gap:8px;flex-wrap:wrap}.info .row .nx{flex:1}
+.info .nx.sec{background:transparent;border-color:#4d6f95}
+#exlist .grp h3{display:flex;align-items:center;gap:8px}
+#exlist .chips button .k{font-weight:700;margin-right:4px}
+#exlist.covered .chips button .nm{filter:blur(5px);user-select:none}
+#exlist.covered .chips button.peek .nm{filter:none}
+.exlegend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.exlegend button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.exlegend button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+</style>
+<section class="band" id="externa-lamina"><div class="wrap">
+<h2>Anatomía externa del perro: 21 partes en 5 zonas</h2>
+<p class="mute" style="margin-top:-4px">Toca cada número para ver su nombre. Luego pasa a <b>¿Dónde está?</b> (te digo un nombre y tocas el número) o a <b>Escribe el nombre</b> (te marco un número y escribes cómo se llama). Los que falles vuelven a salir al final de la ronda.</p>
+<div class="tools">
+<div class="seg" id="exseg" role="group" aria-label="Modo de estudio">
+<button type="button" data-m="explore" aria-pressed="true">Explorar</button>
+<button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button>
+<button type="button" data-m="write" aria-pressed="false">Escribe el nombre</button>
+</div>
+<label id="exlblwrap"><input type="checkbox" id="exlbl"> Mostrar todos los nombres</label>
+</div>
+<div class="sk">
+<svg id="exdog" viewBox="20 0 600 440" role="group" aria-label="Silueta de perro de perfil, mirando a la izquierda, con 21 partes numeradas. Cada número se puede pulsar.">
+<g class="shape" data-z="tra" fill="var(--z5)" stroke="var(--z5)"><path d="M472 202 L510 205 Q548 222 550 250 L550 330 L560 422 L505 422 L518 360 L515 330 L485 290 L475 240 Z"/></g>
+<g class="shape" data-z="tro" fill="var(--z3)" stroke="var(--z3)"><path d="M215 160 Q330 168 400 172 Q470 172 525 162 Q557 170 557 215 Q557 285 470 295 Q390 310 300 305 Q205 300 200 245 Q198 190 215 160 Z"/></g>
+<g class="shape" data-z="sup" fill="var(--z2)" stroke="var(--z2)"><path d="M550 193 L580 145 L598 145 L562 192 Z"/></g>
+<g class="shape" data-z="del" fill="var(--z4)" stroke="var(--z4)"><path d="M205 188 L255 188 L278 225 L278 340 L285 422 L232 422 L230 340 L215 280 L203 230 Z"/></g>
+<g class="shape" data-z="cab" fill="var(--z1)" stroke="var(--z1)">
+<path d="M143 90 L133 178 L170 217 L220 245 L212 160 L180 120 Z"/>
+<circle cx="120" cy="128" r="55"/>
+<rect x="43" y="125" width="65" height="56" rx="14"/>
+<path d="M143 15 L115 90 L178 92 Z"/>
+</g>
+<circle cx="88" cy="122" r="4" fill="var(--ink)" pointer-events="none"/>
+<path id="extop" d="M212 158 C300 166 420 182 525 162" fill="none" stroke="var(--z2)" stroke-width="7" stroke-linecap="round" pointer-events="none"/>
+<line x1="20" y1="424" x2="620" y2="424" stroke="var(--line)" stroke-width="2"/>
+<g id="expts"></g>
+</svg>
+<div class="side">
+<div class="info" id="exinfo" aria-live="polite"></div>
+<div class="exlegend" id="exzones" role="group" aria-label="Resaltar una zona"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Las 21 partes, por zonas</h2>
+<p class="mute" style="margin-top:-4px">Tapa los nombres y di cada uno de memoria. Toca un número tapado para destaparlo.</p>
+<div class="tools"><label><input type="checkbox" id="excover"> Tapar los nombres</label></div>
+<div id="exlist"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Trucos para recordarlo</h2>
+<div class="grid2">
+<div class="card"><h3>Línea superior, de delante hacia atrás</h3><p style="margin:0"><b>Cruz, Dorso, Lomo, Grupa y Cola.</b> La cruz es el punto más alto, encima de los omóplatos, y ahí se mide la altura del perro. Debajo del dorso están las 13 vértebras torácicas; debajo del lomo, las 7 lumbares; debajo de la grupa, el sacro y la pelvis.</p></div>
+<div class="card"><h3>Las dos patas se corresponden</h3><ul>
+<li><span class="k">Carpo ↔ tarso:</span> la muñeca y el tobillo.</li>
+<li><span class="k">Metacarpo ↔ metatarso:</span> el tramo entre esa articulación y los dedos.</li>
+<li><span class="k">Codo ↔ rodilla:</span> el codo apunta hacia atrás y la rodilla hacia delante.</li>
+<li>El <b>extremo del corvejón</b> es la punta del calcáneo, en la parte de atrás del tarso.</li></ul></div>
+</div>
+</div></section>
+
+</div>
+</main>
+
 <style>
 .quiz{max-width:760px}
 .qbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}.qbar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
@@ -265,18 +499,25 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .opt{display:block;width:100%;text-align:left;min-height:48px;padding:12px 16px;margin-bottom:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .opt:hover{border-color:var(--ink)}
 .opt.ok{border-color:#2f855a;background:light-dark(#e6f4ea,#173a24)}.opt.bad{border-color:var(--art);background:var(--artbg)}
-.exp{background:var(--soft);border-radius:10px;padding:12px 16px;margin:6px 0 14px}
+.exp{background:var(--bg);border-radius:10px;padding:12px 16px;margin:6px 0 14px}
 .qbtn{min-height:44px;padding:10px 20px;border-radius:10px;border:0;background:var(--deep);color:var(--on-deep);font-weight:600}
 </style>
-<section class="band" id="test" style="background:var(--soft)"><div class="wrap quiz">
-<h2>Ponte a prueba</h2>
-<div class="mute" id="qcount"></div>
-<div class="qbar"><i id="qfill"></i></div>
-<div id="quiz"></div>
-</div></section>
-
 
 <script>
+/* ---------- Pestañas ---------- */
+{
+const ids=['regiones','esqueleto','cardiovascular','externa'];
+const tabs=[...document.querySelectorAll('.tabs a')];
+const show=(id,scroll)=>{
+if(!ids.includes(id))id=ids[0];
+ids.forEach(k=>document.getElementById('p-'+k).hidden=k!==id);
+tabs.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(scroll){const t=document.querySelector('.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})}};
+addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+show(location.hash.slice(1),false);
+}
+
+/* ---------- 1. Términos de posición sobre el perro ---------- */
 {
 const T={
 dorsal:["Dorsal","Más cerca del lomo o dorso del animal. Su opuesto es ventral."],
@@ -293,9 +534,8 @@ caudalpata:["Caudal (en la pata)","Por encima del carpo o del tarso, la cara de 
 dorsalpata:["Dorsal (en la pata)","Por debajo del carpo o del tarso, la cara de delante de la pata se llama dorsal, en las dos extremidades."],
 palmar:["Palmar","Por debajo del carpo, la cara de detrás de la pata delantera. Piensa en la palma de la mano."],
 plantar:["Plantar","Por debajo del tarso, la cara de detrás de la pata trasera. Piensa en la planta del pie."]};
-const order=Object.keys(T);
 const box=document.getElementById('terms');
-box.innerHTML=order.map(k=>`<button type="button" data-k="${k}">${T[k][0]}</button>`).join('');
+box.innerHTML=Object.keys(T).map(k=>`<button type="button" data-k="${k}">${T[k][0]}</button>`).join('');
 const sel=k=>{
 box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
 document.querySelectorAll('#dog g[data-t]').forEach(g=>{const on=g.dataset.t===k;
@@ -305,38 +545,315 @@ g.querySelectorAll('text').forEach(e=>{e.setAttribute('fill',on?'var(--acc)':'va
 document.getElementById('def').innerHTML=`<b>${T[k][0]}</b>${T[k][1]}`;};
 box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(b.dataset.k)});
 sel('dorsal');
+}
 
-const Q=[
+/* ---------- 2. Esqueleto interactivo ---------- */
+{
+const REG={cabeza:'Cabeza',columna:'Columna vertebral',torax:'Tórax',mtor:'Miembro torácico',mpel:'Miembro pélvico'};
+/* id: [nombre, zonas, descripción, truco, etiqueta [x,y,anclaje,px,py]] */
+const B={
+frontal:["Frontal",["cabeza"],"Forma la frente y el techo rostral del cráneo, entre los dos ojos. En su interior está el seno frontal.","Frontal = frente.",[735,74,'m',692,118]],
+parietal:["Parietal",["cabeza"],"Es el techo del cráneo, detrás del frontal. Es par (derecho e izquierdo) y en la línea media forma la cresta sagital externa.","Parietal = pared (techo) del cráneo.",[655,30,'m',648,116]],
+occipital:["Occipital",["cabeza"],"Cierra la parte caudal del cráneo. Tiene el agujero magno, por donde sale la médula espinal, y los cóndilos que se articulan con el atlas (1ª cervical).","Es el último hueso del cráneo: el que toca el cuello.",[590,52,'m',608,145]],
+cigomatico:["Arcos cigomáticos",["cabeza"],"Puente óseo a cada lado de la cara, bajo la órbita. Lo forman el hueso cigomático y el proceso cigomático del temporal. Ahí se inserta el músculo masetero.","Es el \"pómulo\" del perro.",[680,232,'s',662,166]],
+cervicales:["Vértebras cervicales",["columna"],"Las 7 vértebras del cuello. La 1ª se llama atlas (sostiene el cráneo) y la 2ª axis (permite girar la cabeza).","Siete, igual que las lumbares.",[540,90,'m',548,184]],
+toracicas:["Vértebras torácicas",["columna"],"13 vértebras, cada una articulada con un par de costillas. Sus procesos espinosos son largos y forman la cruz.","13 torácicas = 13 pares de costillas.",[410,74,'m',410,197]],
+lumbares:["Vértebras lumbares",["columna"],"7 vértebras, la base ósea del lomo. Tienen procesos transversos largos y planos.","Siete, igual que las cervicales.",[277,74,'m',277,199]],
+sacras:["Vértebras sacras",["columna"],"3 vértebras fusionadas que forman el sacro. Se articulan con el ilion y forman el techo de la pelvis.","3 sacras fusionadas en un solo hueso.",[175,160,'e',210,208]],
+caudales:["Vértebras caudales",["columna"],"Las vértebras de la cola, también llamadas coccígeas. Su número es variable (unas 20), por eso el total de huesos del perro varía.","Son las que cambian el total de 279 a 282 huesos.",[125,206,'e',166,228]],
+costillas:["Costillas (caja torácica)",["torax"],"13 pares. Los 9 primeros son esternales (se unen al esternón con cartílago) y los 4 últimos asternales; el último par suele ser flotante.","9 + 4 = 13 pares.",[420,364,'e',400,300]],
+esternon:["Esternón",["torax"],"Hueso ventral del tórax formado por 8 piezas (esternebras). La primera es el manubrio y la última termina en el proceso xifoides.","Cierra la caja torácica por abajo.",[420,398,'e',440,315]],
+escapula:["Escápula",["mtor"],"Hueso plano y triangular del hombro, apoyado sobre las primeras costillas. Tiene una espina en su cara lateral. Se une al tronco solo por músculos: el perro no tiene clavícula funcional.","El omóplato.",[560,228,'s',478,214]],
+humero:["Húmero",["mtor"],"Hueso del brazo. Arriba se articula con la escápula (hombro) y abajo con el radio y el cúbito (codo).","Brazo: un solo hueso.",[560,296,'s',486,298]],
+radio:["Radio",["mtor"],"Hueso craneal del antebrazo. Es el que soporta casi todo el peso y se articula con el carpo.","Radio delante, cúbito detrás.",[560,372,'s',484,372]],
+cubito:["Cúbito",["mtor"],"Hueso caudal del antebrazo (también llamado ulna). Su extremo proximal, el olécranon, forma la punta del codo.","El olécranon es el \"codo\" que notas al tacto.",[420,432,'e',468,365]],
+carpo:["Carpo",["mtor"],"Equivale a la muñeca: 7 huesos cortos colocados en dos filas.","Carpo = muñeca, en la pata delantera.",[560,412,'s',485,415]],
+metacarpo:["Metacarpo",["mtor"],"5 huesos metacarpianos (I a V) que forman la \"mano\". El I es corto y corresponde al espolón.","Meta-carpo: lo que va después del carpo.",[560,440,'s',495,436]],
+falanges:["Falanges",["mtor","mpel"],"Los huesos de los dedos, en las cuatro patas: 3 por dedo (proximal, media y distal). La distal lleva la uña. El dedo I (espolón) solo tiene 2.","3 falanges por dedo, 2 en el espolón.",[560,468,'s',516,450]],
+pelvis:["Pelvis",["mpel"],"Formada por los dos coxales (cada uno con ilion, isquion y pubis) unidos al sacro. En el acetábulo encaja la cabeza del fémur: la cadera.","Coxal = ilion + isquion + pubis.",[262,262,'s',213,236]],
+femur:["Fémur",["mpel"],"Hueso del muslo, el más largo y fuerte del esqueleto. Se articula con la pelvis (cadera) y con la tibia (rodilla), donde está la rótula.","Muslo: un solo hueso, como el húmero.",[95,318,'e',224,292]],
+perone:["Peroné",["mpel"],"También llamado fíbula. Hueso fino y lateral de la pierna, paralelo a la tibia. Casi no soporta peso.","Peroné = el fino.",[95,352,'e',213,372]],
+tibia:["Tibia",["mpel"],"Hueso principal de la pierna, más grueso y medial. Soporta el peso y se articula con el fémur y el tarso.","Tibia = la gruesa.",[95,386,'e',226,372]],
+tarso:["Tarso",["mpel"],"Equivale al tobillo (el corvejón): 7 huesos. El calcáneo forma la punta del corvejón, donde se inserta el tendón calcáneo (de Aquiles).","La \"rodilla al revés\" de la pata trasera es el tarso.",[95,420,'e',208,416]],
+metatarso:["Metatarso",["mpel"],"Los metatarsianos del \"pie\": 4 principales (II a V). El I falta o es vestigial (espolón trasero, no siempre presente).","Meta-tarso: lo que va después del tarso.",[95,454,'e',218,436]]};
+const IDS=Object.keys(B);
+
+/* --- dibujo --- */
+const G={},add=(id,...s)=>(G[id]??=[]).push(...s);
+const f1=n=>Math.round(n*10)/10;
+const P=d=>({t:'p',d}),C=(cx,cy,r)=>({t:'c',cx,cy,r}),R=(cx,cy,w,h,a=0,rx=3)=>({t:'r',cx,cy,w,h,a,rx}),K=d=>({t:'k',d});
+const LB=(x1,y1,x2,y2,w)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L*w*.36,ny=dx/L*w*.36,r=w*.55;
+return [P(`M${f1(x1+nx)} ${f1(y1+ny)}L${f1(x2+nx)} ${f1(y2+ny)}L${f1(x2-nx)} ${f1(y2-ny)}L${f1(x1-nx)} ${f1(y1-ny)}Z`),C(x1,y1,r),C(x2,y2,r)]};
+const q=(a,c,b,t)=>(1-t)*(1-t)*a+2*(1-t)*t*c+t*t*b;
+// columna
+const cer=[],tor=[],lum=[];
+for(let k=0;k<7;k++){const t=k/6,x=586-80*t,y=166+38*t;cer.push([x,y]);add('cervicales',R(f1(x),f1(y),12,10,-25.4))}
+for(let k=0;k<13;k++){const x=492-13*k,y=202-6*Math.sin(Math.PI*k/12);tor.push([x,y]);const h=26-1.3*k,s=h*.35;
+add('toracicas',R(x,f1(y),11,10,0,2),P(`M${x-2} ${f1(y-4)}L${x+2} ${f1(y-4)}L${f1(x+2-s)} ${f1(y-4-h)}L${f1(x-2-s)} ${f1(y-4-h)}Z`))}
+for(let k=0;k<7;k++){const x=322-15*k,y=198+k;lum.push([x,y]);
+add('lumbares',R(x,y,13,11,0,2),P(`M${x-2.5} ${y-4}L${x+2.5} ${y-4}L${x+5.5} ${y-13}L${x+.5} ${y-13}Z`))}
+add('sacras',R(212,209,24,12,12,4));
+for(let k=0;k<14;k++){const t=k/13,x=q(194,150,132,t),y=q(214,218,312,t),dx=2*(1-t)*(150-194)+2*t*(132-150),dy=2*(1-t)*(218-214)+2*t*(312-218),a=Math.atan2(dy,dx)*180/Math.PI;
+add('caudales',R(f1(x),f1(y),f1(9-4*t),f1(8-4*t),f1(a),2))}
+// tórax
+for(let k=0;k<13;k++){const[x,y]=tor[k];let bx,by;
+if(k<9){const t=k/8;bx=488-90*t;by=306+16*t}else{bx=x-22;by=304-(k-9)*15}
+const cx=(x+bx)/2-(k<9?28:34),cy=(y+5+by)/2+(k<9?0:10);add('costillas',K(`M${x} ${f1(y+5)}Q${f1(cx)} ${f1(cy)} ${f1(bx)} ${f1(by)}`))}
+for(let k=0;k<8;k++){const t=k/7;add('esternon',R(f1(488-90*t),f1(306+16*t),10,6,-10,2))}
+// miembro torácico
+add('escapula',P('M446 184L494 176Q500 220 508 256Q504 268 494 264Q470 224 446 184Z'));
+add('cubito',...LB(462,326,476,402,8));
+add('radio',...LB(480,342,488,404,10));
+add('humero',...LB(500,264,472,332,14));
+add('carpo',C(476,413,4),C(485,411,4),C(493,414,4),C(481,421,4),C(490,422,4));
+add('metacarpo',...LB(488,428,502,444,7));
+add('falanges',...LB(505,447,513,449,5),...LB(516,450,523,451,5),...LB(526,451,533,453,4.5));
+// miembro pélvico
+add('pelvis',P('M236 194Q250 196 252 206L222 240Q214 256 198 262L174 272Q164 270 166 260L190 246Q206 236 214 224Z'));
+add('perone',...LB(226,346,200,400,5));
+add('femur',...LB(208,254,240,330,14));
+add('tibia',...LB(240,340,212,404,12));
+add('tarso',...LB(196,402,205,415,7),C(212,413,4),C(207,421,4),C(216,421,4));
+add('metatarso',...LB(212,428,224,444,7));
+add('falanges',...LB(228,447,236,450,5),...LB(239,451,246,452,5),...LB(249,452,256,453,4.5));
+// cabeza
+add('occipital',P('M600 126Q610 118 624 118L630 148Q624 158 626 164L606 170Q594 150 600 126Z'));
+add('parietal',P('M626 118Q646 100 676 104L674 132Q650 136 632 148Z'));
+add('frontal',P('M678 104Q694 106 712 124L704 140Q690 128 676 132Z'));
+add('cigomatico',P('M628 156Q660 170 692 150L694 158Q660 180 626 164Z'));
+
+const el=(s,c)=>s.t==='p'?`<path class="${c}" d="${s.d}"/>`:s.t==='c'?`<circle class="${c}" cx="${s.cx}" cy="${s.cy}" r="${f1(s.r)}"/>`:s.t==='r'?`<rect class="${c}" x="${f1(s.cx-s.w/2)}" y="${f1(s.cy-s.h/2)}" width="${s.w}" height="${s.h}" rx="${s.rx}"${s.a?` transform="rotate(${s.a} ${s.cx} ${s.cy})"`:''}/>`:`<path class="${c==='o'?'os':'fs'}" d="${s.d}"/>`;
+const bone=id=>`<g class="bone" data-b="${id}" tabindex="0" role="button" aria-label="${B[id][0]}">${G[id].map(s=>el(s,'o')).join('')}${G[id].map(s=>el(s,'f')).join('')}</g>`;
+const order=['costillas','cervicales','toracicas','lumbares','sacras','caudales','esternon','pelvis','perone','femur','tibia','tarso','metatarso','cubito','radio','escapula','humero','carpo','metacarpo','falanges'];
+const skullBase='<path class="nb" d="M600 126Q640 96 712 122L750 136Q758 150 748 160L694 170Q660 176 626 166L606 170Q592 150 600 126Z"/><path class="nb" d="M622 172Q640 190 682 184L742 166Q748 168 746 174L684 196Q640 200 618 180Z"/>';
+const lab=id=>{const[x,y,a,px,py]=B[id][4],sx=a==='m'?x:a==='s'?x-5:x+5,sy=a==='m'?y+5:y-4;
+return `<g class="lbl" data-l="${id}"><line x1="${sx}" y1="${sy}" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="2.5" fill="currentColor"/><text x="${x}" y="${y}" text-anchor="${a==='m'?'middle':a==='s'?'start':'end'}">${B[id][0]}</text></g>`};
+const svg=document.getElementById('skel');
+svg.innerHTML=`<line x1="20" y1="458" x2="780" y2="458" stroke="var(--line)" stroke-width="2"/>`+order.map(bone).join('')+skullBase+['occipital','parietal','frontal','cigomatico'].map(bone).join('')+
+`<circle cx="690" cy="141" r="7" fill="var(--bline)" pointer-events="none"/><g style="color:var(--mute)">${IDS.map(lab).join('')}</g>`;
+
+/* --- estado y modos --- */
+const info=document.getElementById('skinfo'),list=document.getElementById('sklist'),zone=document.getElementById('skzone'),lblBox=document.getElementById('sklbl'),lblWrap=document.getElementById('sklblwrap');
+const bones=id=>svg.querySelectorAll(`.bone[data-b="${id}"]`);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode='explore',sel=null,deck=[],cur=null,score=0,tries=0,locked=false,seen=new Set();
+const pool=()=>IDS.filter(id=>zone.value==='all'||B[id][1].includes(zone.value));
+const clear=()=>svg.querySelectorAll('.bone').forEach(g=>g.classList.remove('on','ok','bad'));
+const mark=(id,c)=>bones(id).forEach(g=>g.classList.add(c));
+const labels=hot=>{const all=mode==='explore'&&lblBox.checked,inPool=new Set(pool());
+svg.querySelectorAll('.lbl').forEach(l=>{const id=l.dataset.l,h=hot.includes(id);l.classList.toggle('show',h||(all&&inPool.has(id)));l.classList.toggle('hot',h)})};
+const regs=id=>B[id][1].map(r=>REG[r]).join(' · ');
+
+const renderList=()=>{
+const p=new Set(pool());
+list.innerHTML=Object.keys(REG).filter(r=>zone.value==='all'||zone.value===r).map(r=>`<div class="grp" style="margin-bottom:12px"><h3>${REG[r]}</h3><div class="chips">${IDS.filter(id=>B[id][1][0]===r||(zone.value===r&&B[id][1].includes(r))).filter(id=>p.has(id)).map(id=>`<button type="button" data-b="${id}" class="${id===sel?'on':''} ${seen.has(id)&&id!==sel?'done':''}">${B[id][0]}</button>`).join('')}</div></div>`).join('');
+list.hidden=mode!=='explore';};
+
+const explore=id=>{
+sel=id;seen.add(id);clear();mark(id,'on');labels([id]);
+const[n,,d,tip]=B[id];
+info.innerHTML=`<div class="rg">${regs(id)}</div><b class="n">${n}</b><p>${d}</p><p class="tip"><b>Truco:</b> ${tip}</p>`;
+renderList();};
+const exploreIntro=()=>{sel=null;clear();labels([]);
+info.innerHTML=`<b class="n">Toca un hueso</b><p>Pulsa cualquier hueso del esqueleto, o su nombre en la lista de abajo, para ver dónde está y un truco para recordarlo.</p><p class="tip">Has visto ${seen.size} de ${IDS.length} huesos.</p>`;renderList();};
+
+const newRound=()=>{deck=shuffle(pool());score=0;tries=0;next()};
+const head=()=>`<div class="score">Aciertos: ${score} de ${tries} · quedan ${deck.length+(cur?1:0)}</div>`;
+const next=()=>{
+locked=false;clear();labels([]);
+if(!deck.length){cur=null;
+info.innerHTML=`<span class="big">Ronda terminada</span><p>Has acertado ${score} de ${tries} intentos${score===tries?'. ¡Perfecto!':'. Los fallados ya los has repasado al final.'}</p><button type="button" class="nx" data-act="again">Otra ronda</button>`;return}
+cur=deck.shift();
+if(mode==='where'){info.innerHTML=head()+`<p style="margin:0">Toca en el esqueleto:</p><span class="big">${B[cur][0]}</span><p class="tip" style="font-size:14px">${regs(cur)}</p>`}
+else{mark(cur,'on');
+const others=shuffle(IDS.filter(id=>id!==cur)),near=others.filter(id=>B[id][1].some(r=>B[cur][1].includes(r))),opts=shuffle([cur,...[...new Set([...near,...others])].slice(0,3)]);
+info.innerHTML=head()+`<p style="margin:0">¿Qué hueso está marcado en naranja?</p><div class="opts">${opts.map(id=>`<button type="button" data-o="${id}">${B[id][0]}</button>`).join('')}</div>`}};
+const answer=id=>{
+if(locked||!cur)return;locked=true;tries++;
+const good=id===cur;if(good)score++;else deck.push(cur);
+clear();mark(cur,'ok');if(!good)mark(id,'bad');labels(good?[cur]:[cur,id]);
+info.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(b.dataset.o===cur)b.classList.add('ok');else if(b.dataset.o===id)b.classList.add('bad')});
+const sc=info.querySelector('.score');if(sc)sc.textContent=`Aciertos: ${score} de ${tries} · quedan ${deck.length}`;
+info.insertAdjacentHTML('beforeend',`<p style="margin-top:10px"><b>${good?'¡Correcto!':`No: eso es ${B[id][0].toLowerCase()}.`}</b> ${good?B[cur][3]:`La respuesta era <b>${B[cur][0]}</b> (en verde). ${B[cur][3]}`}</p><button type="button" class="nx" data-act="next">Siguiente</button>`);
+info.querySelector('[data-act=next]').focus({preventScroll:true});};
+
+const setMode=m=>{mode=m;
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+lblWrap.hidden=m!=='explore';
+if(m==='explore'){sel?explore(sel):exploreIntro()}else{renderList();newRound()}};
+
+const pick=id=>{if(mode==='explore')explore(id);else if(mode==='where')answer(id)};
+svg.addEventListener('click',e=>{const g=e.target.closest('.bone');if(g)pick(g.dataset.b)});
+svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.bone')){e.preventDefault();pick(e.target.closest('.bone').dataset.b)}});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)explore(b.dataset.b)});
+info.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.o)answer(b.dataset.o);else if(b.dataset.act==='next')next();else if(b.dataset.act==='again')newRound()});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+zone.addEventListener('change',()=>{if(sel&&!pool().includes(sel))sel=null;setMode(mode)});
+lblBox.addEventListener('change',()=>labels(sel?[sel]:[]));
+setMode('explore');
+}
+
+/* ---------- Tests de cada tema ---------- */
+{
+const QS={
+regiones:[
 ["En la pata delantera, por debajo del carpo, ¿cómo se llama la cara de detrás?",["Caudal","Plantar","Palmar","Ventral"],2,"Por debajo del carpo, la cara posterior de la pata anterior es palmar. Plantar es en la pata posterior; por encima del carpo se diría caudal."],
 ["¿Qué término solo se usa para estructuras de la cabeza?",["Craneal","Rostral","Dorsal","Axial"],1,"Rostral significa más cerca del hocico y solo se usa en la cabeza."],
 ["Un hueso del brazo está más cerca de la unión con el cuerpo que otro. ¿Cómo se describe?",["Medial","Craneal","Distal","Proximal"],3,"Proximal es lo más cercano a la unión de la extremidad con el cuerpo."],
+["En la pata trasera, por encima del tarso, ¿cómo se llama la cara de delante?",["Dorsal","Craneal","Plantar","Rostral"],1,"Por encima del carpo o del tarso, delante es craneal. Por debajo sería dorsal."],
+["¿Qué término describe algo más cerca del flanco, lejos del plano medio?",["Medial","Lateral","Axial","Ventral"],1,"Lateral es hacia el flanco; medial es hacia el plano medio (sagital)."],
+["Respecto a la nariz, el ojo es…",["Rostral","Craneal","Caudal","Ventral"],2,"Dentro de la cabeza, lo que se aleja del hocico es caudal."]],
+esqueleto:[
 ["¿Cuántas vértebras torácicas tiene el perro?",["7","13","3","12"],1,"Secuencia: 7 cervicales, 13 torácicas, 7 lumbares, 3 sacras y caudales variables."],
+["¿Cuántos huesos tiene aproximadamente el gato?",["206","244","279","321"],1,"Unos 244; el perro entre 279 y 282, según la cola."],
+["¿Qué hueso forma la punta del codo?",["Radio","Húmero","Cúbito (olécranon)","Escápula"],2,"El olécranon es el extremo proximal del cúbito."],
+["¿Cuál es el hueso craneal del antebrazo, el que soporta más peso?",["Cúbito","Radio","Peroné","Tibia"],1,"Radio delante, cúbito detrás."],
+["¿Qué hueso fino acompaña a la tibia en la pierna?",["Peroné","Cúbito","Fémur","Metatarso"],0,"El peroné (fíbula) es fino y lateral, y casi no carga peso."],
+["¿Qué hueso del cráneo tiene el agujero magno?",["Frontal","Parietal","Occipital","Cigomático"],2,"El occipital cierra el cráneo por detrás y por el agujero magno sale la médula espinal."],
+["El corvejón de la pata trasera corresponde al…",["Carpo","Tarso","Metatarso","Fémur"],1,"El corvejón es el tarso; su punta es el calcáneo."],
+["¿Cuántos pares de costillas tiene el perro?",["12","13","9","7"],1,"13 pares, uno por cada vértebra torácica."],
+["¿Qué huesos forman la pelvis?",["Los dos coxales y el sacro","El fémur y la tibia","Las vértebras lumbares","La escápula y el húmero"],0,"Cada coxal tiene ilion, isquion y pubis; se unen al sacro."],
+["¿Cuál es el equivalente del húmero en la pata trasera?",["Tibia","Fémur","Peroné","Tarso"],1,"Brazo y muslo: un solo hueso cada uno, húmero y fémur."]],
+cardiovascular:[
 ["¿Qué vaso lleva sangre desoxigenada del corazón a los pulmones?",["Vena pulmonar","Aorta","Arteria pulmonar","Vena cava"],2,"La arteria pulmonar sale del ventrículo derecho. Es arteria porque sale del corazón."],
 ["¿Qué válvula separa la aurícula izquierda del ventrículo izquierdo?",["Tricúspide","Mitral","Pulmonar","Aórtica"],1,"Mitral a la izquierda, tricúspide a la derecha."],
 ["¿Qué componente de la sangre se encarga de la coagulación?",["Eritrocitos","Linfocitos","Plasma","Plaquetas"],3,"Las plaquetas forman el coágulo y evitan hemorragias."],
 ["¿Cuál es la cardiopatía congénita más frecuente en perros?",["Conducto arterioso persistente","Cardiomiopatía dilatada","Estenosis pulmonar","Defecto del septo interventricular"],0,"El conducto arterioso persistente; la dilatada ni siquiera es congénita."],
 ["Un Dobermann de 6 años tiene intolerancia al ejercicio, taquicardia y ritmo de galope. ¿Qué sospechas?",["Estenosis pulmonar","Conducto arterioso persistente","Cardiomiopatía dilatada","Defecto del septo interventricular"],2,"Raza grande, 4–8 años, taquicardia y galope: cuadro típico de cardiomiopatía dilatada."],
 ["En el defecto del septo interventricular, ¿cuándo es más intenso el soplo?",["Cuando el agujero es grande","Cuando el agujero es pequeño","Nunca hay soplo","Solo en gatos"],1,"Por un agujero pequeño la sangre pasa con más presión, y el soplo suena más."],
-["¿Qué vasos tienen pulso?",["Las venas","Las arterias","Ambos","Ninguno"],1,"Las arterias, por su capa muscular gruesa y la presión que reciben del corazón."],
-["¿Cuántos huesos tiene aproximadamente el gato?",["206","244","279","321"],1,"Unos 244; el perro entre 279 y 282, según la cola."]];
+["¿Qué vasos tienen pulso?",["Las venas","Las arterias","Ambos","Ninguno"],1,"Las arterias, por su capa muscular gruesa y la presión que reciben del corazón."]]};
+document.querySelectorAll('[data-quiz]').forEach(root=>{
+const Q=QS[root.dataset.quiz],qz=root.querySelector('.qbody'),qc=root.querySelector('.qcount'),qf=root.querySelector('.qfill');
 let i=0,score=0,answered=false;
-const qz=document.getElementById('quiz'),qc=document.getElementById('qcount'),qf=document.getElementById('qfill');
 const render=()=>{
-answered=false;
-qf.style.width=(i/Q.length*100)+'%';
-if(i>=Q.length){qc.textContent='Terminado';qz.innerHTML=`<p class="qp">Has acertado ${score} de ${Q.length}</p><p>${score===Q.length?'Perfecto, lo tienes dominado.':'Repasa las que fallaste y vuelve a intentarlo.'}</p><button class="qbtn" type="button" id="again">Repetir el test</button>`;return;}
+answered=false;qf.style.width=(i/Q.length*100)+'%';
+if(i>=Q.length){qc.textContent='Terminado';qz.innerHTML=`<p class="qp">Has acertado ${score} de ${Q.length}</p><p>${score===Q.length?'Perfecto, lo tienes dominado.':'Repasa las que fallaste y vuelve a intentarlo.'}</p><button class="qbtn" type="button" data-act="again">Repetir el test</button>`;return}
 const q=Q[i];qc.textContent=`Pregunta ${i+1} de ${Q.length} · aciertos: ${score}`;
-qz.innerHTML=`<p class="qp">${q[0]}</p>`+q[1].map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join('')+`<div id="after"></div>`;};
+qz.innerHTML=`<p class="qp">${q[0]}</p>`+q[1].map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join('')+`<div class="after"></div>`};
 qz.addEventListener('click',e=>{
-if(e.target.id==='again'){i=0;score=0;render();return;}
-if(e.target.id==='next'){i++;render();return;}
+const act=e.target.closest('[data-act]')?.dataset.act;
+if(act==='again'){i=0;score=0;render();return}
+if(act==='next'){i++;render();return}
 const b=e.target.closest('.opt');if(!b||answered)return;
 answered=true;const q=Q[i],j=+b.dataset.j;
 if(j===q[2])score++;
-qz.querySelectorAll('.opt').forEach(o=>{const k=+o.dataset.j;if(k===q[2])o.classList.add('ok');else if(k===j)o.classList.add('bad');});
-document.getElementById('after').innerHTML=`<div class="exp"><b>${j===q[2]?'Correcto.':'No es esa.'}</b> ${q[3]}</div><button class="qbtn" type="button" id="next">${i===Q.length-1?'Ver resultado':'Siguiente'}</button>`;
-qc.textContent=`Pregunta ${i+1} de ${Q.length} · aciertos: ${score}`;});
-render();
+qz.querySelectorAll('.opt').forEach(o=>{const k=+o.dataset.j;if(k===q[2])o.classList.add('ok');else if(k===j)o.classList.add('bad')});
+qz.querySelector('.after').innerHTML=`<div class="exp"><b>${j===q[2]?'Correcto.':'No es esa.'}</b> ${q[3]}</div><button class="qbtn" type="button" data-act="next">${i===Q.length-1?'Ver resultado':'Siguiente'}</button>`;
+qc.textContent=`Pregunta ${i+1} de ${Q.length} · aciertos: ${score}`});
+render();});
+}
+</script>
+<script>
+/* ---------- 4. Anatomía externa ---------- */
+{
+const Z={cab:["Cabeza","var(--z1)"],sup:["Línea superior","var(--z2)"],tro:["Tronco","var(--z3)"],del:["Pata delantera","var(--z4)"],tra:["Pata trasera","var(--z5)"]};
+/* [nombre, zona, x, y, descripción, otras respuestas válidas, posición etiqueta (s=derecha, e=izquierda)] */
+const P=[,
+["Trufa","cab",53,150,"La punta de la nariz: sin pelo, normalmente húmeda y fría. Su dibujo es único en cada perro, como una huella dactilar.",["nariz"],'e'],
+["Comisura labial","cab",80,175,"El ángulo de la boca, donde se unen el labio superior y el inferior.",["comisura"],'e'],
+["Seno frontal","cab",96,104,"La zona de la frente, entre y por encima de los ojos. Debajo está la cavidad del hueso frontal.",["frente"],'e'],
+["Nuca","cab",180,119,"La parte de atrás de la cabeza, donde empieza el cuello. Debajo está el hueso occipital.",[],'s'],
+["Cruz","sup",239,157,"El punto más alto de la espalda, justo encima de los omóplatos. Ahí se mide la altura del perro.",[],'s'],
+["Dorso","sup",317,171,"El tramo de la espalda detrás de la cruz. Debajo están las vértebras torácicas.",["espalda"],'s'],
+["Lomo","sup",405,174,"La zona entre el dorso y la grupa. Debajo están las 7 vértebras lumbares.",[],'s'],
+["Grupa","sup",493,164,"Desde el final del lomo hasta el nacimiento de la cola. Debajo están el sacro y la pelvis.",[],'s'],
+["Cola","sup",581,155,"Formada por las vértebras caudales o coccígeas, en número variable.",["rabo"],'e'],
+["Pecho","tro",194,263,"La parte delantera del tronco, entre las dos patas delanteras. Debajo está el esternón.",[],'e'],
+["Tórax","tro",343,282,"El costado del tronco, sobre la caja torácica (13 pares de costillas).",["torax","costado"],'s'],
+["Ijar","tro",444,255,"La zona blanda del costado entre la última costilla y el muslo. También se llama flanco.",["flanco","ijada"],'s'],
+["Hombro","del",239,214,"La articulación entre la escápula (omóplato) y el húmero.",[],'s'],
+["Brazo","del",245,286,"El tramo entre el hombro y el codo. Su hueso es el húmero.",[],'e'],
+["Codo","del",269,315,"La articulación del húmero con el radio y el cúbito. Apunta hacia atrás.",[],'s'],
+["Carpo","del",253,382,"Equivale a nuestra muñeca. Por debajo, la cara de detrás de la pata se llama palmar.",["muñeca"],'e'],
+["Metacarpo","del",261,411,"El tramo entre el carpo y los dedos de la pata delantera: la \"mano\".",[],'s'],
+["Rodilla","tra",493,299,"La articulación entre el fémur y la tibia, con la rótula delante. Apunta hacia delante.",["babilla"],'e'],
+["Extremo del corvejón","tra",553,348,"La punta ósea de atrás del tarso: el calcáneo, donde se inserta el tendón de Aquiles.",["punta del corvejon","calcaneo"],'s'],
+["Tarso","tra",545,380,"Equivale a nuestro tobillo; también se llama corvejón. Por debajo, la cara de detrás es plantar.",["tobillo","corvejon"],'s'],
+["Metatarso","tra",530,410,"El tramo entre el tarso y los dedos de la pata trasera: el \"pie\".",[],'s']];
+const N=Array.from({length:21},(_,i)=>i+1);
+const svg=document.getElementById('exdog'),pts=document.getElementById('expts'),info=document.getElementById('exinfo'),list=document.getElementById('exlist'),zones=document.getElementById('exzones'),lblBox=document.getElementById('exlbl'),lblWrap=document.getElementById('exlblwrap'),cover=document.getElementById('excover');
+const zc=n=>Z[P[n][1]][1];
+pts.innerHTML=N.map(n=>{const[nm,,x,y,,,a]=P[n];
+return `<text class="exname" data-l="${n}" x="${a==='s'?x+16:x-16}" y="${y+1}" text-anchor="${a==='s'?'start':'end'}" dominant-baseline="central">${nm}</text>`}).join('')+
+N.map(n=>{const[,,x,y]=P[n];return `<g class="expt" data-n="${n}" tabindex="0" role="button" aria-label="Número ${n}"><circle cx="${x}" cy="${y}" r="12" stroke="${zc(n)}"/><text x="${x}" y="${y+.5}">${n}</text></g>`}).join('');
+zones.innerHTML=Object.keys(Z).map(z=>`<button type="button" data-z="${z}" aria-pressed="false"><i style="background:${Z[z][1]}"></i>${Z[z][0]}</button>`).join('');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zñ ]/g,' ').replace(/\b(el|la|los|las|del|de)\b/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode='explore',sel=null,zone=null,deck=[],cur=null,score=0,tries=0,locked=false,seen=new Set(),peeked=new Set();
+const pt=n=>pts.querySelector(`.expt[data-n="${n}"]`);
+const clear=()=>pts.querySelectorAll('.expt').forEach(g=>g.classList.remove('on','ok','bad'));
+const names=hot=>pts.querySelectorAll('.exname').forEach(t=>{const n=+t.dataset.l;t.classList.toggle('show',hot.includes(n)||(mode==='explore'&&lblBox.checked))});
+const zchip=n=>`<span class="zc"><i style="background:${zc(n)}"></i>${Z[P[n][1]][0]}</span>`;
+const dimZone=()=>{
+svg.querySelectorAll('.shape').forEach(s=>s.classList.toggle('dim',!!zone&&s.dataset.z!==zone));
+document.getElementById('extop').classList.toggle('dim',!!zone&&zone!=='sup');
+pts.querySelectorAll('.expt').forEach(g=>g.classList.toggle('dim',!!zone&&P[g.dataset.n][1]!==zone));
+zones.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zone));};
+
+const renderList=()=>{
+list.innerHTML=Object.keys(Z).map(z=>`<div class="grp" style="margin-bottom:14px"><h3><i style="width:11px;height:11px;border-radius:3px;background:${Z[z][1]}"></i>${Z[z][0]}</h3><div class="chips">${N.filter(n=>P[n][1]===z).map(n=>`<button type="button" data-n="${n}" class="${n===sel&&mode==='explore'?'on':''} ${seen.has(n)&&n!==sel?'done':''} ${peeked.has(n)?'peek':''}"><span class="k">${n}</span><span class="nm">${P[n][0]}</span></button>`).join('')}</div></div>`).join('');};
+
+const explore=n=>{
+sel=n;seen.add(n);clear();pt(n).classList.add('on');names([n]);
+info.innerHTML=`<div class="rg">${zchip(n)}</div><b class="n">${n}. ${P[n][0]}</b><p>${P[n][4]}</p><div class="row"><button type="button" class="nx sec" data-act="prev">← Anterior</button><button type="button" class="nx" data-act="fwd">Siguiente →</button></div>`;
+renderList();};
+const exploreIntro=()=>{sel=null;clear();names([]);
+info.innerHTML=`<b class="n">Toca un número</b><p>Pulsa cualquier número de la silueta, o en la lista de abajo, para ver cómo se llama esa parte y dónde está.</p><p class="tip">Has visto ${seen.size} de 21 partes.</p>`;renderList();};
+
+const pool=()=>N.filter(n=>!zone||P[n][1]===zone);
+const head=()=>`<div class="score">Aciertos: ${score} de ${tries} · quedan ${deck.length+(cur?1:0)}</div>`;
+const newRound=()=>{deck=shuffle(pool());score=0;tries=0;cur=null;next()};
+const next=()=>{
+locked=false;clear();names([]);
+if(!deck.length){cur=null;
+info.innerHTML=`<span class="big">Ronda terminada</span><p>Has acertado ${score} de ${tries} intentos${score===tries?'. ¡Perfecto!':'. Los fallados han vuelto a salir al final.'}</p><button type="button" class="nx" data-act="again">Otra ronda</button>`;return}
+cur=deck.shift();
+if(mode==='where'){info.innerHTML=head()+`<p style="margin:0">Toca el número de:</p><span class="big">${P[cur][0]}</span><p class="tip" style="font-size:14px">${zchip(cur)}</p>`}
+else{pt(cur).classList.add('on');
+info.innerHTML=head()+`<p style="margin:0">¿Cómo se llama el número <b>${cur}</b>, marcado en naranja?</p><form id="exform" autocomplete="off"><input id="exans" aria-label="Nombre de la parte" placeholder="Escribe el nombre…"><div class="row"><button type="button" class="nx sec" data-act="show">No lo sé</button><button type="submit" class="nx">Comprobar</button></div></form>`;
+document.getElementById('exans').focus({preventScroll:true})}};
+const result=(good,msg)=>{
+const sc=info.querySelector('.score');if(sc)sc.textContent=`Aciertos: ${score} de ${tries} · quedan ${deck.length}`;
+info.querySelector('form')?.remove();
+info.insertAdjacentHTML('beforeend',`<p style="margin-top:10px"><b>${msg}</b> ${P[cur][4]}</p><button type="button" class="nx" data-act="next">Siguiente</button>`);
+info.querySelector('[data-act=next]').focus({preventScroll:true});};
+const where=n=>{
+if(locked||!cur)return;locked=true;tries++;
+const good=n===cur;if(good)score++;else deck.push(cur);
+clear();pt(cur).classList.add('ok');if(!good)pt(n).classList.add('bad');names(good?[cur]:[cur,n]);
+result(good,good?'¡Correcto!':`No: el ${n} es ${P[n][0].toLowerCase()}. ${P[cur][0]} es el ${cur} (en verde).`);};
+const write=(txt,giveUp)=>{
+if(locked||!cur)return;
+const a=norm(txt);if(!giveUp&&!a)return;
+locked=true;tries++;
+const good=!giveUp&&[P[cur][0],...P[cur][5]].map(norm).includes(a);
+if(good)score++;else deck.push(cur);
+clear();pt(cur).classList.add(good?'ok':'bad');names([cur]);
+result(good,good?`¡Correcto! Es ${P[cur][0].toLowerCase()}.`:`${giveUp?'Era':'No: es'} <b>${P[cur][0]}</b>${giveUp?'.':` (escribiste "${txt.replace(/[<>&"]/g,'')}").`}`);};
+
+const setMode=m=>{mode=m;
+document.querySelectorAll('#exseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+lblWrap.hidden=m!=='explore';
+if(m==='explore'){sel?explore(sel):exploreIntro()}else{renderList();newRound()}};
+const pick=n=>{if(mode==='explore')explore(n);else if(mode==='where')where(n)};
+
+svg.addEventListener('click',e=>{const g=e.target.closest('.expt');if(g)pick(+g.dataset.n)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.expt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.n)}});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(cover.checked&&!peeked.has(+b.dataset.n)){peeked.add(+b.dataset.n);b.classList.add('peek');return}
+if(mode!=='explore')setMode('explore');explore(+b.dataset.n);
+svg.scrollIntoView({behavior:'smooth',block:'nearest'})});
+info.addEventListener('submit',e=>{e.preventDefault();write(document.getElementById('exans').value,false)});
+info.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const act=b.dataset.act;
+if(act==='next')next();else if(act==='again')newRound();else if(act==='show')write('',true);
+else if(act==='prev'||act==='fwd'){const p=pool(),i=p.indexOf(sel);explore(p[(i+(act==='fwd'?1:-1)+p.length)%p.length])}});
+document.getElementById('exseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+zones.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zone=zone===b.dataset.z?null:b.dataset.z;dimZone();
+if(mode==='explore'){if(sel&&zone&&P[sel][1]!==zone)sel=null;sel?explore(sel):exploreIntro()}else newRound()});
+lblBox.addEventListener('change',()=>names(sel?[sel]:[]));
+cover.addEventListener('change',()=>{list.classList.toggle('covered',cover.checked);peeked.clear();list.querySelectorAll('.peek').forEach(b=>b.classList.remove('peek'))});
+setMode('explore');
 }
 </script>
 </body>
