@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anatomía veterinaria: regiones, esqueleto y sistema cardiovascular</title>
+<title>Anatomía veterinaria: regiones, esqueleto, sistema cardiovascular y linfático</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +24,18 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Manrope;font-weight:700}
 button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--mute)}.stack td:empty{display:none}}
+.rcbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;background:var(--deep);color:var(--on-deep);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:0 6px 24px #0006;font-size:15px;white-space:nowrap;max-width:calc(100vw - 24px)}
+.rcbar label{display:inline-flex;align-items:center;gap:8px;font-weight:600;min-height:36px;cursor:pointer}
+.rcbar input{width:18px;height:18px;accent-color:var(--acc)}
+.rcbar span{color:#c4d4e6;font-size:14px}
+.rcbar button{min-height:36px;border:0;border-radius:999px;padding:4px 14px;background:var(--acc);color:#fff;font-weight:600}
+.panel>section:last-of-type{padding-bottom:96px}
+.panel.recall .cz b:not(.peek){color:transparent!important;background:var(--czb,light-dark(#cdd6df,#3a4a5a));border-radius:5px;cursor:pointer;user-select:none;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.panel.recall .cz b.peek{background:color-mix(in srgb,var(--acc) 20%,transparent);border-radius:5px}
+.hero,.lfhero,.info{--czb:#2f5580}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-1px;flex:none}
+.hook{border-left:4px solid var(--c,var(--acc));background:color-mix(in srgb,var(--c,var(--acc)) 10%,var(--bg));border-radius:0 12px 12px 0;padding:12px 16px}
+.hook h3{font-size:17px;margin-bottom:4px;color:var(--c,var(--acc))}.hook p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -41,6 +53,10 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .tabs a[aria-current=page]{color:#fff;border-bottom-color:var(--acc)}
 .tabs a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffffff1f;font-size:13px}
 .tabs a[aria-current=page] span{background:var(--acc)}
+.tabs a b{font-weight:inherit}.tabs .sh{display:none}
+@media(max-width:1100px){.tabs .lg{display:none}.tabs .sh{display:inline}}
+@media(min-width:600px) and (max-width:960px){.tabs .scroll{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.tabs a{flex-direction:column;justify-content:center;gap:4px;padding:10px 4px 8px;font-size:14px;text-align:center}}
+@media(max-width:599px){.tabs .scroll{scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}.tabs a{padding:12px 10px 10px;font-size:15px}}
 .panel[hidden]{display:none}
 </style>
 <header class="top">
@@ -49,13 +65,21 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 </div>
 </header>
 <nav class="tabs" aria-label="Temas"><div class="scroll">
-<a href="#regiones"><span>1</span>Regiones anatómicas</a>
-<a href="#esqueleto"><span>2</span>Esqueleto</a>
-<a href="#cardiovascular"><span>3</span>Sistema cardiovascular</a>
-<a href="#externa"><span>4</span>Anatomía externa</a>
+<a href="#regiones"><span>1</span><b class="lg">Regiones anatómicas</b><b class="sh">Regiones</b></a>
+<a href="#esqueleto"><span>2</span><b>Esqueleto</b></a>
+<a href="#cardiovascular"><span>3</span><b class="lg">Sistema cardiovascular</b><b class="sh">Cardiovascular</b></a>
+<a href="#externa"><span>4</span><b class="lg">Anatomía externa</b><b class="sh">Externa</b></a>
+<a href="#linfatico"><span>5</span><b class="lg">Sistema linfático</b><b class="sh">Linfático</b></a>
 </div></nav>
 
 <main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-vas" viewBox="0 0 44 44"><g fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14 C13 8 25 20 41 12"/><path d="M3 30 C13 24 25 36 41 28"/><path d="M13 17 L17 22 L13 27 M25 19 L29 24 L25 29" stroke-width="2"/></g></symbol>
+<symbol id="ic-gan" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 L13 15 M2 33 L13 27 M30 21 L42 21" fill="none"/><path d="M16 8 C29 3 40 11 38 23 C36 35 21 40 14 32 C19 28 20 24 17 21 C12 18 11 11 16 8 Z" fill="var(--c)" fill-opacity=".35"/></g></symbol>
+<symbol id="ic-baz" viewBox="0 0 44 44"><path d="M19 4 Q31 3 31 14 L29 33 Q27 42 19 40 Q12 38 14 30 L16 13 Q15 5 19 4 Z" fill="var(--c)" fill-opacity=".45" stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="ic-tim" viewBox="0 0 44 44"><path d="M17 5 Q23 8 21 20 Q19 33 15 40 Q8 36 9 24 Q10 10 17 5 Z M27 5 Q34 10 35 24 Q36 36 29 40 Q25 33 23 20 Q22 8 27 5 Z" fill="var(--c)" fill-opacity=".45" stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="ic-gota" viewBox="0 0 44 44"><path d="M22 4 C30 16 36 23 36 29 A14 14 0 0 1 8 29 C8 23 14 16 22 4 Z" fill="#ffe7a3" fill-opacity=".35" stroke="#ffe7a3" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="30" r="3" fill="#ffe7a3"/><circle cx="26" cy="26" r="2.2" fill="#ffe7a3"/></symbol>
+</svg>
 
 <!-- ============ 1. REGIONES ANATÓMICAS ============ -->
 <div class="panel" id="p-regiones">
@@ -71,12 +95,37 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .def{background:#0a2440;border-radius:12px;padding:16px 18px;min-height:120px}
 .def b{font-family:Manrope;font-size:22px;display:block;margin-bottom:4px}
 .pairs{margin-top:16px;font-size:14.5px;color:#c4d4e6}.pairs li{margin-bottom:4px}
+#p-regiones{--f1:light-dark(#1d5fa8,#7fb0f0);--f2:light-dark(#c2410c,#ff9a66);--f3:light-dark(#1f8a62,#5fd1a3);--f4:light-dark(#7c3aed,#b794f6);--f5:light-dark(#be185d,#f08cba)}
+.terms,.def{--f1:#7fb0f0;--f2:#ff9a66;--f3:#5fd1a3;--f4:#b794f6;--f5:#f08cba}
+.terms{display:grid!important;gap:8px}
+.fam{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fam>span{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#9fb6cf;font-weight:600}
+.terms button{border-color:var(--c);border-left-width:5px}
+.terms button.on{background:var(--c);border-color:var(--c);color:#0e1720;font-weight:600}
+.terms button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.terms button.bad{background:var(--art);border-color:var(--art);color:#fff}
+.def{border-left:5px solid var(--c,#4d6f95)}
+.def .fl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--c);font-weight:700}
+.def .ety{margin:10px 0 0;color:#ffd2b8}.def .ety em{font-style:normal;font-weight:700}
+.def .opp{margin-top:12px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--oc);background:transparent;color:var(--on-deep);font-size:14px}
+.def .score{font-family:Manrope;font-size:15px;color:#c4d4e6;margin-bottom:6px}
+.def .nx{margin-top:12px;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600}
+#dog.q g[data-t] text{display:none}
+.opp2{display:grid;gap:12px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--bg));border-radius:0 12px 12px 0;padding:12px 16px}
+.pr .t b{font-family:Manrope;font-size:20px;color:var(--c);display:block}.pr .t small{color:var(--mute);font-size:14px}
+.pr .t:last-of-type{text-align:right}.pr>i{font-style:normal;font-size:22px;color:var(--c)}
+.pr .nt{grid-column:1/-1;margin:0;font-size:14.5px;color:var(--mute)}
+.faces{border-collapse:separate;border-spacing:6px;width:auto}
+.faces th,.faces td{border:0;border-radius:10px;text-align:center;padding:10px 14px}
+.faces td{background:color-mix(in srgb,var(--f5) 12%,var(--bg));font-family:Manrope;font-weight:700;font-size:17px;min-width:7em}
+.faces th{font-size:14px;color:var(--mute);font-weight:600}.faces th[scope=row]{text-align:right}
 @media(max-width:820px){.lam{grid-template-columns:1fr}}
 </style>
 <section class="band hero">
 <div class="wrap">
 <h2>Regiones anatómicas y términos de posición</h2>
-<p class="sub">Pulsa cada término y míralo sobre el perro.</p>
+<p class="sub">Pulsa cada término y míralo sobre el perro. Cada pareja de opuestos tiene su color. Cuando lo tengas, pasa a <b>¿Cuál es?</b>: te marco una flecha o una zona y eliges el término.</p>
+<div class="tools"><div class="seg" id="rgseg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="quiz" aria-pressed="false">¿Cuál es?</button></div></div>
 <div class="terms" id="terms"></div>
 <div class="lam">
 <svg id="dog" viewBox="0 0 680 400" role="img" aria-label="Perro de perfil con los términos de posición">
@@ -118,7 +167,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 </svg>
 <div>
 <div class="def" id="def" aria-live="polite"></div>
-<ul class="pairs">
+<ul class="pairs cz">
 <li>Los términos son siempre <b>relativos</b>: algo es "más dorsal que" otra cosa.</li>
 <li>Palmar = <b>palma</b> de la mano (pata delantera). Plantar = <b>planta</b> del pie (pata trasera).</li>
 <li>Axial / abaxial: en los dedos, cerca o lejos del eje central.</li>
@@ -135,23 +184,25 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .card ul{margin:0;padding-left:1.1em}.card li{margin-bottom:6px}
 .k{font-family:Manrope;font-weight:700}
 </style>
-<section class="band" id="terminos"><div class="wrap">
+<section class="band cz" id="terminos"><div class="wrap">
 <h2>Los términos de posición van por parejas de opuestos</h2>
-<div class="grid2">
-<div class="card"><h3>En el cuerpo</h3><ul>
-<li><span class="k">Dorsal / ventral:</span> hacia el lomo / hacia el vientre.</li>
-<li><span class="k">Craneal / caudal:</span> hacia la cabeza / hacia la cola.</li>
-<li><span class="k">Rostral:</span> solo dentro de la cabeza, hacia el hocico. Lo que se aleja del hocico es caudal.</li>
-<li><span class="k">Medial / lateral:</span> hacia el plano medio (sagital) / hacia el flanco. Un plano paralelo al medio es parasagital o paramediano.</li>
-</ul></div>
-<div class="card"><h3>En las extremidades</h3><ul>
-<li><span class="k">Proximal / distal:</span> cerca / lejos de la unión con el cuerpo.</li>
-<li><span class="k">Por encima del carpo o tarso:</span> delante es craneal, detrás es caudal.</li>
-<li><span class="k">Por debajo del carpo o tarso:</span> delante es dorsal; detrás es palmar (pata anterior) o plantar (pata posterior).</li>
-<li><span class="k">Axial / abaxial:</span> en los dedos, cerca / lejos del eje.</li>
-</ul></div>
+<p class="mute" style="margin-top:-4px">Cada término viene de una palabra que ya conoces. Si recuerdas el origen, recuerdas el término.</p>
+<div class="opp2">
+<div class="pr" style="--c:var(--f1)"><span class="t"><b>Dorsal</b><small>de <i>dorso</i>, espalda: hacia el lomo</small></span><i>⟷</i><span class="t"><b>Ventral</b><small>de <i>vientre</i>: hacia la tripa</small></span></div>
+<div class="pr" style="--c:var(--f2)"><span class="t"><b>Craneal</b><small>de <i>cráneo</i>: hacia la cabeza</small></span><i>⟷</i><span class="t"><b>Caudal</b><small>de <i>cauda</i>, cola en latín</small></span><p class="nt">Dentro de la cabeza no se dice craneal sino <b>rostral</b> (de <i>rostrum</i>, hocico): hacia el hocico. Lo que se aleja del hocico es caudal.</p></div>
+<div class="pr" style="--c:var(--f3)"><span class="t"><b>Medial</b><small>hacia el <i>medio</i> (plano sagital)</small></span><i>⟷</i><span class="t"><b>Lateral</b><small>hacia el <i>lado</i>, el flanco</small></span><p class="nt">Un plano paralelo al medio es <b>parasagital</b> o paramediano.</p></div>
+<div class="pr" style="--c:var(--f4)"><span class="t"><b>Proximal</b><small><i>próximo</i>: cerca de la unión con el cuerpo</small></span><i>⟷</i><span class="t"><b>Distal</b><small><i>distante</i>: lejos del cuerpo</small></span><p class="nt">En los dedos: <b>axial</b> / <b>abaxial</b>, cerca o lejos del eje.</p></div>
 </div>
-<p class="mute" style="margin-top:16px">Para comprobarlo: el ojo es caudal respecto a la nariz (más lejos del hocico dentro de la cabeza). La almohadilla de la pata trasera está en la cara plantar y distal.</p>
+<h3 style="margin-top:28px;color:var(--f5)">Caras de la pata: la línea del carpo o del tarso lo cambia todo</h3>
+<div class="scroll"><table class="faces">
+<thead><tr><td style="background:none"></td><th scope="col">Delante</th><th scope="col">Detrás</th></tr></thead>
+<tbody>
+<tr><th scope="row">Encima del carpo o tarso</th><td><b>Craneal</b></td><td><b>Caudal</b></td></tr>
+<tr><th scope="row">Debajo, pata delantera</th><td><b>Dorsal</b></td><td><b>Palmar</b></td></tr>
+<tr><th scope="row">Debajo, pata trasera</th><td><b>Dorsal</b></td><td><b>Plantar</b></td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">Las dos caras de <b>detrás</b> tienen nombre propio: <b>palmar</b> en la pata delantera (como la palma de la mano) y <b>plantar</b> en la trasera (como la planta del pie). Por encima de la línea se usa lo mismo que en el cuerpo.</p>
+<p class="mute" style="margin-top:12px">Para comprobarlo: el ojo es <b>caudal</b> respecto a la nariz (más lejos del hocico dentro de la cabeza). La almohadilla de la pata trasera está en la cara <b>plantar</b> y <b>distal</b>.</p>
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap quiz" data-quiz="regiones">
@@ -180,9 +231,10 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .tools input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
 .bone{cursor:pointer;outline:none}
 .bone .o{fill:var(--bline);stroke:var(--bline);stroke-width:3;stroke-linejoin:round}
-.bone .f{fill:var(--bone);transition:fill .15s}
+.bone .f{fill:var(--bf,var(--bone));transition:fill .15s}
 .bone .os{fill:none;stroke:var(--bline);stroke-width:5.5;stroke-linecap:round}
-.bone .fs{fill:none;stroke:var(--bone);stroke-width:3;stroke-linecap:round;transition:stroke .15s}
+.hits .h{fill:transparent;stroke:transparent;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}
+.bone .fs{fill:none;stroke:var(--bf,var(--bone));stroke-width:3;stroke-linecap:round;transition:stroke .15s}
 .bone:hover .f,.bone:focus-visible .f{fill:var(--bonehi)}.bone:hover .fs,.bone:focus-visible .fs{stroke:var(--bonehi)}
 .bone:focus-visible .o,.bone:focus-visible .os{stroke:var(--acc)}
 .bone.on .f{fill:var(--acc)}.bone.on .fs{stroke:var(--acc)}
@@ -194,6 +246,14 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .lbl line{stroke:var(--mute);stroke-width:1.2}
 .lbl.hot text{fill:var(--acc)}.lbl.hot line{stroke:var(--acc);stroke-width:2}
 .side{display:flex;flex-direction:column;gap:14px}
+#p-esqueleto{--r-cabeza:light-dark(#2f6fc4,#7fb0f0);--r-columna:light-dark(#d9480f,#ff9a66);--r-torax:light-dark(#1f8a62,#5fd1a3);--r-mtor:light-dark(#7c3aed,#b794f6);--r-mpel:light-dark(#be185d,#f08cba)}
+#skel.zonas .bone{--bf:color-mix(in srgb,var(--zc) 42%,var(--bone))}
+.zleg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.zleg button{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.zleg button[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);font-weight:600}
+#sklist .chips button{border-left:4px solid var(--c)}
+.limbs th.ft{color:var(--r-mtor)}.limbs th.ht{color:var(--r-mpel)}
+.limbs td:nth-child(2){border-left:4px solid var(--r-mtor)}.limbs td:nth-child(3){border-left:4px solid var(--r-mpel)}
 .info{background:var(--deep);color:var(--on-deep);border-radius:14px;padding:16px 18px;min-height:150px}
 .info .rg{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#9fc0e4;font-weight:600}
 .info b.n{font-family:Manrope;font-size:26px;display:block;margin:2px 0 6px;line-height:1.15}
@@ -231,9 +291,11 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 <option value="mpel">Miembro pélvico (trasero)</option>
 </select></label>
 <label id="sklblwrap"><input type="checkbox" id="sklbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" id="skcol" checked> Colorear por zonas</label>
 </div>
 <div class="sk">
-<svg id="skel" viewBox="0 0 800 480" role="group" aria-label="Esqueleto de perro de perfil, mirando a la derecha. Cada hueso se puede pulsar."></svg>
+<div><svg id="skel" class="zonas" viewBox="0 0 800 480" role="group" aria-label="Esqueleto de perro de perfil, mirando a la derecha. Cada hueso se puede pulsar."></svg>
+<div class="zleg" id="skleg" role="group" aria-label="Filtrar por zona"></div></div>
 <div class="side">
 <div class="info" id="skinfo" aria-live="polite"></div>
 <div id="sklist"></div>
@@ -248,7 +310,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .num{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 .num div{background:var(--bg);border-radius:12px;padding:14px 18px}.num b{font-family:Manrope;font-size:30px;display:block}
 </style>
-<section class="band" id="columna" style="background:var(--soft)"><div class="wrap">
+<section class="band cz" id="columna" style="background:var(--soft)"><div class="wrap">
 <h2>Columna del perro: 7, 13, 7, 3 y la cola</h2>
 <div class="num">
 <div><b>244</b>huesos en el gato (aprox.)</div>
@@ -257,36 +319,37 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 </div>
 <p class="mute">La variación se debe a las vértebras de la cola (coccígeas o caudales).</p>
 <div class="spine">
-<div class="vt" style="flex:7;background:var(--venbg);color:var(--ven)"><b>7</b><span>Cervicales</span></div>
-<div class="vt" style="flex:13;background:var(--deep);color:var(--on-deep)"><b>13</b><span>Torácicas</span></div>
-<div class="vt" style="flex:7;background:var(--venbg);color:var(--ven)"><b>7</b><span>Lumbares</span></div>
-<div class="vt" style="flex:4;background:var(--artbg);color:var(--art)"><b>3</b><span>Sacras</span></div>
+<div class="vt" style="flex:7;background:color-mix(in srgb,var(--r-columna) 14%,var(--bg));color:var(--r-columna)"><b>7</b><span>Cervicales<br><small>una semana</small></span></div>
+<div class="vt" style="flex:13;background:color-mix(in srgb,var(--r-torax) 16%,var(--bg));color:var(--r-torax)"><b>13</b><span>Torácicas<br><small>martes 13 · 13 pares de costillas</small></span></div>
+<div class="vt" style="flex:7;background:color-mix(in srgb,var(--r-columna) 14%,var(--bg));color:var(--r-columna)"><b>7</b><span>Lumbares<br><small>otra semana</small></span></div>
+<div class="vt" style="flex:4;background:color-mix(in srgb,var(--r-mpel) 14%,var(--bg));color:var(--r-mpel)"><b>3</b><span>Sacras<br><small>un trío</small></span></div>
 <div class="vt" style="flex:6;border:2px dashed var(--line);color:var(--mute)"><b>?</b><span>Caudales</span></div>
 </div>
 <table class="stack">
 <thead><tr><th>Región</th><th>Número</th><th>Qué forma</th></tr></thead>
 <tbody>
-<tr><td>Cervicales</td><td>7</td><td>Base ósea del cuello</td></tr>
-<tr><td>Torácicas</td><td>13</td><td>Se articulan con las costillas (13 pares)</td></tr>
-<tr><td>Lumbares</td><td>7</td><td>Base esquelética del lomo</td></tr>
-<tr><td>Sacras</td><td>3 fusionadas</td><td>Forman la pelvis junto con los coxales</td></tr>
-<tr><td>Caudales o coccígeas</td><td>Variable</td><td>Estructura ósea de la cola</td></tr>
+<tr><td>Cervicales</td><td><b>7</b></td><td>Base ósea del <b>cuello</b></td></tr>
+<tr><td>Torácicas</td><td><b>13</b></td><td>Se articulan con las <b>costillas</b> (13 pares)</td></tr>
+<tr><td>Lumbares</td><td><b>7</b></td><td>Base esquelética del <b>lomo</b></td></tr>
+<tr><td>Sacras</td><td><b>3</b> fusionadas</td><td>Forman la <b>pelvis</b> junto con los coxales</td></tr>
+<tr><td>Caudales o coccígeas</td><td><b>Variable</b></td><td>Estructura ósea de la <b>cola</b></td></tr>
 </tbody></table>
-<p style="margin-top:14px"><b>Truco:</b> cuello y lomo tienen las mismas, 7 cada uno, con las 13 torácicas en medio.</p>
+<div class="hook" style="--c:var(--r-columna);margin-top:16px"><h3>Para recordarlo: 7 · 13 · 7 · 3</h3><p>"<b>Una semana</b>, un <b>martes 13</b>, <b>otra semana</b> y un <b>trío</b>". Cuello y lomo tienen las mismas (7), con las 13 torácicas en medio, una por cada par de costillas.</p></div>
 </div></section>
 
-<section class="band" id="extremidades"><div class="wrap">
+<section class="band cz" id="extremidades"><div class="wrap">
 <h2>Las dos patas se leen igual, de arriba abajo</h2>
 <div class="scroll">
-<table class="stack">
-<thead><tr><th>Segmento</th><th>Miembro torácico (delantero)</th><th>Miembro pélvico (trasero)</th></tr></thead>
+<p class="mute" style="margin-top:-4px">Las dos patas siguen el mismo esquema: aprende una y la otra sale por equivalencia. Con el <b>Modo repaso</b> se tapan los huesos y solo queda el segmento.</p>
+<table class="stack limbs">
+<thead><tr><th>Segmento</th><th class="ft">Miembro torácico (delantero)</th><th class="ht">Miembro pélvico (trasero)</th></tr></thead>
 <tbody>
-<tr><td>Cintura</td><td>Escápula</td><td>Pelvis (coxales)</td></tr>
-<tr><td>Brazo / muslo</td><td>Húmero</td><td>Fémur</td></tr>
-<tr><td>Antebrazo / pierna</td><td>Radio (craneal) y cúbito (caudal)</td><td>Tibia (gruesa) y peroné (fino)</td></tr>
-<tr><td>Muñeca / tobillo</td><td>Carpo</td><td>Tarso (corvejón)</td></tr>
-<tr><td>Mano / pie</td><td>Metacarpo</td><td>Metatarso</td></tr>
-<tr><td>Dedos</td><td>Falanges</td><td>Falanges</td></tr>
+<tr><td>Cintura</td><td><b>Escápula</b></td><td><b>Pelvis</b> (coxales)</td></tr>
+<tr><td>Brazo / muslo</td><td><b>Húmero</b></td><td><b>Fémur</b></td></tr>
+<tr><td>Antebrazo / pierna</td><td><b>Radio</b> (craneal) y <b>cúbito</b> (caudal)</td><td><b>Tibia</b> (gruesa) y <b>peroné</b> (fino)</td></tr>
+<tr><td>Muñeca / tobillo</td><td><b>Carpo</b></td><td><b>Tarso</b> (corvejón)</td></tr>
+<tr><td>Mano / pie</td><td><b>Metacarpo</b></td><td><b>Metatarso</b></td></tr>
+<tr><td>Dedos</td><td><b>Falanges</b></td><td><b>Falanges</b></td></tr>
 </tbody></table>
 </div>
 <p style="margin-top:14px"><b>Truco:</b> "carpo y metacarpo" van delante (como la mano: <b>c</b> de <b>c</b>abeza); "tarso y metatarso" van detrás (como el pie: <b>t</b> de <b>t</b>rasero). La rodilla del perro es la articulación entre fémur y tibia; lo que parece una "rodilla al revés" en la pata trasera es el tarso.</p>
@@ -311,7 +374,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .rule{border-left:4px solid var(--acc);padding:10px 16px;background:var(--soft);margin:14px 0}
 @media(max-width:820px){.heart{grid-template-columns:1fr}}
 </style>
-<section class="band" id="corazon"><div class="wrap">
+<section class="band cz" id="corazon"><div class="wrap">
 <h2>El corazón: cuatro cámaras y dos circuitos</h2>
 <div class="heart">
 <svg viewBox="0 0 680 540" role="img" aria-label="Recorrido de la sangre por el corazón">
@@ -348,27 +411,108 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 <p><b>Cuatro cámaras:</b> aurícula (atrio) derecha e izquierda arriba, ventrículo derecho e izquierdo abajo. Cada aurícula se comunica con su ventrículo por el agujero atrioventricular, donde está la válvula: <b>tricúspide a la derecha</b> y <b>mitral a la izquierda</b>.</p>
 <div class="rule"><b>Regla clave:</b> las arterias salen del corazón por los ventrículos; las venas llegan por las aurículas. Por eso la arteria pulmonar lleva sangre sin oxígeno: es arteria porque sale del corazón.</div>
 <h3>Funciones del sistema cardiovascular</h3>
-<ul><li>Transportar nutrientes y oxígeno a todas las células.</li><li>Recoger sustancias tóxicas y llevarlas a los órganos de excreción.</li><li>Servir de vía para las hormonas.</li><li>Participar en la defensa inmunitaria.</li><li>Mantener la homeostasis (equilibrio del medio interno).</li></ul>
+<ul><li><b>Transportar</b> nutrientes y oxígeno a todas las células.</li><li><b>Recoger</b> sustancias tóxicas y llevarlas a los órganos de excreción.</li><li>Servir de vía para las <b>hormonas</b>.</li><li>Participar en la <b>defensa</b> inmunitaria.</li><li>Mantener la <b>homeostasis</b> (equilibrio del medio interno).</li></ul>
 </div>
 </div>
 </div></section>
 
-<section class="band" id="vasos" style="background:var(--soft)"><div class="wrap">
-<h2>Arterias, venas y la sangre</h2>
+<section class="band cz" id="trucos-cardio"><div class="wrap">
+<h2>Tres reglas para no confundirte nunca</h2>
 <div class="grid2">
-<div class="card" style="background:var(--bg)"><h3>Arterias y venas</h3><ul>
-<li>Las <b>arterias</b> tienen una capa muscular más gruesa y más fibras elásticas, porque aguantan la presión que llega del corazón.</li>
-<li><b>Las arterias tienen pulso; las venas no.</b></li>
-<li>El corazón se ve en una radiografía de tórax.</li></ul></div>
-<div class="card" style="background:var(--bg)"><h3>La sangre</h3><p style="margin-top:0">Es un tejido conectivo líquido. Debe su color rojo a la hemoglobina de los glóbulos rojos.</p><ul>
-<li><b>Funciones:</b> transporte (gases, nutrientes, desechos, hormonas, vitaminas, enzimas), regulación del pH y la temperatura, defensa e inmunidad, y coagulación.</li></ul></div>
-<div class="card" style="background:var(--bg)"><h3>Fase sólida o celular</h3><ul>
-<li><b>Eritrocitos</b> (glóbulos rojos): llevan oxígeno a las células.</li>
-<li><b>Leucocitos</b> (glóbulos blancos): defensa. Son neutrófilos, eosinófilos, basófilos, monocitos y linfocitos.</li>
-<li><b>Plaquetas:</b> coagulación, evitan hemorragias.</li></ul></div>
-<div class="card" style="background:var(--bg)"><h3>Fase líquida</h3><ul>
-<li><b>Plasma:</b> transporta las células, ayuda a mantener la presión arterial y regula la temperatura corporal.</li></ul>
-<p style="margin-bottom:0"><b>Truco para los leucocitos:</b> "Never Let Monkeys Eat Bananas", de más a menos abundante: Neutrófilos, Linfocitos, Monocitos, Eosinófilos, Basófilos.</p></div>
+<div class="hook" style="--c:var(--art)"><h3>Arteria = Aleja · Vena = Vuelve</h3><p>Las <b>arterias</b> se alejan del corazón y salen por los <b>ventrículos</b>. Las <b>venas</b> vuelven al corazón y llegan a las <b>aurículas</b>. Por eso la arteria pulmonar lleva sangre <b>sin oxígeno</b>: es arteria porque se aleja.</p></div>
+<div class="hook" style="--c:var(--ven)"><h3>Válvulas: LAB RAT</h3><p>Como "rata de laboratorio" en inglés: <b>L</b>eft <b>A</b>trium <b>B</b>icuspid (izquierda: <b>mitral</b>, de dos valvas) y <b>R</b>ight <b>A</b>trium <b>T</b>ricuspid (derecha: <b>tricúspide</b>). La mitral se llama así porque parece la mitra de un obispo, que tiene dos picos.</p></div>
+<div class="hook"><h3>Patologías: 3 congénitas + 1 adquirida</h3><p>Solo la <b>cardiomiopatía dilatada</b> es adquirida. Todas suelen aparecer como un <b>soplo</b> y todas se confirman con <b>ecocardiografía</b>. La congénita más frecuente: <b>conducto arterioso persistente</b>.</p></div>
+</div>
+</div></section>
+
+<style>
+#vasos{--pl:light-dark(#a8670c,#f6c35b);--er:var(--art);--le:light-dark(#5b3aa8,#c2a8f5);--pq:light-dark(#0e7c86,#4fd1c5)}
+#vasos h3.sec{font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:30px 0 12px}
+.avc{display:grid;grid-template-columns:minmax(6em,auto) 1fr 1fr;border-radius:14px;overflow:hidden;background:var(--bg)}
+.avc>div{padding:11px 14px;border-bottom:1px solid var(--line)}
+.avc .h{font-family:Manrope;font-weight:800;font-size:19px;border-bottom:0}
+.avc .h.a{background:var(--artbg);color:var(--art)}.avc .h.v{background:var(--venbg);color:var(--ven)}
+.avc .r{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;display:flex;align-items:center}
+.avc .a:not(.h){border-left:4px solid var(--art)}.avc .v:not(.h){border-left:4px solid var(--ven)}
+.avc>div:nth-last-child(-n+3){border-bottom:0}
+.bl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.tube{width:185px;height:auto}
+.tube text{font:600 13px Inter,sans-serif;fill:var(--ink)}.tube .s{font-weight:400;fill:var(--mute);font-size:12px}
+.trda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px}
+.trda div{background:var(--bg);border-radius:12px;padding:12px}
+.trda .l{display:block;font:800 32px/1 Manrope;color:var(--acc);margin-bottom:6px}
+.trda b{display:block;overflow-wrap:anywhere}.trda p{margin:0;font-size:14px;color:var(--mute)}
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.cc{--czb:color-mix(in srgb,var(--c) 45%,transparent);background:var(--bg);border-top:5px solid var(--c);border-radius:14px;padding:14px 16px}
+.cc .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.cc .hd svg{width:44px;height:44px;flex:none}
+.cc h4{margin:0;font:700 18px Manrope}.cc h4 small{display:block;font:500 13px Inter;color:var(--mute)}
+.cc .vb{margin:0 0 6px;font-family:Manrope;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}
+.cc ul{margin:0;padding-left:1.1em}.cc li{margin-bottom:4px;font-size:15px}
+.cc .ph{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.nlmeb{display:grid;gap:6px;margin-top:6px}
+.nlmeb div{display:flex;align-items:center;gap:10px}
+.nlmeb i{display:flex;align-items:center;height:34px;border-radius:8px;background:color-mix(in srgb,var(--le) 22%,var(--bg));border-left:5px solid var(--le);padding-left:10px;font-style:normal;font-weight:600;white-space:nowrap}
+.nlmeb span{font-size:14px;color:var(--mute)}
+.nlmeb u{text-decoration:none;font:800 18px Manrope;color:var(--le);margin-right:8px}
+@media(max-width:760px){.bl{grid-template-columns:1fr;justify-items:center}.avc{grid-template-columns:1fr 1fr}.avc .r{grid-column:1/-1;padding-bottom:0;border-bottom:0}.avc .h:first-child{display:none}}
+</style>
+<section class="band cz" id="vasos" style="background:var(--soft)"><div class="wrap">
+<h2>Arterias, venas y la sangre</h2>
+
+<h3 class="sec">1 · Arterias y venas, cara a cara</h3>
+<div class="avc" role="table" aria-label="Diferencias entre arterias y venas">
+<div class="h r" role="columnheader"></div><div class="h a" role="columnheader">Arterias</div><div class="h v" role="columnheader">Venas</div>
+<div class="r" role="rowheader">Sentido</div><div class="a">Se <b>alejan</b> del corazón: salen por los <b>ventrículos</b></div><div class="v"><b>Vuelven</b> al corazón: llegan a las <b>aurículas</b></div>
+<div class="r" role="rowheader">Pared</div><div class="a">Capa muscular <b>más gruesa</b> y más <b>fibras elásticas</b></div><div class="v">Pared <b>más fina</b></div>
+<div class="r" role="rowheader">¿Por qué?</div><div class="a">Aguantan la <b>presión</b> que llega del corazón</div><div class="v">La sangre vuelve con menos presión</div>
+<div class="r" role="rowheader">Pulso</div><div class="a"><b>Sí</b> tienen pulso</div><div class="v"><b>No</b> tienen pulso</div>
+</div>
+<p class="mute" style="margin:10px 0 0;font-size:15px">Recuerda: <b>A</b>rteria = <b>A</b>leja, <b>V</b>ena = <b>V</b>uelve. El corazón se ve en una <b>radiografía de tórax</b>.</p>
+
+<h3 class="sec">2 · Qué es la sangre y para qué sirve</h3>
+<div class="bl">
+<svg class="tube" viewBox="0 0 185 250" role="img" aria-label="Tubo de sangre centrifugada: plasma arriba, una capa blanca fina y glóbulos rojos abajo">
+<path d="M30 20 L30 210 Q30 236 55 236 Q80 236 80 210 L80 20" fill="none" stroke="var(--mute)" stroke-width="2"/>
+<rect x="31" y="40" width="48" height="92" fill="var(--pl)" fill-opacity=".45"/>
+<rect x="31" y="132" width="48" height="7" fill="#f4f1ea" stroke="var(--le)" stroke-width="1"/>
+<path d="M31 139 L79 139 L79 210 Q79 235 55 235 Q31 235 31 210 Z" fill="var(--er)"/>
+<line x1="84" y1="86" x2="94" y2="86" stroke="var(--mute)"/><text x="97" y="82">Plasma</text><text class="s" x="97" y="97">50–60 %</text>
+<line x1="84" y1="135" x2="94" y2="135" stroke="var(--mute)"/><text class="s" x="97" y="131">leucocitos</text><text class="s" x="97" y="145">y plaquetas</text>
+<line x1="84" y1="190" x2="94" y2="190" stroke="var(--mute)"/><text x="97" y="186">Células</text><text class="s" x="97" y="201">40–60 %</text>
+</svg>
+<div>
+<p style="margin-top:0">Es un <b>tejido conectivo líquido</b>. Debe su color rojo a la <b>hemoglobina</b> de los glóbulos rojos. Si centrifugas un tubo, se separa en <b>dos fases</b>: el <b>plasma</b> (líquida) arriba y las <b>células</b> (sólida) abajo.</p>
+<p style="margin:14px 0 0;font-weight:600">Sus 4 funciones: recuerda <span style="color:var(--acc);letter-spacing:.08em">T·R·D·A</span></p>
+<div class="trda">
+<div><span class="l">T</span><b>Transporte</b><p>gases, nutrientes, desechos, hormonas, vitaminas, enzimas</p></div>
+<div><span class="l">R</span><b>Regulación</b><p>del pH y de la temperatura</p></div>
+<div><span class="l">D</span><b>Defensa</b><p>e inmunidad</p></div>
+<div><span class="l">A</span><b>Antihemorrágica</b><p>la coagulación</p></div>
+</div>
+</div>
+</div>
+
+<h3 class="sec">3 · Sus cuatro componentes, un verbo cada uno</h3>
+<div class="comp">
+<div class="cc" style="--c:var(--pl)"><div class="hd"><svg viewBox="0 0 44 44"><path d="M22 5 C30 16 35 23 35 29 A13 13 0 0 1 9 29 C9 23 14 16 22 5 Z" fill="var(--c)" fill-opacity=".4" stroke="var(--c)" stroke-width="2.4"/></svg><h4>Plasma<small>fase líquida</small></h4></div>
+<p class="vb"><b>Transporta</b></p><ul><li>Lleva las <b>células</b>.</li><li>Ayuda a mantener la <b>presión arterial</b>.</li><li>Regula la <b>temperatura</b> corporal.</li></ul></div>
+<div class="cc" style="--c:var(--er)"><div class="hd"><svg viewBox="0 0 44 44"><ellipse cx="22" cy="22" rx="17" ry="14" fill="var(--c)" stroke="var(--c)" stroke-width="2"/><ellipse cx="22" cy="22" rx="8" ry="6" fill="var(--bg)" fill-opacity=".45"/></svg><h4>Eritrocitos<small>glóbulos rojos · fase sólida</small></h4></div>
+<p class="vb"><b>Llevan oxígeno</b></p><ul><li>Llevan el <b>oxígeno</b> a las células.</li><li>Su <b>hemoglobina</b> da el color rojo.</li></ul></div>
+<div class="cc" style="--c:var(--le)"><div class="hd"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="var(--c)" fill-opacity=".25" stroke="var(--c)" stroke-width="2.4"/><path d="M13 20 Q16 13 21 18 Q25 12 29 18 Q34 21 29 26 Q24 30 20 26 Q14 28 13 20 Z" fill="var(--c)"/></svg><h4>Leucocitos<small>glóbulos blancos · fase sólida</small></h4></div>
+<p class="vb"><b>Defienden</b></p><ul><li>Son la <b>defensa</b> del cuerpo.</li><li>Hay <b>5 tipos</b> (abajo).</li></ul></div>
+<div class="cc" style="--c:var(--pq)"><div class="hd"><svg viewBox="0 0 44 44"><g fill="var(--c)"><path d="M10 14 Q15 9 19 14 Q17 20 11 19 Z"/><path d="M25 10 Q32 9 31 16 Q26 18 24 14 Z"/><path d="M15 27 Q21 23 24 29 Q20 34 15 32 Z"/><path d="M29 25 Q35 24 34 31 Q29 34 27 29 Z"/></g></svg><h4>Plaquetas<small>trombocitos · fase sólida</small></h4></div>
+<p class="vb"><b>Coagulan</b></p><ul><li>Forman el <b>coágulo</b>.</li><li>Evitan <b>hemorragias</b>.</li></ul></div>
+</div>
+
+<h3 class="sec">4 · Los 5 leucocitos, de más a menos abundante</h3>
+<p style="margin:0 0 8px">"<b>N</b>ever <b>L</b>et <b>M</b>onkeys <b>E</b>at <b>B</b>ananas" (nunca dejes que los monos coman plátanos):</p>
+<div class="nlmeb">
+<div><i style="width:min(100%,340px)"><u>N</u><b>Neutrófilos</b></i><span>los más abundantes</span></div>
+<div><i style="width:min(85%,280px)"><u>L</u><b>Linfocitos</b></i></div>
+<div><i style="width:min(70%,225px)"><u>M</u><b>Monocitos</b></i></div>
+<div><i style="width:min(60%,190px)"><u>E</u><b>Eosinófilos</b></i></div>
+<div><i style="width:min(50%,160px)"><u>B</u><b>Basófilos</b></i><span>los más escasos</span></div>
 </div>
 </div></section>
 
@@ -504,20 +648,22 @@ setMode('explore');
 
 <style>
 .pat td:first-child{font-family:Manrope;font-weight:700;width:14em}
+@media(max-width:1000px){.pat{font-size:15px}.pat td:first-child{width:auto;min-width:8em}.pat th,.pat td{padding:10px 8px}}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--artbg);color:var(--art);margin-top:4px;font-family:Inter;font-weight:500}
 .tag.c{background:var(--venbg);color:var(--ven)}
+.pk{display:block;margin-top:8px;font:600 13.5px/1.35 Inter;color:var(--acc)}
 </style>
-<section class="band" id="patologias"><div class="wrap">
+<section class="band cz" id="patologias"><div class="wrap">
 <h2>Cuatro patologías: todas se confirman con ecocardiografía</h2>
 <p>Casi todas se detectan primero por un <b>soplo</b>. Tres son congénitas; la cardiomiopatía dilatada es adquirida y progresiva.</p>
 <div class="scroll">
 <table class="stack pat">
 <thead><tr><th>Patología</th><th>Qué es</th><th>A quién afecta</th><th>Diagnóstico</th><th>Tratamiento</th></tr></thead>
 <tbody>
-<tr><td>Cardiomiopatía dilatada<br><span class="tag">Adquirida</span></td><td>El miocardio se dilata y pierde fuerza para contraerse. Lleva a hipotensión, debilidad, intolerancia al ejercicio y a menudo insuficiencia cardíaca. Larga fase sin síntomas. Perros y gatos.</td><td>Perros de más de 15 kg, de 4 a 8 años: Bóxer, Dogo alemán, Dobermann, Terranova.</td><td>Taquicardia, ritmo de galope, soplo sistólico, taquipnea, disnea. Radiografía: cardiomegalia generalizada. Se confirma con ecocardiografía.</td><td>Causa desconocida: diuréticos, antiarrítmicos, dieta baja en sodio, vitamina E y aceites de pescado.</td></tr>
-<tr><td>Estenosis pulmonar<br><span class="tag c">Congénita</span></td><td>Estrechamiento de la válvula pulmonar (entre ventrículo derecho y arteria pulmonar). Baja el flujo pulmonar y sube la presión del ventrículo derecho. Si es grave: fallo congestivo derecho, arritmias, síncopes, muerte súbita.</td><td>Rara en gatos. Beagle, Bóxer, Chihuahua, Cocker inglés, Bulldog inglés, Bullmastiff, Samoyedo, Schnauzer miniatura, Westie.</td><td>Soplo en una auscultación rutinaria. Electrocardiografía, radiografía torácica y ecocardiografía (la más precisa).</td><td>Betabloqueantes cuando hay fallo congestivo derecho. En casos graves, valvuloplastia de balón.</td></tr>
-<tr><td>Defecto del septo interventricular<br><span class="tag c">Congénita</span></td><td>Orificio en el tabique entre ventrículos; la sangre pasa de izquierda a derecha. Suele ser asintomático; si es grave: insuficiencia cardíaca, disnea con tos seca, intolerancia al ejercicio, síncope.</td><td>Bulldog inglés, Basset hound, Westie, Caniche.</td><td>Soplo: cuanto más pequeño el agujero, más intenso. Radiografía: cardiomegalia. Se confirma con ecocardiografía.</td><td>Tratar la insuficiencia cardíaca; a veces cirugía por cateterismo o a corazón abierto.</td></tr>
-<tr><td>Conducto arterioso persistente<br><span class="tag c">Congénita</span></td><td>El conducto fetal entre arteria pulmonar y aorta no se cierra al nacer (debería convertirse en ligamento arterioso). La sangre pasa de la aorta a la arteria pulmonar y sobrecarga la circulación pulmonar y el lado izquierdo.</td><td><b>La cardiopatía congénita más frecuente en perros.</b> Pastor alemán, Caniche, Bichón maltés, Collie, Pomerania, Yorkshire.</td><td>Soplo en ambas fases del ciclo cardíaco. Radiografía latero-lateral: dilatación del arco aórtico y del lado izquierdo. Se confirma con ecocardiografía.</td><td>Medicación si hay insuficiencia o arritmias, pero lo indicado es cirugía: toracotomía con ligadura o cierre por cateterismo.</td></tr>
+<tr><td>Cardiomiopatía dilatada<br><span class="tag">Adquirida</span><span class="pk"><b>Clave:</b> Corazón grande y sin fuerza · perro grande, 4–8 años</span></td><td>El miocardio se dilata y pierde fuerza para contraerse. Lleva a hipotensión, debilidad, intolerancia al ejercicio y a menudo insuficiencia cardíaca. Larga fase sin síntomas. Perros y gatos.</td><td>Perros de <b>más de 15 kg</b>, de <b>4 a 8 años</b>: Bóxer, Dogo alemán, Dobermann, Terranova.</td><td>Taquicardia, ritmo de galope, soplo sistólico, taquipnea, disnea. Radiografía: <b>cardiomegalia</b> generalizada. Se confirma con ecocardiografía.</td><td>Causa desconocida: diuréticos, antiarrítmicos, dieta baja en sodio, vitamina E y aceites de pescado.</td></tr>
+<tr><td>Estenosis pulmonar<br><span class="tag c">Congénita</span><span class="pk"><b>Clave:</b> Válvula pulmonar estrecha · sufre el lado derecho</span></td><td>Estrechamiento de la <b>válvula pulmonar</b> (entre ventrículo derecho y arteria pulmonar). Baja el flujo pulmonar y sube la presión del ventrículo derecho. Si es grave: fallo congestivo derecho, arritmias, síncopes, muerte súbita.</td><td>Rara en gatos. Beagle, Bóxer, Chihuahua, Cocker inglés, Bulldog inglés, Bullmastiff, Samoyedo, Schnauzer miniatura, Westie.</td><td>Soplo en una auscultación rutinaria. Electrocardiografía, radiografía torácica y ecocardiografía (la más precisa).</td><td>Betabloqueantes cuando hay fallo congestivo derecho. En casos graves, <b>valvuloplastia de balón</b>.</td></tr>
+<tr><td>Defecto del septo interventricular<br><span class="tag c">Congénita</span><span class="pk"><b>Clave:</b> Agujero entre ventrículos · cuanto más pequeño, más suena</span></td><td>Orificio en el tabique entre ventrículos; la sangre pasa de izquierda a derecha. Suele ser asintomático; si es grave: insuficiencia cardíaca, disnea con tos seca, intolerancia al ejercicio, síncope.</td><td>Bulldog inglés, Basset hound, Westie, Caniche.</td><td>Soplo: cuanto <b>más pequeño</b> el agujero, <b>más intenso</b>. Radiografía: cardiomegalia. Se confirma con ecocardiografía.</td><td>Tratar la insuficiencia cardíaca; a veces cirugía por cateterismo o a corazón abierto.</td></tr>
+<tr><td>Conducto arterioso persistente<br><span class="tag c">Congénita</span><span class="pk"><b>Clave:</b> El conducto fetal no se cierra · la más frecuente</span></td><td>El conducto fetal entre arteria pulmonar y aorta no se cierra al nacer (debería convertirse en ligamento arterioso). La sangre pasa de la aorta a la arteria pulmonar y sobrecarga la circulación pulmonar y el lado izquierdo.</td><td><b>La cardiopatía congénita más frecuente en perros.</b> Pastor alemán, Caniche, Bichón maltés, Collie, Pomerania, Yorkshire.</td><td>Soplo en <b>ambas fases</b> del ciclo cardíaco. Radiografía latero-lateral: dilatación del arco aórtico y del lado izquierdo. Se confirma con ecocardiografía.</td><td>Medicación si hay insuficiencia o arritmias, pero lo indicado es cirugía: <b>toracotomía con ligadura</b> o cierre por cateterismo.</td></tr>
 </tbody></table>
 </div>
 </div></section>
@@ -607,20 +753,259 @@ setMode('explore');
 <div id="exlist"></div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band cz"><div class="wrap">
 <h2>Trucos para recordarlo</h2>
 <div class="grid2">
-<div class="card"><h3>Línea superior, de delante hacia atrás</h3><p style="margin:0"><b>Cruz, Dorso, Lomo, Grupa y Cola.</b> La cruz es el punto más alto, encima de los omóplatos, y ahí se mide la altura del perro. Debajo del dorso están las 13 vértebras torácicas; debajo del lomo, las 7 lumbares; debajo de la grupa, el sacro y la pelvis.</p></div>
-<div class="card"><h3>Las dos patas se corresponden</h3><ul>
-<li><span class="k">Carpo ↔ tarso:</span> la muñeca y el tobillo.</li>
-<li><span class="k">Metacarpo ↔ metatarso:</span> el tramo entre esa articulación y los dedos.</li>
-<li><span class="k">Codo ↔ rodilla:</span> el codo apunta hacia atrás y la rodilla hacia delante.</li>
-<li>El <b>extremo del corvejón</b> es la punta del calcáneo, en la parte de atrás del tarso.</li></ul></div>
+<div class="hook" style="--c:var(--z2)"><h3>Línea superior, de delante hacia atrás</h3><p><b>Cruz</b>, <b>Dorso</b>, <b>Lomo</b>, <b>Grupa</b> y <b>Cola</b>. Frase para recordar el orden: "<b>C</b>on <b>D</b>os <b>L</b>imones <b>G</b>ano <b>C</b>opas".</p>
+<p style="margin-top:8px">La cruz es el punto más alto, encima de los omóplatos: ahí se mide la <b>altura</b> del perro. Debajo del dorso están las <b>13 torácicas</b>; debajo del lomo, las <b>7 lumbares</b>; debajo de la grupa, el <b>sacro</b> y la pelvis.</p></div>
+<div class="hook" style="--c:var(--z4)"><h3>Las dos patas se corresponden</h3><ul style="margin:0;padding-left:1.1em">
+<li><b>Carpo</b> ↔ <b>tarso</b>: la muñeca y el tobillo.</li>
+<li><b>Metacarpo</b> ↔ <b>metatarso</b>: el tramo entre esa articulación y los dedos.</li>
+<li><b>Codo</b> ↔ <b>rodilla</b>: el codo apunta hacia <b>atrás</b> y la rodilla hacia <b>delante</b>.</li>
+<li>El <b>extremo del corvejón</b> es la punta del <b>calcáneo</b>, en la parte de atrás del tarso.</li></ul></div>
 </div>
 </div></section>
 
 </div>
+
+<!-- ============ 5. SISTEMA LINFÁTICO ============ -->
+<div class="panel" id="p-linfatico" hidden>
+
+<style>
+#p-linfatico{--vas:light-dark(#0e7c86,#4fd1c5);--gan:light-dark(#6d3fc7,#b794f6);--baz:light-dark(#c2255c,#f783ac);--tim:light-dark(#2f855a,#68d391);--med:light-dark(#9c6b1f,#e0b46a);--lf:var(--gan);--lfbg:light-dark(#efe8fb,#2a1f45)}
+.lfhero{background:var(--deep);color:var(--on-deep)}
+.lfhero .sub{color:#c4d4e6}
+.lfhero{--vas:#4fd1c5;--gan:#b794f6;--baz:#f783ac;--tim:#68d391;--czb:#2f5580}
+.lfparts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0 6px}
+.lfc{--c:var(--gan);--czb:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 14%,#0a2440);border-top:5px solid var(--c);border-radius:14px;padding:14px 16px 16px;display:grid;grid-template-columns:46px 1fr;gap:2px 12px;align-content:start}
+.ic{width:46px;height:46px;flex:none}
+.lfc .ic{grid-row:span 3}
+.lfc h3{margin:0;font-size:18px;color:#fff}.lfc h3 small{font:500 13px Inter;color:#9fb6cf}
+.lfc .vb{margin:0;font-size:15.5px;color:#e6edf3}.lfc .vb b{font-family:Manrope;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}
+.lfc .ex{margin:4px 0 0;color:#a9bdd2;font-size:14.5px;grid-column:2}
+.lfhint{font-size:14px;color:#9fb6cf;margin:4px 0 0}
+.ddt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ddt div{background:#0a2440;border-radius:12px;padding:12px 14px}
+.ddt .l{display:block;font:800 36px/1 Manrope;color:#ffb08a;margin-bottom:6px}
+.ddt b{display:block;color:#fff}.ddt p{margin:0;font-size:14.5px;color:#a9bdd2}
+.mn{color:#ffb08a;letter-spacing:.08em}
+.lfa{display:flex;gap:14px;align-items:flex-start;background:#0a2440;border-radius:12px;padding:14px 16px}
+.lfa dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline}
+.lfa dt{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:#9fb6cf;font-weight:600}
+.lfa dd{margin:0}.lfa dd b{color:#ffe7a3}
+@media(max-width:560px){.ddt{grid-template-columns:1fr}}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:-1px}
+.orgc{border-top:5px solid var(--c)}.orgc .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}.orgc .hd h3{margin:0}.orgc .hd p{margin:0;font-family:Manrope;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--c)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}
+.flow span{background:color-mix(in srgb,var(--c) 12%,var(--bg));color:var(--ink);border:1.5px solid var(--c);border-left-width:6px;border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px}
+.flow i{font-style:normal;color:var(--mute);font-weight:700}
+#lfdog .body{fill:var(--dog);stroke:var(--dogl);stroke-width:1.2}
+.lfpt{cursor:pointer;outline:none}
+.lfpt .m{stroke-width:2.5;transition:fill .15s}
+.lfpt.g .m{fill:var(--bg);stroke:var(--lf)}
+.lfpt.g text{font:700 12px Inter,sans-serif;fill:var(--lf);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lfpt.o .m{fill-opacity:.75;stroke-width:2}
+.lfpt:hover .m{stroke-width:4}
+.lfpt:focus-visible .m{stroke:var(--acc)!important;stroke-width:4}
+.lfpt.on .m{fill:var(--acc)!important;stroke:var(--acc)!important;fill-opacity:1}.lfpt.on text{fill:#fff}
+.lfpt.ok .m{fill:var(--ok)!important;stroke:var(--ok)!important;fill-opacity:1}.lfpt.ok text{fill:#fff}
+.lfpt.bad .m{fill:var(--art)!important;stroke:var(--art)!important;fill-opacity:1}.lfpt.bad text{fill:#fff}
+.lfl{display:none;pointer-events:none}.lfl.show{display:inline}
+.lfl text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.lfl line{stroke:var(--mute);stroke-width:1.2}
+.lfkey{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.lfkey span{display:inline-flex;align-items:center;gap:6px}
+.lfkey i{width:12px;height:12px;border-radius:50%;display:inline-block;border:2.5px solid var(--gan)}
+.lfkey i.b{border:0;border-radius:3px;background:var(--baz)}.lfkey i.t{border:0;border-radius:3px;background:var(--tim)}
+.lfcmp td:first-child{font-family:Manrope;font-weight:700;width:9em}
+.lfnote{border-left:4px solid var(--lf);padding:10px 16px;background:var(--lfbg);margin:14px 0;border-radius:0 10px 10px 0}
+</style>
+
+
+<section class="band lfhero cz"><div class="wrap">
+<h2>Sistema linfático: la red de defensa del cuerpo</h2>
+<p class="sub">Es parte fundamental del <b>sistema inmunitario</b>. Lo forman cuatro piezas, y cada una tiene <b>un verbo</b> que la resume:</p>
+<div class="lfparts">
+<div class="lfc" style="--c:var(--vas)"><svg class="ic"><use href="#ic-vas"/></svg><h3>Vasos linfáticos</h3><p class="vb"><b>Transportan</b> la linfa</p><p class="ex">Son los tubos por donde circula.</p></div>
+<div class="lfc" style="--c:var(--gan)"><svg class="ic"><use href="#ic-gan"/></svg><h3>Ganglios <small>(nódulos o nodos)</small></h3><p class="vb"><b>Filtran</b> la linfa</p><p class="ex">Pequeños y ovalados. Activan la respuesta inmune.</p></div>
+<div class="lfc" style="--c:var(--baz)"><svg class="ic"><use href="#ic-baz"/></svg><h3>Bazo</h3><p class="vb"><b>Reserva y filtra</b> la sangre</p><p class="ex">Abdomen, craneal izquierdo, pegado al estómago.</p></div>
+<div class="lfc" style="--c:var(--tim)"><svg class="ic"><use href="#ic-tim"/></svg><h3>Timo</h3><p class="vb"><b>Madura</b> los linfocitos T</p><p class="ex">Tórax, delante del corazón. Importante en el joven.</p></div>
+</div>
+<p class="lfhint">Cada pieza tiene su color en toda la pestaña: en el perro, en las fichas, en la tabla y en el camino de la linfa.</p>
+<div class="grid2" style="margin-top:26px">
+<div><h3>Sus funciones: recuerda <span class="mn">D·D·T</span></h3>
+<div class="ddt">
+<div><span class="l">D</span><b>Defensa</b><p>del organismo (inmunidad)</p></div>
+<div><span class="l">D</span><b>Drenaje</b><p>de líquidos de los tejidos</p></div>
+<div><span class="l">T</span><b>Transporte</b><p>de grasas desde el intestino</p></div>
+</div></div>
+<div><h3>¿Qué es la linfa?</h3>
+<div class="lfa"><svg class="ic"><use href="#ic-gota"/></svg><dl>
+<dt>Aspecto</dt><dd><b>Transparente o amarillenta</b>, casi todo agua</dd>
+<dt>Contiene</dt><dd><b>Linfocitos</b> (glóbulos blancos)</dd>
+<dt>Transporta</dt><dd><b>Proteínas, grasas y desechos</b></dd>
+</dl></div></div>
+</div>
+</div></section>
+
+<section class="band" id="lamina-linfatica"><div class="wrap">
+<h2>Ganglios palpables en perros y gatos</h2>
+<p class="mute" style="margin-top:-4px">Hay cinco grupos que se notan al tacto bajo la piel. Toca cada número, el bazo o el timo para ver qué es. Luego pasa a <b>¿Dónde está?</b>: te digo un nombre y tocas el sitio. Los que falles vuelven a salir al final.</p>
+<div class="tools">
+<div class="seg" id="lfseg" role="group" aria-label="Modo de estudio">
+<button type="button" data-m="explore" aria-pressed="true">Explorar</button>
+<button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button>
+</div>
+<label id="lflblwrap"><input type="checkbox" id="lflbl"> Mostrar todos los nombres</label>
+</div>
+<div class="sk">
+<div>
+<svg id="lfdog" viewBox="20 0 640 440" role="group" aria-label="Perro de perfil mirando a la izquierda, con los ganglios palpables, el bazo y el timo. Cada uno se puede pulsar.">
+<g class="body">
+<path d="M472 202 L510 205 Q548 222 550 250 L550 330 L560 422 L505 422 L518 360 L515 330 L485 290 L475 240 Z"/>
+<path d="M550 193 L580 145 L598 145 L562 192 Z"/>
+<path d="M215 160 Q330 168 400 172 Q470 172 525 162 Q557 170 557 215 Q557 285 470 295 Q390 310 300 305 Q205 300 200 245 Q198 190 215 160 Z"/>
+<path d="M205 188 L255 188 L278 225 L278 340 L285 422 L232 422 L230 340 L215 280 L203 230 Z"/>
+<path d="M143 90 L133 178 L170 217 L220 245 L212 160 L180 120 Z"/>
+<circle cx="120" cy="128" r="55"/>
+<rect x="43" y="125" width="65" height="56" rx="14"/>
+<path d="M143 15 L115 90 L178 92 Z"/>
+</g>
+<circle cx="88" cy="122" r="4" fill="var(--ink)"/>
+<ellipse cx="308" cy="246" rx="21" ry="27" transform="rotate(-20 308 246)" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="308" y="250" font-size="11" fill="var(--mute)" text-anchor="middle" font-family="Inter,sans-serif">corazón</text>
+<line x1="20" y1="424" x2="660" y2="424" stroke="var(--line)" stroke-width="2"/>
+<g id="lfpts"></g>
+</svg>
+<div class="lfkey"><span><i></i>Ganglio palpable</span><span><i class="b"></i>Bazo (dentro del abdomen)</span><span><i class="t"></i>Timo (dentro del tórax)</span></div>
+<p class="mute" style="font-size:14px;margin:6px 0 0">El perro mira a la izquierda, así que ves su lado izquierdo: justo el lado donde está el bazo.</p>
+</div>
+<div class="side">
+<div class="info" id="lfinfo" aria-live="polite"></div>
+</div>
+</div>
+<div class="lfnote cz"><b>Los ganglios son filtros</b> que atrapan gérmenes o células dañadas y producen células inmunitarias. Si un ganglio está <b>aumentado de tamaño</b>, es síntoma de que hay una <b>inflamación o infección</b>.</div>
+</div></section>
+
+<section class="band cz" id="bazo-timo" style="background:var(--soft)"><div class="wrap">
+<h2>Bazo y timo, cara a cara</h2>
+<div class="grid2">
+<div class="card orgc" style="background:var(--bg);--c:var(--baz)"><div class="hd"><svg class="ic"><use href="#ic-baz"/></svg><div><h3>Bazo</h3><p>Reserva y filtra la sangre</p></div></div>
+<p style="margin-top:0">Alojado en la <b>parte craneal izquierda del abdomen</b>, unido a la <b>curvatura mayor del estómago</b>. Es blando, alargado y muy vascularizado porque contiene mucha sangre. En perro y gato tiene forma acampanada.</p>
+<p>Cuando está <b>relajado aumenta varias veces de tamaño</b> respecto a su estado contraído. Por eso es un depósito muy eficaz de células sanguíneas que se sacan en momentos de estrés.</p>
+<h3 style="font-size:16px">Funciones</h3><ul>
+<li><b>Reserva sanguínea:</b> almacena sangre y la libera en emergencias (hemorragias).</li>
+<li><b>Retira partículas de la circulación:</b> elimina glóbulos rojos viejos o dañados y microorganismos de la sangre.</li>
+<li><b>Defensa inmunológica:</b> produce y almacena linfocitos y ayuda a responder a infecciones.</li></ul>
+<h3 style="font-size:16px;margin-top:12px">Qué le puede pasar</h3><ul>
+<li>Aumentar de tamaño: <b>esplenomegalia</b>.</li>
+<li>Romperse por un traumatismo.</li>
+<li>Desarrollar tumores, frecuente en perros adultos.</li></ul></div>
+<div class="card orgc" style="background:var(--bg);--c:var(--tim)"><div class="hd"><svg class="ic"><use href="#ic-tim"/></svg><div><h3>Timo</h3><p>Madura los linfocitos T</p></div></div>
+<p style="margin-top:0">En el <b>tórax, delante del corazón</b>. Tiene más importancia en el <b>animal joven</b>: empieza a contraerse en la <b>pubertad</b> y puede llegar a desaparecer por completo.</p>
+<p>Es un órgano vital por su papel en el <b>desarrollo post-natal</b> y en el mantenimiento de la <b>competencia inmunológica</b>.</p>
+<h3 style="font-size:16px">Función</h3><ul>
+<li>Es el encargado de <b>madurar los linfocitos T</b>.</li>
+<li>Una vez maduros, pasan a la <b>sangre</b> y a los <b>ganglios linfáticos</b> para cumplir su función defensiva.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band cz" id="linfocitos"><div class="wrap">
+<h2>Linfocitos B y T: dónde se forman</h2>
+<div class="scroll">
+<table class="stack lfcmp">
+<thead><tr><th>Lugar</th><th>Qué hace</th><th>Truco</th></tr></thead>
+<tbody>
+<tr><td><i class="dot" style="--c:var(--med)"></i>Médula ósea</td><td>Produce los <b>linfocitos B</b> (papel inmunológico) y participa en la formación de otros componentes de la sangre: glóbulos blancos (linfocitos, monocitos y células plasmáticas).</td><td><b>B</b> de "bone", hueso en inglés.</td></tr>
+<tr><td><i class="dot" style="--c:var(--tim)"></i>Timo</td><td>Madura los <b>linfocitos T</b>, que luego pasan a la sangre y a los ganglios.</td><td><b>T</b> de timo.</td></tr>
+<tr><td><i class="dot" style="--c:var(--gan)"></i>Ganglios linfáticos</td><td>Pequeñas estructuras ovaladas que <b>filtran la linfa</b>, almacenan y maduran los glóbulos blancos y activan la respuesta inmune.</td><td>Son los "puestos de control" del camino de la linfa.</td></tr>
+<tr><td><i class="dot" style="--c:var(--baz)"></i>Bazo</td><td>Produce y almacena linfocitos, y filtra la sangre (no la linfa).</td><td>Ganglio filtra linfa; bazo filtra sangre.</td></tr>
+</tbody></table>
+</div>
+<h3 style="margin-top:26px">El camino de la linfa</h3>
+<div class="flow"><span style="--c:var(--mute)">Líquido de los tejidos</span><i>→</i><span style="--c:var(--vas)">Vasos linfáticos</span><i>→</i><span style="--c:var(--gan)">Ganglios (filtran)</span><i>→</i><span style="--c:var(--art)">Vuelve a la sangre</span></div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap quiz" data-quiz="linfatico">
+<h2>Ponte a prueba: sistema linfático</h2>
+<div class="mute qcount"></div>
+<div class="qbar"><i class="qfill"></i></div>
+<div class="qbody"></div>
+</div></section>
+
+</div>
+
+<script>
+/* ---------- 5. Sistema linfático: lámina ---------- */
+{
+/* id: [nombre, otro nombre, tipo g|b|t, x, y, etiqueta [x,y,anclaje], descripción, truco] */
+const L={
+mandibular:["Ganglios mandibulares","o submandibulares","g",150,192,[50,222,'start'],"Debajo de la mandíbula, cerca de su ángulo. Recogen la linfa de la cabeza y la boca.","Mandíbula → mandibulares."],
+prescapular:["Ganglios prescapulares","o cervicales superficiales","g",205,205,[196,290,'end'],"Delante de la escápula, en la base del cuello.","Pre-escapular = delante del omóplato."],
+axilar:["Ganglios axilares","","g",286,286,[300,345,'start'],"En la axila, entre la pata delantera y el tórax.","Axila = el sobaco del perro."],
+inguinal:["Ganglios inguinales superficiales","","g",480,292,[470,372,'end'],"En la ingle, entre el abdomen y la cara interna del muslo.","Inguinal = ingle."],
+popliteo:["Ganglios poplíteos","","g",548,318,[572,300,'start'],"Detrás de la rodilla, en la parte trasera de la pata de atrás.","Poplíteo = la corva, detrás de la rodilla."],
+bazo:["Bazo","","b",385,238,[400,138,'middle'],"Órgano blando, alargado y muy vascularizado, en la parte craneal izquierda del abdomen, unido a la curvatura mayor del estómago. Reserva sangre, retira glóbulos rojos viejos y microorganismos, y produce linfocitos.","Su aumento de tamaño se llama esplenomegalia."],
+timo:["Timo","","t",262,232,[262,130,'middle'],"En el tórax, delante del corazón. Madura los linfocitos T. Es más importante en el animal joven: se contrae desde la pubertad y puede desaparecer.","T de timo, T de linfocitos T."]};
+const ids=Object.keys(L),gIds=ids.filter(k=>L[k][2]==='g');
+const pts=document.getElementById('lfpts'),info=document.getElementById('lfinfo'),lbl=document.getElementById('lflbl');
+const shape={bazo:`<rect x="362" y="186" width="48" height="104" rx="20" fill="transparent"/><path class="m" fill="var(--baz)" stroke="var(--baz)" d="M378 196 Q396 192 397 216 L393 268 Q389 286 376 283 Q367 279 371 260 L374 216 Q372 198 378 196 Z"/>`,
+timo:`<ellipse cx="262" cy="232" rx="32" ry="16" transform="rotate(40 262 232)" fill="transparent"/><ellipse class="m" cx="262" cy="232" rx="26" ry="8" transform="rotate(40 262 232)" fill="var(--tim)" stroke="var(--tim)"/>`};
+pts.innerHTML=ids.map(k=>{const v=L[k],[lx,ly,an]=v[5],g=v[2]==='g';
+return `<g class="lfl" data-id="${k}"><line x1="${v[3]}" y1="${v[4]}" x2="${lx}" y2="${ly-5}"/><text x="${lx}" y="${ly+(ly<v[4]?-4:10)}" text-anchor="${an}">${v[0].replace(/^Ganglios (.)/,(m,c)=>c.toUpperCase())}</text></g>`}).join('')+
+ids.map(k=>{const v=L[k],g=v[2]==='g';
+return `<g class="lfpt ${g?'g':'o'}" data-id="${k}" tabindex="0" role="button" aria-label="${g?'Ganglio '+(gIds.indexOf(k)+1):v[0]}">${g?`<circle cx="${v[3]}" cy="${v[4]}" r="22" fill="transparent"/><circle class="m" cx="${v[3]}" cy="${v[4]}" r="14"/><text x="${v[3]}" y="${v[4]}">${gIds.indexOf(k)+1}</text>`:shape[k]}</g>`}).join('');
+const el=k=>pts.querySelector(`.lfpt[data-id="${k}"]`),lab=k=>pts.querySelector(`.lfl[data-id="${k}"]`);
+const kind=k=>{const [t,c]=({g:['Ganglio palpable','#b794f6'],b:['Órgano linfático · abdomen','#f783ac'],t:['Órgano linfático · tórax','#68d391']})[L[k][2]];return `<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${c};margin-right:6px"></i><span style="color:${c}">${t}</span>`};
+const clear=()=>pts.querySelectorAll('.lfpt').forEach(p=>p.classList.remove('on','ok','bad'));
+const labels=()=>pts.querySelectorAll('.lfl').forEach(l=>l.classList.toggle('show',lbl.checked||(mode==='explore'&&l.dataset.id===cur)));
+let mode='explore',cur=null,queue=[],score=0,tries=0,locked=false;
+const explore=k=>{cur=k;clear();if(!k){info.innerHTML=`<span class="rg">Explorar</span><b class="n">Toca un punto</b><p>Los números son los cinco grupos de ganglios palpables. La forma roja es el bazo y la verde, el timo.</p>`;labels();return}
+el(k).classList.add('on');const v=L[k];
+info.innerHTML=`<span class="rg">${kind(k)}</span><b class="n">${v[0]}</b>${v[1]?`<p><i>${v[1]}</i></p>`:''}<p>${v[6]}</p><p class="tip">${v[7]}</p>`;labels()};
+const ask=()=>{clear();locked=false;labels();
+if(!queue.length){info.innerHTML=`<span class="rg">¿Dónde está?</span><span class="big">${score} de ${tries} a la primera</span><p>${score===tries?'Perfecto: los tienes todos.':'Los fallados ya han vuelto a salir. Repite para afianzarlos.'}</p><button type="button" class="nx" data-act="again">Otra ronda</button>`;return}
+cur=queue[0];info.innerHTML=`<div class="score">Quedan ${queue.length} · aciertos a la primera: ${score}</div><span class="rg">¿Dónde está…?</span><b class="n">${L[cur][0]}</b>${L[cur][1]?`<p><i>${L[cur][1]}</i></p>`:''}<p class="mute" style="color:#c4d4e6">Tócalo en el perro.</p>`};
+const missed=new Set();
+const answer=k=>{if(locked)return;locked=true;const ok=k===cur;
+if(!missed.has(cur)){tries++;if(ok)score++}
+el(cur).classList.add('ok');if(!ok){el(k).classList.add('bad');missed.add(cur);queue.push(cur)}
+queue.shift();lab(cur).classList.add('show');
+info.innerHTML=`<span class="rg">${ok?'Correcto':'No, ese es '+(L[k][2]==='g'?'el '+(gIds.indexOf(k)+1)+' ('+L[k][0].replace('Ganglios ','')+')':'el '+L[k][0].toLowerCase())}</span><b class="n">${L[cur][0]}</b><p>${L[cur][6]}</p><button type="button" class="nx" data-act="next">${queue.length?'Siguiente':'Ver resultado'}</button>`};
+const setMode=m=>{mode=m;document.querySelectorAll('#lfseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+if(m==='where'){queue=[...ids].sort(()=>Math.random()-.5);score=0;tries=0;missed.clear();ask()}else explore(null)};
+const pick=k=>mode==='explore'?explore(k):answer(k);
+pts.addEventListener('click',e=>{const p=e.target.closest('.lfpt');if(p)pick(p.dataset.id)});
+pts.addEventListener('keydown',e=>{const p=e.target.closest('.lfpt');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(p.dataset.id)}});
+info.addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(a==='next')ask();if(a==='again')setMode('where')});
+document.getElementById('lfseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+lbl.addEventListener('change',labels);
+setMode('explore');
+}
+</script>
 </main>
+
+<div class="rcbar" role="group" aria-label="Modo repaso"><label><input type="checkbox" id="rc"> Modo repaso</label><span id="rccnt">Tapa las palabras clave</span><button type="button" id="rcre" hidden>Tapar todo</button></div>
+<script>
+/* ---------- Modo repaso (huecos) en la pestaña visible ---------- */
+{
+const cb=document.getElementById('rc'),cnt=document.getElementById('rccnt'),re=document.getElementById('rcre');
+const P=()=>document.querySelector('.panel:not([hidden])');
+const all=()=>[...P().querySelectorAll('.cz b')];
+const count=()=>{const a=all(),n=a.filter(b=>b.classList.contains('peek')).length;
+cnt.textContent=cb.checked?`Destapadas ${n} de ${a.length}`:'Tapa las palabras clave';re.hidden=!cb.checked};
+const set=on=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('recall'));
+document.querySelectorAll('.cz b').forEach(b=>{b.classList.remove('peek');b.removeAttribute('tabindex')});
+P().classList.toggle('recall',on);if(on)all().forEach(b=>b.setAttribute('tabindex','0'));count()};
+const peek=b=>{if(b.closest('.panel.recall')){b.classList.add('peek');b.removeAttribute('tabindex');count()}};
+cb.addEventListener('change',()=>set(cb.checked));
+re.addEventListener('click',()=>set(true));
+addEventListener('hashchange',()=>setTimeout(()=>set(cb.checked)));
+document.addEventListener('click',e=>{const b=e.target.closest('.cz b');if(b)peek(b)});
+document.addEventListener('keydown',e=>{const b=e.target.closest('.cz b');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();peek(b)}});
+count();
+}
+</script>
 
 <style>
 .quiz{max-width:760px}
@@ -636,12 +1021,13 @@ setMode('explore');
 <script>
 /* ---------- Pestañas ---------- */
 {
-const ids=['regiones','esqueleto','cardiovascular','externa'];
+const ids=['regiones','esqueleto','cardiovascular','externa','linfatico'];
 const tabs=[...document.querySelectorAll('.tabs a')];
 const show=(id,scroll)=>{
 if(!ids.includes(id))id=ids[0];
 ids.forEach(k=>document.getElementById('p-'+k).hidden=k!==id);
 tabs.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+{const sc=document.querySelector('.tabs .scroll'),a=document.querySelector('.tabs a[aria-current]');if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=a.offsetLeft-sc.offsetLeft-24}
 if(scroll){const t=document.querySelector('.tabs');if(window.scrollY>t.offsetTop)window.scrollTo({top:t.offsetTop})}};
 addEventListener('hashchange',()=>show(location.hash.slice(1),true));
 show(location.hash.slice(1),false);
@@ -664,17 +1050,38 @@ caudalpata:["Caudal (en la pata)","Por encima del carpo o del tarso, la cara de 
 dorsalpata:["Dorsal (en la pata)","Por debajo del carpo o del tarso, la cara de delante de la pata se llama dorsal, en las dos extremidades."],
 palmar:["Palmar","Por debajo del carpo, la cara de detrás de la pata delantera. Piensa en la palma de la mano."],
 plantar:["Plantar","Por debajo del tarso, la cara de detrás de la pata trasera. Piensa en la planta del pie."]};
-const box=document.getElementById('terms');
-box.innerHTML=Object.keys(T).map(k=>`<button type="button" data-k="${k}">${T[k][0]}</button>`).join('');
-const sel=k=>{
-box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
-document.querySelectorAll('#dog g[data-t]').forEach(g=>{const on=g.dataset.t===k;
-g.querySelectorAll('.a').forEach(e=>e.setAttribute('stroke',on?'var(--acc)':'var(--dogl)'));
-g.querySelectorAll('.r').forEach(e=>e.setAttribute('stroke',on?'var(--acc)':'transparent'));
-g.querySelectorAll('text').forEach(e=>{e.setAttribute('fill',on?'var(--acc)':'var(--mute)');e.setAttribute('font-weight',on?'700':'400')});});
-document.getElementById('def').innerHTML=`<b>${T[k][0]}</b>${T[k][1]}`;};
-box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel(b.dataset.k)});
-sel('dorsal');
+const F={dorsal:1,ventral:1,craneal:2,caudal:2,rostral:2,medial:3,lateral:3,proximal:4,distal:4,cranealpata:5,caudalpata:5,dorsalpata:5,palmar:5,plantar:5};
+const FN={1:'Arriba / abajo',2:'Cabeza / cola',3:'Centro / lado',4:'En la pata: cerca / lejos',5:'Caras de la pata'};
+const OPP={dorsal:'ventral',ventral:'dorsal',craneal:'caudal',caudal:'craneal',rostral:'caudal',medial:'lateral',lateral:'medial',proximal:'distal',distal:'proximal',cranealpata:'caudalpata',caudalpata:'cranealpata',dorsalpata:'palmar',palmar:'dorsalpata',plantar:'dorsalpata'};
+const ETY={dorsal:'<em>Dorso</em> = espalda. Piensa en la aleta dorsal del tiburón: siempre arriba.',ventral:'<em>Vientre</em>: la tripa, abajo.',craneal:'<em>Cráneo</em>: hacia la cabeza.',caudal:'<em>Cauda</em> = cola en latín.',rostral:'<em>Rostrum</em> = pico u hocico en latín.',medial:'<em>Medio</em>: hacia la línea del centro.',lateral:'<em>Lado</em>: hacia el flanco.',proximal:'<em>Próximo</em> = cerca del cuerpo.',distal:'<em>Distante</em> = lejos del cuerpo.',cranealpata:'Igual que en el cuerpo: delante = hacia la cabeza.',caudalpata:'Igual que en el cuerpo: detrás = hacia la cola.',dorsalpata:'Como el <em>dorso</em> de la mano.',palmar:'La <em>palma</em> de la mano.',plantar:'La <em>planta</em> del pie.'};
+const box=document.getElementById('terms'),def=document.getElementById('def'),dog=document.getElementById('dog');
+const C=k=>`var(--f${F[k]})`;
+box.innerHTML=[1,2,3,4,5].map(f=>`<div class="fam"><span>${FN[f]}</span>${Object.keys(T).filter(k=>F[k]===f).map(k=>`<button type="button" data-k="${k}" style="--c:var(--f${f})">${T[k][0]}</button>`).join('')}</div>`).join('');
+const paint=(k,col)=>{dog.querySelectorAll('g[data-t]').forEach(g=>{const t=g.dataset.t,on=t===k,c=on&&col?col:C(t);
+g.querySelectorAll('.a').forEach(e=>{e.setAttribute('stroke',c);e.setAttribute('stroke-opacity',on?1:.35);e.setAttribute('stroke-width',on?3.5:2.5)});
+g.querySelectorAll('.r').forEach(e=>e.setAttribute('stroke',on?c:'transparent'));
+g.querySelectorAll('text').forEach(e=>{e.setAttribute('fill',on?c:'var(--mute)');e.setAttribute('font-weight',on?'700':'400')});});};
+let mode='explore',queue=[],cur=null,score=0,tries=0,locked=false;const missed=new Set();
+const btns=()=>box.querySelectorAll('button');
+const sel=k=>{btns().forEach(b=>{b.classList.remove('ok','bad');b.classList.toggle('on',b.dataset.k===k)});paint(k);
+const o=OPP[k];def.style.setProperty('--c',C(k));def.style.setProperty('--oc',C(o));
+def.innerHTML=`<span class="fl">${FN[F[k]]}</span><b>${T[k][0]}</b>${T[k][1]}<p class="ety">Para recordarlo: ${ETY[k]}</p><button type="button" class="opp" data-k="${o}">Ver su opuesto: ${T[o][0]}</button>`;};
+const ask=()=>{locked=false;btns().forEach(b=>b.classList.remove('on','ok','bad'));def.style.setProperty('--c','var(--acc)');
+if(!queue.length){paint(null);def.innerHTML=`<b>${score} de ${tries} a la primera</b><p style="margin:0">${score===tries?'Perfecto: los dominas todos.':'Los fallados ya han vuelto a salir. Haz otra ronda para afianzarlos.'}</p><button type="button" class="nx" data-a="again">Otra ronda</button>`;return}
+cur=queue[0];paint(cur,'var(--acc)');
+def.innerHTML=`<div class="score">Quedan ${queue.length} · aciertos a la primera: ${score}</div><b>¿Qué término marca el naranja?</b><p style="margin:0">Mira la flecha o la zona resaltada en el perro y pulsa su nombre arriba.</p>`};
+const answer=k=>{if(locked)return;locked=true;const ok=k===cur;
+if(!missed.has(cur)){tries++;if(ok)score++}
+if(!ok){missed.add(cur);queue.push(cur)}queue.shift();
+btns().forEach(b=>{if(b.dataset.k===cur)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('bad')});
+paint(cur,'var(--ok)');
+def.innerHTML=`<b>${ok?'Correcto':'Era '+T[cur][0]}</b>${T[cur][1]}<p class="ety">Para recordarlo: ${ETY[cur]}</p><button type="button" class="nx" data-a="next">${queue.length?'Siguiente':'Ver resultado'}</button>`};
+const setMode=m=>{mode=m;document.querySelectorAll('#rgseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));dog.classList.toggle('q',m==='quiz');
+if(m==='quiz'){queue=Object.keys(T).sort(()=>Math.random()-.5);score=0;tries=0;missed.clear();ask()}else sel('dorsal')};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode==='explore'?sel(b.dataset.k):answer(b.dataset.k)});
+def.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)sel(b.dataset.k);if(b.dataset.a==='next')ask();if(b.dataset.a==='again')setMode('quiz')});
+document.getElementById('rgseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+setMode('explore');
 }
 
 /* ---------- 2. Esqueleto interactivo ---------- */
@@ -752,14 +1159,15 @@ add('parietal',P('M626 118Q646 100 676 104L674 132Q650 136 632 148Z'));
 add('frontal',P('M678 104Q694 106 712 124L704 140Q690 128 676 132Z'));
 add('cigomatico',P('M628 156Q660 170 692 150L694 158Q660 180 626 164Z'));
 
-const el=(s,c)=>s.t==='p'?`<path class="${c}" d="${s.d}"/>`:s.t==='c'?`<circle class="${c}" cx="${s.cx}" cy="${s.cy}" r="${f1(s.r)}"/>`:s.t==='r'?`<rect class="${c}" x="${f1(s.cx-s.w/2)}" y="${f1(s.cy-s.h/2)}" width="${s.w}" height="${s.h}" rx="${s.rx}"${s.a?` transform="rotate(${s.a} ${s.cx} ${s.cy})"`:''}/>`:`<path class="${c==='o'?'os':'fs'}" d="${s.d}"/>`;
-const bone=id=>`<g class="bone" data-b="${id}" tabindex="0" role="button" aria-label="${B[id][0]}">${G[id].map(s=>el(s,'o')).join('')}${G[id].map(s=>el(s,'f')).join('')}</g>`;
+const el=(s,c)=>s.t==='p'?`<path class="${c}" d="${s.d}"/>`:s.t==='c'?`<circle class="${c}" cx="${s.cx}" cy="${s.cy}" r="${f1(s.r)}"/>`:s.t==='r'?`<rect class="${c}" x="${f1(s.cx-s.w/2)}" y="${f1(s.cy-s.h/2)}" width="${s.w}" height="${s.h}" rx="${s.rx}"${s.a?` transform="rotate(${s.a} ${s.cx} ${s.cy})"`:''}/>`:`<path class="${c==='o'?'os':c==='h'?'h':'fs'}" d="${s.d}"/>`;
+const bone=id=>`<g class="bone" data-b="${id}" style="--zc:var(--r-${B[id][1][0]})" tabindex="0" role="button" aria-label="${B[id][0]}">${G[id].map(s=>el(s,'o')).join('')}${G[id].map(s=>el(s,'f')).join('')}</g>`;
 const order=['costillas','cervicales','toracicas','lumbares','sacras','caudales','esternon','pelvis','perone','femur','tibia','tarso','metatarso','cubito','radio','escapula','humero','carpo','metacarpo','falanges'];
 const skullBase='<path class="nb" d="M600 126Q640 96 712 122L750 136Q758 150 748 160L694 170Q660 176 626 166L606 170Q592 150 600 126Z"/><path class="nb" d="M622 172Q640 190 682 184L742 166Q748 168 746 174L684 196Q640 200 618 180Z"/>';
 const lab=id=>{const[x,y,a,px,py]=B[id][4],sx=a==='m'?x:a==='s'?x-5:x+5,sy=a==='m'?y+5:y-4;
 return `<g class="lbl" data-l="${id}"><line x1="${sx}" y1="${sy}" x2="${px}" y2="${py}"/><circle cx="${px}" cy="${py}" r="2.5" fill="currentColor"/><text x="${x}" y="${y}" text-anchor="${a==='m'?'middle':a==='s'?'start':'end'}">${B[id][0]}</text></g>`};
 const svg=document.getElementById('skel');
-svg.innerHTML=`<line x1="20" y1="458" x2="780" y2="458" stroke="var(--line)" stroke-width="2"/>`+order.map(bone).join('')+skullBase+['occipital','parietal','frontal','cigomatico'].map(bone).join('')+
+const hit=id=>`<g data-hit="${id}">${G[id].map(sh=>el(sh,'h')).join('')}</g>`;
+svg.innerHTML=`<line x1="20" y1="458" x2="780" y2="458" stroke="var(--line)" stroke-width="2"/><g class="hits">${IDS.map(hit).join('')}</g>`+order.map(bone).join('')+skullBase+['occipital','parietal','frontal','cigomatico'].map(bone).join('')+
 `<circle cx="690" cy="141" r="7" fill="var(--bline)" pointer-events="none"/><g style="color:var(--mute)">${IDS.map(lab).join('')}</g>`;
 
 /* --- estado y modos --- */
@@ -772,11 +1180,12 @@ const clear=()=>svg.querySelectorAll('.bone').forEach(g=>g.classList.remove('on'
 const mark=(id,c)=>bones(id).forEach(g=>g.classList.add(c));
 const labels=hot=>{const all=mode==='explore'&&lblBox.checked,inPool=new Set(pool());
 svg.querySelectorAll('.lbl').forEach(l=>{const id=l.dataset.l,h=hot.includes(id);l.classList.toggle('show',h||(all&&inPool.has(id)));l.classList.toggle('hot',h)})};
-const regs=id=>B[id][1].map(r=>REG[r]).join(' · ');
+const ZB={cabeza:'#7fb0f0',columna:'#ff9a66',torax:'#5fd1a3',mtor:'#b794f6',mpel:'#f08cba'};
+const regs=id=>B[id][1].map(r=>`<span style="color:${ZB[r]}">${REG[r]}</span>`).join(' · ');
 
 const renderList=()=>{
 const p=new Set(pool());
-list.innerHTML=Object.keys(REG).filter(r=>zone.value==='all'||zone.value===r).map(r=>`<div class="grp" style="margin-bottom:12px"><h3>${REG[r]}</h3><div class="chips">${IDS.filter(id=>B[id][1][0]===r||(zone.value===r&&B[id][1].includes(r))).filter(id=>p.has(id)).map(id=>`<button type="button" data-b="${id}" class="${id===sel?'on':''} ${seen.has(id)&&id!==sel?'done':''}">${B[id][0]}</button>`).join('')}</div></div>`).join('');
+list.innerHTML=Object.keys(REG).filter(r=>zone.value==='all'||zone.value===r).map(r=>`<div class="grp" style="margin-bottom:12px;--c:var(--r-${r})"><h3><i class="dot"></i>${REG[r]}</h3><div class="chips">${IDS.filter(id=>B[id][1][0]===r||(zone.value===r&&B[id][1].includes(r))).filter(id=>p.has(id)).map(id=>`<button type="button" data-b="${id}" class="${id===sel?'on':''} ${seen.has(id)&&id!==sel?'done':''}">${B[id][0]}</button>`).join('')}</div></div>`).join('');
 list.hidden=mode!=='explore';};
 
 const explore=id=>{
@@ -808,18 +1217,22 @@ info.insertAdjacentHTML('beforeend',`<p style="margin-top:10px"><b>${good?'¡Cor
 info.querySelector('[data-act=next]').focus({preventScroll:true});};
 
 const setMode=m=>{mode=m;
-document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
-lblWrap.hidden=m!=='explore';
+document.querySelectorAll('#huesos .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+lblWrap.hidden=m!=='explore';legend();
 if(m==='explore'){sel?explore(sel):exploreIntro()}else{renderList();newRound()}};
 
 const pick=id=>{if(mode==='explore')explore(id);else if(mode==='where')answer(id)};
-svg.addEventListener('click',e=>{const g=e.target.closest('.bone');if(g)pick(g.dataset.b)});
+svg.addEventListener('click',e=>{const g=e.target.closest('.bone,[data-hit]');if(g)pick(g.dataset.b||g.dataset.hit)});
 svg.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.bone')){e.preventDefault();pick(e.target.closest('.bone').dataset.b)}});
 list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)explore(b.dataset.b)});
 info.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.o)answer(b.dataset.o);else if(b.dataset.act==='next')next();else if(b.dataset.act==='again')newRound()});
-document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+document.querySelector('#huesos .seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
 zone.addEventListener('change',()=>{if(sel&&!pool().includes(sel))sel=null;setMode(mode)});
+const leg=document.getElementById('skleg');
+function legend(){leg.innerHTML=Object.keys(REG).map(r=>`<button type="button" data-z="${r}" style="--c:var(--r-${r})" aria-pressed="${zone.value===r}"><i class="dot"></i>${REG[r]}</button>`).join('')}
+leg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zone.value=zone.value===b.dataset.z?'all':b.dataset.z;zone.dispatchEvent(new Event('change'))});
+document.getElementById('skcol').addEventListener('change',e=>svg.classList.toggle('zonas',e.target.checked));
 lblBox.addEventListener('change',()=>labels(sel?[sel]:[]));
 setMode('explore');
 }
@@ -852,7 +1265,19 @@ cardiovascular:[
 ["¿Cuál es la cardiopatía congénita más frecuente en perros?",["Conducto arterioso persistente","Cardiomiopatía dilatada","Estenosis pulmonar","Defecto del septo interventricular"],0,"El conducto arterioso persistente; la dilatada ni siquiera es congénita."],
 ["Un Dobermann de 6 años tiene intolerancia al ejercicio, taquicardia y ritmo de galope. ¿Qué sospechas?",["Estenosis pulmonar","Conducto arterioso persistente","Cardiomiopatía dilatada","Defecto del septo interventricular"],2,"Raza grande, 4–8 años, taquicardia y galope: cuadro típico de cardiomiopatía dilatada."],
 ["En el defecto del septo interventricular, ¿cuándo es más intenso el soplo?",["Cuando el agujero es grande","Cuando el agujero es pequeño","Nunca hay soplo","Solo en gatos"],1,"Por un agujero pequeño la sangre pasa con más presión, y el soplo suena más."],
-["¿Qué vasos tienen pulso?",["Las venas","Las arterias","Ambos","Ninguno"],1,"Las arterias, por su capa muscular gruesa y la presión que reciben del corazón."]]};
+["¿Qué vasos tienen pulso?",["Las venas","Las arterias","Ambos","Ninguno"],1,"Las arterias, por su capa muscular gruesa y la presión que reciben del corazón."]],
+linfatico:[
+["¿Qué órgano se encarga de madurar los linfocitos T?",["Bazo","Timo","Médula ósea","Ganglio poplíteo"],1,"El timo. Una vez maduros, los linfocitos T pasan a la sangre y a los ganglios."],
+["¿Dónde se producen los linfocitos B?",["En el timo","En el bazo","En la médula ósea","En los vasos linfáticos"],2,"En la médula ósea. B de \"bone\", hueso."],
+["¿Dónde está el bazo?",["En el tórax, delante del corazón","En la parte craneal izquierda del abdomen, unido al estómago","Detrás de la rodilla","En la parte caudal derecha del abdomen"],1,"Craneal izquierdo, unido a la curvatura mayor del estómago."],
+["¿Cómo se llama el aumento de tamaño del bazo?",["Esplenomegalia","Cardiomegalia","Linfocitosis","Hepatomegalia"],0,"Esplenomegalia: espleno (bazo) + megalia (grande)."],
+["¿Por qué el bazo es tan buen depósito de sangre?",["Porque relajado aumenta varias veces de tamaño","Porque fabrica glóbulos rojos nuevos","Porque está dentro del corazón","Porque filtra la linfa"],0,"Relajado se agranda mucho y guarda células sanguíneas que libera en momentos de estrés o hemorragias."],
+["¿Qué le pasa al timo a partir de la pubertad?",["Crece sin parar","Empieza a contraerse y puede desaparecer","Se convierte en ganglio","Empieza a producir linfa"],1,"Es más importante en el animal joven; luego se contrae y puede llegar a desaparecer."],
+["¿Qué ganglios palpables están detrás de la rodilla?",["Inguinales","Axilares","Poplíteos","Prescapulares"],2,"Los poplíteos, en la corva de la pata trasera."],
+["¿Con qué otro nombre se conocen los ganglios prescapulares?",["Submandibulares","Cervicales superficiales","Inguinales profundos","Axilares"],1,"Prescapulares o cervicales superficiales: delante de la escápula, en la base del cuello."],
+["Un ganglio linfático aumentado de tamaño suele indicar…",["Que el animal es joven","Una inflamación o infección","Que está bien hidratado","Nada importante"],1,"Los ganglios activan la respuesta inmune; si crecen, hay inflamación o infección."],
+["¿Cuál NO es una función del sistema linfático?",["Defensa del organismo","Drenaje de líquidos de los tejidos","Transporte de grasas desde el intestino","Bombear la sangre"],3,"Bombear la sangre es trabajo del corazón."],
+["¿Cómo es la linfa?",["Roja, por la hemoglobina","Transparente o ligeramente amarillenta, con linfocitos","Verde y espesa","Igual que el plasma, sin células"],1,"Es un líquido transparente o amarillento que contiene linfocitos y transporta proteínas, grasas y desechos."]]};
 document.querySelectorAll('[data-quiz]').forEach(root=>{
 const Q=QS[root.dataset.quiz],qz=root.querySelector('.qbody'),qc=root.querySelector('.qcount'),qf=root.querySelector('.qfill');
 let i=0,score=0,answered=false;
@@ -906,7 +1331,7 @@ const svg=document.getElementById('exdog'),pts=document.getElementById('expts'),
 const zc=n=>Z[P[n][1]][1];
 pts.innerHTML=N.map(n=>{const[nm,,x,y,,,a]=P[n];
 return `<text class="exname" data-l="${n}" x="${a==='s'?x+16:x-16}" y="${y+1}" text-anchor="${a==='s'?'start':'end'}" dominant-baseline="central">${nm}</text>`}).join('')+
-N.map(n=>{const[,,x,y]=P[n];return `<g class="expt" data-n="${n}" tabindex="0" role="button" aria-label="Número ${n}"><circle cx="${x}" cy="${y}" r="12" stroke="${zc(n)}"/><text x="${x}" y="${y+.5}">${n}</text></g>`}).join('');
+N.map(n=>{const[,,x,y]=P[n];return `<g class="expt" data-n="${n}" tabindex="0" role="button" aria-label="Número ${n}"><circle cx="${x}" cy="${y}" r="17" fill="transparent" stroke="none" style="fill:transparent;stroke:none"/><circle cx="${x}" cy="${y}" r="12" stroke="${zc(n)}"/><text x="${x}" y="${y+.5}">${n}</text></g>`}).join('');
 zones.innerHTML=Object.keys(Z).map(z=>`<button type="button" data-z="${z}" aria-pressed="false"><i style="background:${Z[z][1]}"></i>${Z[z][0]}</button>`).join('');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zñ ]/g,' ').replace(/\b(el|la|los|las|del|de)\b/g,' ').replace(/\s+/g,' ').trim();
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
