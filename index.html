@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anatomía veterinaria: regiones, esqueleto, sistema cardiovascular y linfático</title>
+<title>Anatomía veterinaria: regiones, esqueleto, sistemas cardiovascular, linfático y respiratorio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,9 +54,9 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .tabs a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffffff1f;font-size:13px}
 .tabs a[aria-current=page] span{background:var(--acc)}
 .tabs a b{font-weight:inherit}.tabs .sh{display:none}
-@media(max-width:1100px){.tabs .lg{display:none}.tabs .sh{display:inline}}
-@media(min-width:600px) and (max-width:960px){.tabs .scroll{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.tabs a{flex-direction:column;justify-content:center;gap:4px;padding:10px 4px 8px;font-size:14px;text-align:center}}
-@media(max-width:599px){.tabs .scroll{scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}.tabs a{padding:12px 10px 10px;font-size:15px}}
+@media(max-width:1280px){.tabs .lg{display:none}.tabs .sh{display:inline}}
+@media(min-width:740px) and (max-width:1060px){.tabs .scroll{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}.tabs a{flex-direction:column;justify-content:center;gap:4px;padding:10px 2px 8px;font-size:clamp(12px,1.5vw,14px);text-align:center}}
+@media(max-width:739px){.tabs .scroll{scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}.tabs a{padding:12px 10px 10px;font-size:15px}}
 .panel[hidden]{display:none}
 </style>
 <header class="top">
@@ -70,6 +70,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 <a href="#cardiovascular"><span>3</span><b class="lg">Sistema cardiovascular</b><b class="sh">Cardiovascular</b></a>
 <a href="#externa"><span>4</span><b class="lg">Anatomía externa</b><b class="sh">Externa</b></a>
 <a href="#linfatico"><span>5</span><b class="lg">Sistema linfático</b><b class="sh">Linfático</b></a>
+<a href="#respiratorio"><span>6</span><b class="lg">Sistema respiratorio</b><b class="sh">Respiratorio</b></a>
 </div></nav>
 
 <main>
@@ -983,6 +984,446 @@ lbl.addEventListener('change',labels);
 setMode('explore');
 }
 </script>
+
+<!-- ============ 6. SISTEMA RESPIRATORIO ============ -->
+<div class="panel" id="p-respiratorio" hidden>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-nar" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M6 27 Q6 11 22 11 Q38 11 38 27 Q38 35 30 35 Q25 35 22 30 Q19 35 14 35 Q6 35 6 27 Z" fill="var(--c)" fill-opacity=".3"/><path d="M13 25 Q15 21 18 24 M31 25 Q29 21 26 24" fill="none"/></g></symbol>
+<symbol id="ic-far" viewBox="0 0 44 44"><g fill="none" stroke="var(--c)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 Q22 10 22 20 M36 4 Q22 10 22 20"/><path d="M22 20 L12 40 M22 20 L32 40"/><circle cx="22" cy="20" r="4" fill="var(--c)"/></g></symbol>
+<symbol id="ic-lar" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 18 H32 V40 H12 Z" fill="var(--c)" fill-opacity=".3"/><path d="M12 16 L28 4" fill="none" stroke-width="3"/><path d="M19 26 V34 M25 26 V34" fill="none"/></g></symbol>
+<symbol id="ic-tra" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linecap="round"><rect x="14" y="3" width="16" height="38" rx="5" fill="var(--c)" fill-opacity=".25"/><path d="M14 11 H30 M14 18 H30 M14 25 H30 M14 32 H30" fill="none"/></g></symbol>
+<symbol id="ic-bro" viewBox="0 0 44 44"><g fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 V17 M22 17 L12 27 L7 40 M12 27 L17 39 M22 17 L32 27 L37 40 M32 27 L27 39" /></g></symbol>
+<symbol id="ic-pul" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.2" stroke-linejoin="round"><path d="M19 12 Q12 8 8 18 Q4 30 6 38 Q12 42 19 37 Z M25 12 Q32 8 36 18 Q40 30 38 38 Q32 42 25 37 Z" fill="var(--c)" fill-opacity=".35"/><path d="M22 2 V14 M22 14 L17 20 M22 14 L27 20" fill="none" stroke-linecap="round"/></g></symbol>
+</svg>
+
+<style>
+#p-respiratorio{--nar:light-dark(#a87b00,#f2c94c);--ora:light-dark(#c2621a,#f6a35c);--pbl:light-dark(#c2366e,#f48fb1);--far:light-dark(#0a7ea4,#5fd0f0);--lar:light-dark(#4b55c4,#9fa6f7);--tra:light-dark(#a12ba8,#e48aea);--eso:light-dark(#23866a,#5fd3a8);--nfa:light-dark(#8a5a2b,#d6ae82);--pdu:light-dark(#2563c9,#7fa8f5);--bro:light-dark(#7339c2,#bf9bf7);--pul:light-dark(#cc4b37,#ff9580);--dia:light-dark(#5f7a1f,#b9d36b)}
+.rslt{--nar:#f2c94c;--ora:#f6a35c;--pbl:#f48fb1;--far:#5fd0f0;--lar:#9fa6f7;--tra:#e48aea;--eso:#5fd3a8;--nfa:#d6ae82;--pdu:#7fa8f5;--bro:#bf9bf7;--pul:#ff9580;--dia:#b9d36b}
+.rshero{background:var(--deep);color:var(--on-deep);--czb:#2f5580}
+.rshero .sub{color:#c4d4e6}
+.rshero h3 .vt2{font:600 15px Inter;color:#9fb6cf;margin-left:6px}
+.rspath{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0 6px}
+.rspath div{position:relative;background:color-mix(in srgb,var(--c) 16%,#0a2440);border-top:4px solid var(--c);border-radius:12px;padding:10px 6px 9px;text-align:center}
+.rspath .l{display:block;font:800 32px/1 Manrope;color:var(--c)}
+.rspath .w{display:block;font-weight:600;color:#fff;font-size:15px;margin-top:4px}
+.rspath small{display:block;color:#a9bdd2;font-size:13px;font-style:italic}
+.rspath div+div::before{content:"›";position:absolute;left:-6px;top:50%;transform:translate(-50%,-50%);color:#9fb6cf;font:800 20px Manrope}
+@media(max-width:700px){.rspath{grid-template-columns:repeat(3,minmax(0,1fr))}.rspath div:nth-child(4)::before{display:none}}
+.rsgrp{margin-top:22px}.rsgrp h3{margin-bottom:0}
+.rsgrp .lfparts{margin-top:10px}
+.rsverb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rsverb div{background:#0a2440;border-radius:12px;padding:12px 14px;border-left:5px solid var(--c)}
+.rsverb .l{display:block;font:800 34px/1 Manrope;color:var(--c);margin-bottom:4px}
+.rsverb .t{display:block;color:#fff;font-weight:700}.rsverb p{margin:2px 0 0;font-size:14.5px;color:#a9bdd2}
+.rsfun{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rsfun div{background:#0a2440;border-radius:12px;padding:12px 14px}
+.rsfun .l{display:block;font:800 24px/1.1 Manrope;color:#ffb08a;margin-bottom:4px}
+.rsfun p{margin:0;font-size:14.5px;color:#a9bdd2}.rsfun p b{color:#fff}
+@media(max-width:560px){.rsverb{grid-template-columns:1fr}}
+/* lámina */
+#rshead{width:100%;height:auto;background:var(--soft);border-radius:14px;display:block;touch-action:manipulation}
+#rshead .body{fill:var(--dog);stroke:var(--dogl);stroke-width:1.2}
+#rshead .tongue{fill:var(--dogl);fill-opacity:.45}
+#rshead .note{font:500 12px Inter,sans-serif;fill:var(--mute);pointer-events:none}
+.rsst{cursor:pointer;outline:none}
+.rsst .m{fill:var(--c);fill-opacity:.55;stroke:var(--c);stroke-width:1.6;transition:fill-opacity .15s}
+.rsst .h{fill:transparent;stroke:transparent;stroke-width:10;stroke-linejoin:round}
+.rsst:hover .m{fill-opacity:.8}
+.rsst.on .m{fill:var(--acc);stroke:var(--acc);fill-opacity:.9}
+.rsst.ok .m{fill:var(--ok);stroke:var(--ok);fill-opacity:.9}
+.rsst.bad .m{fill:var(--art);stroke:var(--art);fill-opacity:.9}
+#rshead.nocol .rsst:not(.on,.ok,.bad) .m{fill:var(--dogl);stroke:var(--mute);fill-opacity:.35}
+#rshead.nocol .rsnum:not(.on,.ok,.bad) circle.v{stroke:var(--mute)}
+.rsnum{cursor:pointer;outline:none}
+.rsnum circle.v{fill:var(--bg);stroke:var(--c);stroke-width:2.5}
+.rsnum text{font:700 12.5px Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.rsnum:hover circle.v{stroke-width:4}
+.rsnum:focus-visible circle.v{stroke:var(--acc);stroke-width:4}
+.rsnum.on circle.v{fill:var(--acc);stroke:var(--acc)}.rsnum.ok circle.v{fill:var(--ok);stroke:var(--ok)}.rsnum.bad circle.v{fill:var(--art);stroke:var(--art)}
+.rsnum.on text,.rsnum.ok text,.rsnum.bad text{fill:#fff}
+.rsdeco{pointer-events:none;fill:none;stroke:var(--ink);stroke-opacity:.3;stroke-width:1.4;stroke-linecap:round}
+.rsway{pointer-events:none;fill:none;stroke-width:3;stroke-dasharray:9 6;stroke-linecap:round;display:none}
+.rsway.show{display:inline}
+.rsway.air{stroke:var(--ink)}.rsway.food{stroke:var(--acc)}
+.rsl{display:none;pointer-events:none}.rsl.show{display:inline}
+.rsl text{font:600 13.5px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.rsl line{stroke:var(--mute);stroke-width:1.2}
+.rsl.hot text{fill:var(--acc)}.rsl.hot line{stroke:var(--acc);stroke-width:2}
+.rswaykey{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:10px}
+.rswaykey span{display:inline-flex;align-items:center;gap:8px}
+.rswaykey i{width:26px;border-top:3px dashed;display:inline-block}
+#rslist .chips button{border-left:5px solid var(--c)}
+#rslist .chips button .k{font-weight:700;margin-right:4px}
+/* pulmones */
+.rslung{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.rslung svg{width:100%;height:auto;display:block}
+.rslung text{font-family:Inter,sans-serif}
+.lobe{fill:var(--pul);stroke:var(--pul);stroke-width:1.5}
+.lobn circle{fill:var(--bg);stroke:var(--pul);stroke-width:2.2}.lobn text{font:700 12px Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.lobl{font:600 13.5px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.rslobes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:12px 0}
+.rslobes>div{border-top:5px solid var(--pul);background:color-mix(in srgb,var(--pul) 9%,var(--bg));border-radius:12px;padding:10px 14px}
+.rslobes h4{margin:0 0 6px;font:700 16px Manrope;color:var(--pul)}
+.rslobes ol{margin:0;padding:0;list-style:none}.rslobes li{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.rslobes li i{flex:none;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;border:2px solid var(--pul);font:700 11.5px Inter;font-style:normal}
+.rsalv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;margin-top:26px;background:var(--soft);border-radius:14px;padding:16px 18px}
+.rsalv svg{width:100%;max-width:380px;height:auto}
+@media(max-width:820px){.rslung,.rsalv{grid-template-columns:1fr}}
+.rsdia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rsdia>div{background:var(--bg);border-top:5px solid var(--c);border-radius:14px;padding:14px 16px}
+.rsdia h3{color:var(--c);margin-bottom:4px}.rsdia p{margin:0}
+.rsdia svg{width:100%;max-width:240px;height:auto;display:block;margin:4px auto 8px}
+.rsbig{display:block;font:800 40px/1 Manrope;color:var(--c,var(--acc));margin:4px 0}
+.rstag{display:inline-block;font:500 13px Inter;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--c);margin-top:4px}
+</style>
+
+<section class="band rshero rslt cz"><div class="wrap">
+<h2>Sistema respiratorio: el viaje del aire</h2>
+<p class="sub">Los <b>pulmones</b> son los órganos fundamentales: en su interior se realiza el <b>intercambio gaseoso</b> entre el aire inhalado y la sangre. Las <b>vías respiratorias</b> son los conductos que permiten la entrada y salida del aire hacia y desde los pulmones.</p>
+
+<h3 style="margin-top:22px">El orden del aire: "<span class="mn" style="letter-spacing:0">No Fumes, La Tos Bloquea Pulmones</span>"</h3>
+<div class="rspath">
+<div style="--c:var(--nar)"><span class="l">N</span><span class="w">Nariz</span><small>No</small></div>
+<div style="--c:var(--far)"><span class="l">F</span><span class="w">Faringe</span><small>Fumes</small></div>
+<div style="--c:var(--lar)"><span class="l">L</span><span class="w">Laringe</span><small>La</small></div>
+<div style="--c:var(--tra)"><span class="l">T</span><span class="w">Tráquea</span><small>Tos</small></div>
+<div style="--c:var(--bro)"><span class="l">B</span><span class="w">Bronquios</span><small>Bloquea</small></div>
+<div style="--c:var(--pul)"><span class="l">P</span><span class="w">Pulmones</span><small>Pulmones</small></div>
+</div>
+
+<div class="rsgrp"><h3>Vías altas <span class="vt2">preparan el aire y lo dirigen</span></h3>
+<div class="lfparts">
+<div class="lfc" style="--c:var(--nar)"><svg class="ic"><use href="#ic-nar"/></svg><h3>Nariz</h3><p class="vb"><b>Calienta</b>, humedece y filtra</p><p class="ex">Y huele: el olfato del perro es enorme.</p></div>
+<div class="lfc" style="--c:var(--far)"><svg class="ic"><use href="#ic-far"/></svg><h3>Faringe</h3><p class="vb"><b>Cruce</b> de aire y comida</p><p class="ex">El aire va a la laringe; la comida, al esófago.</p></div>
+<div class="lfc" style="--c:var(--lar)"><svg class="ic"><use href="#ic-lar"/></svg><h3>Laringe</h3><p class="vb"><b>Puerta</b> de la tráquea</p><p class="ex">Su tapa, la epiglotis, se cierra al tragar.</p></div>
+</div></div>
+<div class="rsgrp"><h3>Vías bajas <span class="vt2">conducen el aire e intercambian gases</span></h3>
+<div class="lfparts">
+<div class="lfc" style="--c:var(--tra)"><svg class="ic"><use href="#ic-tra"/></svg><h3>Tráquea</h3><p class="vb"><b>Conduce</b> el aire</p><p class="ex">Tubo con anillos de cartílago en forma de C.</p></div>
+<div class="lfc" style="--c:var(--bro)"><svg class="ic"><use href="#ic-bro"/></svg><h3>Bronquios</h3><p class="vb"><b>Ramifican</b> el aire</p><p class="ex">Uno por pulmón; luego, un árbol al revés.</p></div>
+<div class="lfc" style="--c:var(--pul)"><svg class="ic"><use href="#ic-pul"/></svg><h3>Pulmones <small>(alvéolos)</small></h3><p class="vb"><b>Intercambian</b> gases</p><p class="ex">Entra O₂ en la sangre, sale CO₂.</p></div>
+</div></div>
+<p class="lfhint">Cada parte tiene su color en toda la pestaña: en la cabeza, en las fichas, en los pulmones y en el test.</p>
+
+<div class="grid2" style="margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))">
+<div><h3>Tres verbos para todo: <span class="mn">P·L·I</span></h3>
+<div class="rsverb">
+<div style="--c:var(--nar)"><span class="l">P</span><span class="t">Preparan</span><p>nariz, faringe y laringe</p></div>
+<div style="--c:var(--tra)"><span class="l">L</span><span class="t">Llevan</span><p>tráquea y bronquios</p></div>
+<div style="--c:var(--pul)"><span class="l">I</span><span class="t">Intercambian</span><p>los alvéolos</p></div>
+</div></div>
+<div><h3>Para qué sirve: 2 + 2</h3>
+<div class="rsfun">
+<div><span class="l">O₂</span><p><b>Meter oxígeno</b> en la sangre</p></div>
+<div><span class="l">CO₂</span><p><b>Sacar el dióxido de carbono</b> que produce el cuerpo</p></div>
+<div><span class="l">Olfato</span><p>En el perro, además: <b>oler</b></p></div>
+<div><span class="l">Jadeo</span><p>Y <b>refrigerarse</b>: casi no suda</p></div>
+</div></div>
+</div>
+</div></section>
+
+<section class="band" id="rs-lamina"><div class="wrap">
+<h2>La cabeza por dentro: las 9 estructuras de tus apuntes</h2>
+<p class="mute" style="margin-top:-4px">Corte sagital de la cabeza y el cuello, con la misma numeración que tus apuntes. Toca cada zona o su número. Activa el <b>camino del aire</b> y el <b>de la comida</b> para ver dónde se cruzan. Luego pasa a <b>¿Dónde está?</b> (te digo un nombre y lo tocas) o a <b>¿Qué es?</b> (te lo marco y eliges el nombre). Los que falles vuelven a salir al final.</p>
+<div class="tools">
+<div class="seg" id="rsseg" role="group" aria-label="Modo de estudio">
+<button type="button" data-m="explore" aria-pressed="true">Explorar</button>
+<button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button>
+<button type="button" data-m="which" aria-pressed="false">¿Qué es?</button>
+</div>
+<label><input type="checkbox" id="rsair"> Camino del aire</label>
+<label><input type="checkbox" id="rsfood"> Camino de la comida</label>
+<label id="rslblwrap"><input type="checkbox" id="rslbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" id="rscol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg id="rshead" viewBox="10 0 630 420" role="group" aria-label="Corte sagital de la cabeza y el cuello de un perro, mirando a la izquierda, con 9 estructuras numeradas. Cada una se puede pulsar.">
+<defs>
+<marker id="rsahA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L8 5L1 9Z" fill="var(--ink)"/></marker>
+<marker id="rsahF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L8 5L1 9Z" fill="var(--acc)"/></marker>
+</defs>
+<path class="body" d="M44 150 Q40 118 76 112 L232 90 Q268 48 344 46 Q424 44 462 88 Q500 128 640 172 L640 386 Q530 364 452 332 Q402 312 356 292 Q306 262 252 252 L84 240 Q50 236 46 212 Z"/>
+<ellipse cx="382" cy="92" rx="58" ry="30" fill="none" stroke="var(--dogl)" stroke-dasharray="4 3"/>
+<text class="note" x="382" y="96" text-anchor="middle">encéfalo</text>
+<path class="tongue" d="M84 212 L250 212 Q322 216 356 228 Q352 250 300 248 L102 238 Q78 232 84 212 Z"/>
+<text class="note" x="190" y="231" text-anchor="middle">lengua</text>
+<g id="rsdyn"></g>
+</svg>
+<div class="rswaykey"><span><i style="border-color:var(--ink)"></i>Camino del aire</span><span><i style="border-color:var(--acc)"></i>Camino de la comida</span><span>Se cruzan en la <b style="color:var(--far)">faringe</b></span></div>
+</div>
+<div class="side">
+<div class="info rslt" id="rsinfo" aria-live="polite"></div>
+<div id="rslist"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band cz" id="rs-partes" style="background:var(--soft)"><div class="wrap">
+<h2>Parte por parte, siguiendo al aire</h2>
+<p class="mute" style="margin-top:-4px">Cada ficha tiene su verbo arriba. Si recuerdas el verbo, recuerdas la función.</p>
+<div class="comp">
+<div class="cc" style="--c:var(--nar)"><div class="hd"><svg class="ic" style="width:44px;height:44px"><use href="#ic-nar"/></svg><h4>Nariz y nasofaringe<small>vía alta</small></h4></div>
+<p class="vb"><b>Calienta, humedece y filtra</b></p><ul>
+<li>Comprende la <b>nariz externa</b>, un par de <b>cavidades nasales</b> y los <b>senos paranasales</b>.</li>
+<li>Dentro, los <b>cornetes</b> (láminas de hueso enrolladas con mucosa) funcionan como un <b>radiador con filtro</b>.</li>
+<li>Al fondo está la zona del <b>olfato</b>, mucho más extensa que la nuestra.</li>
+<li>La <b>nasofaringe</b> es la parte de la faringe <b>caudal a la nariz</b> y <b>dorsal al paladar blando</b>.</li></ul></div>
+<div class="cc" style="--c:var(--far)"><div class="hd"><svg class="ic" style="width:44px;height:44px"><use href="#ic-far"/></svg><h4>Faringe<small>vía alta</small></h4></div>
+<p class="vb"><b>Cruce de caminos</b></p><ul>
+<li>La comparten el <b>aire</b> y la <b>comida</b>.</li>
+<li>El aire sigue hacia la <b>laringe</b>; la comida, hacia el <b>esófago</b>.</li></ul></div>
+<div class="cc" style="--c:var(--lar)"><div class="hd"><svg class="ic" style="width:44px;height:44px"><use href="#ic-lar"/></svg><h4>Laringe<small>vía alta</small></h4></div>
+<p class="vb"><b>Puerta con tapa</b></p><ul>
+<li>Conecta la <b>faringe</b> con el <b>árbol traqueobronquial</b>.</li>
+<li>Está <b>ventral a la faringe</b> y <b>caudal a la boca</b>.</li>
+<li>La <b>epiglotis</b> se cierra al tragar para que la comida no vaya a los pulmones.</li>
+<li>Aquí están las <b>cuerdas vocales</b>: el ladrido.</li></ul></div>
+<div class="cc" style="--c:var(--tra)"><div class="hd"><svg class="ic" style="width:44px;height:44px"><use href="#ic-tra"/></svg><h4>Tráquea<small>vía baja</small></h4></div>
+<p class="vb"><b>Conduce</b></p><ul>
+<li>Va desde la <b>laringe</b> hasta la <b>entrada del tórax</b>.</li>
+<li>Se bifurca <b>encima de la base del corazón</b>: ese punto es la <b>carina</b>.</li>
+<li>La mantienen abierta <b>anillos de cartílago en forma de C</b>.</li>
+<li>Va <b>ventral al esófago</b>.</li></ul></div>
+<div class="cc" style="--c:var(--bro)"><div class="hd"><svg class="ic" style="width:44px;height:44px"><use href="#ic-bro"/></svg><h4>Bronquios<small>vía baja</small></h4></div>
+<p class="vb"><b>Se ramifican</b></p><ul>
+<li>Tráquea y bronquios forman un <b>sistema continuo de tubos</b> entre la laringe y las vías más pequeñas del pulmón.</li>
+<li>Los <b>bronquios principales</b> (uno por pulmón) entran rápidamente en los pulmones.</li>
+<li>Dentro se ramifican en <b>bronquiolos</b>: el <b>árbol bronquial</b>, un árbol al revés.</li></ul></div>
+<div class="cc" style="--c:var(--pul)"><div class="hd"><svg class="ic" style="width:44px;height:44px"><use href="#ic-pul"/></svg><h4>Pulmones y alvéolos<small>donde ocurre todo</small></h4></div>
+<p class="vb"><b>Intercambian</b></p><ul>
+<li>Los <b>alvéolos</b> son la unidad funcional más pequeña del pulmón.</li>
+<li>En ellos la sangre <b>venosa</b> (desoxigenada) pasa a ser <b>arterial</b> (oxigenada).</li></ul></div>
+</div>
+</div></section>
+
+<section class="band cz" id="rs-pulmones"><div class="wrap">
+<h2>Los pulmones: derecho 4 lóbulos, izquierdo 2</h2>
+<div class="rslung">
+<svg viewBox="-70 0 640 470" role="img" aria-label="Vista ventral de la laringe, la tráquea, los bronquios y los dos pulmones con sus lóbulos numerados">
+<defs>
+<clipPath id="rsclipR"><path d="M240 110 Q205 92 178 120 Q130 175 118 270 Q110 355 132 395 Q160 425 210 412 Q238 405 244 380 Q236 330 242 290 Q248 220 240 110 Z"/></clipPath>
+<clipPath id="rsclipL"><path d="M280 110 Q312 94 336 120 Q374 175 382 270 Q388 350 372 390 Q350 418 310 408 Q292 402 290 388 Q306 360 308 330 Q300 300 290 290 Q276 220 280 110 Z"/></clipPath>
+</defs>
+<g clip-path="url(#rsclipR)">
+<path class="lobe" fill-opacity=".55" d="M100 80 H250 V190 L100 215 Z"/>
+<path class="lobe" fill-opacity=".3" d="M100 215 L250 190 V262 L100 292 Z"/>
+<path class="lobe" fill-opacity=".5" d="M100 292 L250 262 V440 H100 Z"/>
+</g>
+<g clip-path="url(#rsclipL)">
+<path class="lobe" fill-opacity=".5" d="M270 80 H400 V262 L270 292 Z"/>
+<path class="lobe" fill-opacity=".3" d="M270 292 L400 262 V440 H270 Z"/>
+<line x1="270" y1="206" x2="400" y2="186" stroke="var(--pul)" stroke-width="2" stroke-dasharray="5 4"/>
+</g>
+<ellipse cx="248" cy="404" rx="24" ry="14" fill="var(--pul)" fill-opacity=".4" stroke="var(--pul)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<ellipse cx="282" cy="346" rx="30" ry="40" fill="var(--bg)" fill-opacity=".6" stroke="var(--art)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="282" y="350" font-size="11" fill="var(--art)" text-anchor="middle">corazón</text>
+<path d="M238 14 L282 14 L276 52 L244 52 Z" fill="var(--lar)" fill-opacity=".55" stroke="var(--lar)" stroke-width="1.5"/>
+<rect x="249" y="52" width="22" height="150" rx="6" fill="var(--tra)" fill-opacity=".45" stroke="var(--tra)" stroke-width="1.5"/>
+<g stroke="var(--tra)" stroke-width="1.3"><path d="M249 64H271M249 76H271M249 88H271M249 100H271M249 112H271M249 124H271M249 136H271M249 148H271M249 160H271M249 172H271M249 184H271"/></g>
+<g fill="none" stroke="var(--bro)" stroke-linecap="round">
+<path d="M258 198 Q238 214 205 240 M262 198 Q282 214 315 240" stroke-width="11"/>
+<path d="M205 240 Q190 205 172 172 M205 240 Q170 236 148 232 M205 240 Q182 270 162 302 M205 240 Q205 300 190 352 M205 240 Q225 290 228 330 M315 240 Q330 205 346 172 M315 240 Q345 236 364 236 M315 240 Q338 270 355 304 M315 240 Q322 300 334 350" stroke-width="5"/>
+<path d="M172 172 L160 158 M172 172 L182 156 M148 232 L134 224 M148 232 L136 244 M162 302 L146 310 M162 302 L160 320 M190 352 L178 370 M190 352 L200 372 M346 172 L338 156 M346 172 L358 160 M364 236 L376 226 M364 236 L376 248 M355 304 L368 314 M355 304 L352 322 M334 350 L326 370 M334 350 L346 368" stroke-width="2.5"/>
+</g>
+<circle cx="260" cy="204" r="4" fill="var(--art)"/>
+<g class="lobn"><circle cx="170" cy="138" r="12"/><text x="170" y="138">1</text><circle cx="140" cy="262" r="12"/><text x="140" y="262">2</text><circle cx="160" cy="390" r="12"/><text x="160" y="390">3</text><circle cx="248" cy="430" r="12"/><text x="248" y="430">4</text><circle cx="320" cy="150" r="13"/><text x="320" y="150">1a</text><circle cx="350" cy="214" r="13"/><text x="350" y="214">1b</text><circle cx="350" cy="370" r="12"/><text x="350" y="370">2</text></g>
+<g stroke="var(--mute)" stroke-width="1.2"><line x1="285" y1="32" x2="404" y2="32"/><line x1="100" y1="70" x2="249" y2="70"/><line x1="100" y1="204" x2="255" y2="204"/><line x1="320" y1="232" x2="404" y2="222"/></g>
+<text class="lobl" x="410" y="37">Laringe</text>
+<text class="lobl" x="94" y="75" text-anchor="end">Tráquea</text>
+<text class="lobl" x="94" y="209" text-anchor="end" style="fill:var(--art)">Carina</text>
+<text class="lobl" x="410" y="218">Bronquios</text><text class="lobl" x="410" y="235">principales</text>
+<text class="lobl" x="180" y="462" text-anchor="middle" style="fill:var(--pul)">Pulmón derecho</text>
+<text class="lobl" x="340" y="462" text-anchor="middle" style="fill:var(--pul)">Pulmón izquierdo</text>
+</svg>
+<div>
+<p style="margin-top:0">Los pulmones están dentro del <b>saco pleural</b> y están libres excepto en las <b>raíces</b>. No tienen <b>ni tamaño ni forma fijos</b>: se acoplan a las dimensiones del tórax con los cambios respiratorios.</p>
+<div class="hook" style="--c:var(--pul)"><h3>El derecho siempre es más grande</h3><p>Porque el <b>corazón</b> está desviado hacia la izquierda y le roba sitio al pulmón izquierdo. Por eso el derecho tiene <b>4</b> lóbulos y el izquierdo solo <b>2</b>.</p></div>
+<div class="rslobes">
+<div><h4>Pulmón derecho · 4</h4><ol>
+<li><i>1</i><span>Lóbulo <b>craneal</b></span></li>
+<li><i>2</i><span>Lóbulo <b>medio</b></span></li>
+<li><i>3</i><span>Lóbulo <b>caudal</b></span></li>
+<li><i>4</i><span>Lóbulo <b>accesorio</b> (escondido, junto al corazón)</span></li></ol></div>
+<div><h4>Pulmón izquierdo · 2</h4><ol>
+<li><i>1</i><span>Lóbulo <b>craneal</b>, partido en dos: porción <b>craneal</b> (1a) y porción <b>caudal</b> (1b)</span></li>
+<li><i>2</i><span>Lóbulo <b>caudal</b></span></li></ol></div>
+</div>
+<p class="mute" style="font-size:14.5px;margin:0">Vista ventral (desde abajo), como en tu lámina: el pulmón derecho del perro queda a tu izquierda. La <b>carina</b> es el punto donde la tráquea se divide en los dos bronquios. Los pulmones se ven bien en una <b>radiografía de tórax</b>.</p>
+</div>
+</div>
+
+<div class="rsalv">
+<svg viewBox="0 0 360 210" role="img" aria-label="Alvéolos rodeados por un capilar: la sangre llega venosa, recibe oxígeno, suelta dióxido de carbono y sale arterial">
+<defs><linearGradient id="rsgr" x1="0" x2="1" y1="1" y2="0"><stop offset="0" style="stop-color:var(--ven)"/><stop offset="1" style="stop-color:var(--art)"/></linearGradient>
+<marker id="rsahO" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L8 5L1 9Z" fill="var(--art)"/></marker>
+<marker id="rsahC" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L8 5L1 9Z" fill="var(--ven)"/></marker></defs>
+<path d="M8 24 Q52 34 78 70" fill="none" stroke="var(--bro)" stroke-width="10" stroke-linecap="round"/>
+<g fill="var(--pul)" fill-opacity=".3" stroke="var(--pul)" stroke-width="2"><circle cx="84" cy="96" r="24"/><circle cx="122" cy="80" r="22"/><circle cx="112" cy="124" r="24"/><circle cx="74" cy="138" r="20"/><circle cx="148" cy="112" r="19"/></g>
+<text x="150" y="52" font-size="13" fill="var(--pul)" font-weight="600">alvéolos</text>
+<path d="M30 200 Q160 196 182 140 Q200 86 350 70" fill="none" stroke="url(#rsgr)" stroke-width="12" stroke-linecap="round"/>
+<line x1="140" y1="94" x2="178" y2="118" stroke="var(--art)" stroke-width="2.2" marker-end="url(#rsahO)"/>
+<text x="166" y="96" font-size="15" font-weight="700" fill="var(--art)">O₂</text>
+<line x1="196" y1="150" x2="160" y2="138" stroke="var(--ven)" stroke-width="2.2" marker-end="url(#rsahC)"/>
+<text x="198" y="168" font-size="15" font-weight="700" fill="var(--ven)">CO₂</text>
+<text x="30" y="186" font-size="12.5" fill="var(--ven)" font-weight="600">llega venosa</text>
+<text x="350" y="56" font-size="12.5" fill="var(--art)" font-weight="600" text-anchor="end">sale arterial</text>
+<text x="290" y="96" font-size="12" fill="var(--mute)" text-anchor="middle">capilar</text>
+</svg>
+<div>
+<h3>En el alvéolo, la sangre cambia de color</h3>
+<p style="margin:0">Al final de cada ramita hay racimos de saquitos diminutos, los <b>alvéolos</b>, rodeados de capilares. El <b>oxígeno</b> pasa del aire a la sangre y el <b>CO₂</b> sale de la sangre al aire. La sangre llega <b style="color:var(--ven)">venosa</b> (desoxigenada, azul) y sale <b style="color:var(--art)">arterial</b> (oxigenada, roja): los mismos colores que en la pestaña del corazón.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band cz" id="rs-mecanica" style="background:var(--soft)"><div class="wrap">
+<h2>Cómo entra y sale el aire: el diafragma manda</h2>
+<p style="margin-top:-4px">Los pulmones no se mueven solos. El motor principal es el <b>diafragma</b>, un músculo en forma de cúpula que separa el pecho del abdomen. Le ayudan los <b>músculos intercostales</b>, entre las costillas.</p>
+<div class="rsdia">
+<div style="--c:var(--dia)"><h3>Inspiración: entra el aire</h3>
+<svg viewBox="0 0 220 160" aria-hidden="true">
+<rect x="30" y="22" width="160" height="128" rx="40" fill="none" stroke="var(--line)" stroke-width="2"/>
+<path d="M110 0 V40 M110 40 L84 52 M110 40 L136 52" stroke="var(--tra)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<ellipse cx="76" cy="84" rx="36" ry="48" fill="var(--pul)" fill-opacity=".4" stroke="var(--pul)"/><ellipse cx="144" cy="84" rx="36" ry="48" fill="var(--pul)" fill-opacity=".4" stroke="var(--pul)"/>
+<path d="M30 140 Q110 126 190 140" stroke="var(--dia)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<line x1="196" y1="110" x2="196" y2="140" stroke="var(--dia)" stroke-width="2.5" marker-end="url(#rsahD)"/>
+<line x1="132" y1="2" x2="132" y2="26" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#rsahA)"/>
+<defs><marker id="rsahD" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L8 5L1 9Z" fill="var(--dia)"/></marker></defs>
+</svg>
+<p>El diafragma se <b>contrae</b> y <b>baja</b>: el pecho se agranda y el aire entra.</p></div>
+<div style="--c:var(--ven)"><h3>Espiración: sale el aire</h3>
+<svg viewBox="0 0 220 160" aria-hidden="true">
+<rect x="30" y="22" width="160" height="128" rx="40" fill="none" stroke="var(--line)" stroke-width="2"/>
+<path d="M110 0 V40 M110 40 L84 50 M110 40 L136 50" stroke="var(--tra)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<ellipse cx="80" cy="70" rx="30" ry="32" fill="var(--pul)" fill-opacity=".4" stroke="var(--pul)"/><ellipse cx="140" cy="70" rx="30" ry="32" fill="var(--pul)" fill-opacity=".4" stroke="var(--pul)"/>
+<path d="M30 140 Q110 60 190 140" stroke="var(--dia)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<line x1="196" y1="140" x2="196" y2="110" stroke="var(--dia)" stroke-width="2.5" marker-end="url(#rsahD)"/>
+<line x1="132" y1="26" x2="132" y2="2" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#rsahA)"/>
+</svg>
+<p>El diafragma se <b>relaja</b> y <b>sube</b>: el pecho se achica y el aire sale.</p></div>
+</div>
+<div class="hook" style="--c:var(--dia);margin-top:14px"><h3>Para recordarlo</h3><p><b>C</b>ontrae = <b>C</b>oge aire. <b>R</b>elaja = <b>R</b>egala el aire (lo suelta).</p></div>
+
+<h3 style="margin-top:30px">Lo que es especial del perro</h3>
+<div class="grid2">
+<div class="hook" style="--c:var(--far)"><h3>Jadeo: su aire acondicionado</h3><p>El perro apenas <b>suda</b>, así que se refresca <b>jadeando</b>: respira rápido y superficial con la boca abierta y evapora agua de la <b>lengua</b> y de las vías respiratorias. Después del ejercicio o con calor es normal.</p></div>
+<div class="hook" style="--c:var(--pbl)"><h3>Razas braquicéfalas</h3><p>Bulldog, carlino, bóxer… tienen el <b>hocico corto</b>, pero los tejidos de dentro no se han reducido igual. Por eso tienen <b>narinas estrechas</b>, <b>paladar blando demasiado largo</b> y vías apretadas: roncan, toleran mal el calor y se cansan antes.</p></div>
+<div class="hook" style="--c:var(--pul)"><h3>Frecuencia respiratoria normal</h3><span class="rsbig">15–30</span><p>respiraciones por minuto en <b>reposo o dormido</b>. Si dormido supera claramente las <b>30–40</b> de forma habitual, conviene consultar al veterinario.</p></div>
+</div>
+</div></section>
+
+<section class="band cz" id="rs-patologias"><div class="wrap">
+<h2>Tres patologías importantes, de arriba abajo</h2>
+<p>Una en las <b>vías altas</b>, otra en la <b>tráquea</b> y otra en los <b>pulmones</b>. Las tres pueden dar <b>cianosis</b>: mucosas azuladas por falta de oxígeno en la sangre.</p>
+<div class="scroll">
+<table class="stack pat">
+<thead><tr><th>Patología</th><th>Qué es</th><th>A quién afecta</th><th>Diagnóstico</th><th>Tratamiento</th></tr></thead>
+<tbody>
+<tr><td>Síndrome braquicefálico<br><span class="rstag" style="--c:var(--pbl)">Vías altas</span><span class="pk"><b>Clave:</b> N·P·S · Narinas estrechas, Paladar largo, Sáculos evertidos</span></td>
+<td>Combinación de <b>paladar blando elongado</b> (su extremo protruye en la vía y dificulta la entrada de aire), <b>fosas nasales estenóticas</b> (se colapsan hacia dentro al inspirar) y <b>sáculos laríngeos evertidos</b> (tejido blando craneal a las cuerdas vocales que se mete en la vía y la obstruye). A veces, colapso o parálisis de la laringe.</td>
+<td>Perros braquicefálicos: Bulldog inglés y francés, Boston terrier, Pequinés, Bóxer, Lhasa Apso, Shih Tzu, Carlino, Shar Pei. Gatos <b>persas</b> y del <b>Himalaya</b>.</td>
+<td>Respiración <b>ruidosa</b>, intolerancia al ejercicio, cianosis, colapsos; a veces vómitos o náuseas. Exploración física: <b>narinas estenóticas</b>. Bajo <b>anestesia</b> se ven el paladar blando y los sáculos (punta del velo y bordes de la laringe inflamados). En casos crónicos los cartílagos laríngeos se vuelven inflexibles y colapsan.</td>
+<td><b>Quirúrgico:</b> resección del paladar blando y de los sáculos evertidos, y apertura de las fosas nasales.</td></tr>
+<tr><td>Colapso traqueal<br><span class="rstag" style="--c:var(--tra)">Tráquea</span><span class="pk"><b>Clave:</b> Tráquea aplanada · perro pequeño · tos de ganso</span></td>
+<td>Estrechamiento del diámetro de la tráquea por un <b>aplanamiento dorsoventral</b>: la membrana dorsal que cubre los anillos se alarga y los anillos se vuelven <b>blandos y débiles</b>.</td>
+<td>Perros de <b>raza pequeña</b> y <b>mediana edad</b> (yorkshire, chihuahua, pomerania).</td>
+<td>Primer síntoma: <b>tos</b> (como un graznido de ganso), más con excitación o ejercicio; puede haber cianosis. <b>2 radiografías latero-laterales</b>: en <b>inspiración</b> para el colapso <b>cervical</b> y en <b>espiración</b> para el <b>torácico</b>.</td>
+<td>Colocar una <b>prótesis</b> que mantenga constante el diámetro de la tráquea.</td></tr>
+<tr><td>Neumonía<br><span class="rstag" style="--c:var(--pul)">Pulmones</span><span class="pk"><b>Clave:</b> Pulmón inflamado · tos húmeda y fiebre</span></td>
+<td><b>Inflamación de los pulmones</b>, por virus, bacterias, hongos o parásitos. <b>Por aspiración</b> (en tus apuntes, "por inspiración"): megaesófago, reflujo gastroesofágico, parálisis laríngea, contenido gástrico en anestesia o vómitos. <b>Química</b>: inhalación de humo o ingestión de hidrocarburos (gasolina).</td>
+<td>Animales <b>muy jóvenes o geriátricos</b>, o con el sistema inmunitario debilitado. También perros con bronquitis crónica, colapso traqueal o cuerpos extraños en las vías bajas.</td>
+<td><b>Tos húmeda</b> (líquido en los pulmones), <b>fiebre</b>, depresión, respiración y pulso rápidos, a veces secreción nasal. Radiografía torácica, análisis de sangre y <b>antibiograma</b> (para elegir el antibiótico).</td>
+<td><b>Antibióticos específicos</b> durante al menos <b>tres semanas</b>, o hasta que la radiografía muestre el tórax limpio.</td></tr>
+</tbody></table>
+</div>
+<div class="grid2" style="margin-top:22px">
+<div class="hook" style="--c:var(--pbl)"><h3>Braquicefálico: N·P·S</h3><p><b>N</b>arinas estrechas, <b>P</b>aladar blando largo y <b>S</b>áculos laríngeos evertidos. Las narinas se ven en la <b>exploración</b>; el paladar y los sáculos, bajo <b>anestesia</b>. Tratamiento: <b>cirugía</b>.</p></div>
+<div class="hook" style="--c:var(--tra)"><h3>Colapso traqueal: ICE-T</h3><p><b>I</b>nspiración → <b>C</b>ervical, <b>E</b>spiración → <b>T</b>orácico. Así sabes qué radiografía detecta cada colapso. Tratamiento: <b>prótesis</b>.</p></div>
+<div class="hook" style="--c:var(--pul)"><h3>Neumonía por aspiración</h3><p>Lo que debía ir al <b>estómago</b> acaba en el <b>pulmón</b>: megaesófago, reflujo, parálisis laríngea, anestesia o vómitos. Recuerda el cruce de la <b>faringe</b> y la tapa de la <b>epiglotis</b>.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap quiz" data-quiz="respiratorio">
+<h2>Ponte a prueba: sistema respiratorio</h2>
+<div class="mute qcount"></div>
+<div class="qbar"><i class="qfill"></i></div>
+<div class="qbody"></div>
+</div></section>
+
+</div>
+
+<script>
+/* ---------- 6. Sistema respiratorio: lámina ---------- */
+{
+/* n: [nombre, color, tipo, [x,y] número, [x,y,anclaje] etiqueta, descripción, truco, formas] */
+const S={
+1:["Cavidad nasal","nar","Vía respiratoria alta",[185,140],[150,32,'middle'],"Dos cavidades separadas por el septo nasal. Dentro están los cornetes, láminas de hueso enrolladas cubiertas de mucosa que calientan, humedecen y filtran el aire. Al fondo está la zona del olfato.","Funciona como un radiador con filtro.",["M60 160 Q60 132 92 126 L248 106 Q288 100 302 122 L300 158 L262 166 L86 178 Q62 178 60 160 Z"]],
+2:["Cavidad oral","ora","Vía digestiva (y jadeo)",[222,198],[180,300,'middle'],"La boca. Es la entrada de la comida, no del aire, aunque el perro respira por ella cuando jadea para refrescarse.","Debajo del paladar: nariz arriba, boca abajo.",["M92 192 L264 182 Q304 188 340 204 L352 214 Q300 213 250 210 L94 210 Q84 202 92 192 Z"]],
+3:["Paladar blando","pbl","Separa nariz y boca",[316,180],[300,330,'middle'],"Continúa al paladar duro hacia atrás. Es tejido blando, sin hueso. Separa la nasofaringe (arriba) de la boca (abajo).","En los braquicéfalos es demasiado largo y estorba el paso del aire.",["M262 168 Q312 166 352 186 Q366 196 356 204 Q340 200 310 186 Q290 180 264 180 Z"]],
+4:["Faringe","far","Cruce de aire y comida",[392,216],[460,26,'middle'],"El cruce que comparten el aire y la comida. Desde aquí el aire baja a la laringe y la comida va al esófago.","Faringe = el cruce de caminos.",["M384 172 Q404 180 410 206 L414 246 L396 252 Q382 236 372 218 Q366 206 358 204 Q368 194 360 186 Z"]],
+5:["Laringe","lar","Vía respiratoria alta",[426,278],[426,372,'middle'],"La puerta de la tráquea: conecta la faringe con el árbol traqueobronquial. Está ventral a la faringe y caudal a la boca. Su tapa, la epiglotis (la punta que sube hacia la faringe), se cierra al tragar. Aquí están las cuerdas vocales.","Laringe = la puerta con tapa.",["M396 252 L414 246 L446 266 L444 296 L410 296 Q398 280 396 252 Z","M398 254 Q386 240 382 228 Q394 232 404 250 Z"]],
+6:["Tráquea","tra","Vía respiratoria baja",[560,312],[560,404,'middle'],"Tubo que va por el cuello desde la laringe hasta la entrada del tórax, y se divide encima de la base del corazón. Anillos de cartílago en forma de C la mantienen abierta.","Tráquea abajo (ventral), esófago arriba (dorsal).",["M446 268 Q530 282 640 300 L640 333 Q530 314 444 296 Z"]],
+7:["Esófago","eso","Vía digestiva",[560,246],[590,138,'middle'],"El tubo que lleva la comida de la faringe al estómago. No es respiratorio, pero va justo dorsal a la tráquea.","Esófago arriba (dorsal), tráquea abajo (ventral).",["M410 208 Q500 222 640 238 L640 264 Q500 248 414 240 Z"]],
+8:["Nasofaringe","nfa","Vía respiratoria alta",[334,146],[300,16,'middle'],"La parte de la faringe que está caudal a la nariz y dorsal al paladar blando. Por aquí pasa el aire de la nariz a la faringe.","Naso-faringe: la faringe de la nariz, encima del paladar blando.",["M300 122 Q340 128 372 150 L384 176 Q370 182 358 184 Q318 166 300 160 Z"]],
+9:["Paladar duro","pdu","Separa nariz y boca",[118,186],[70,290,'middle'],"El techo óseo de la boca y el suelo de la cavidad nasal. Separa la nariz de la boca.","Duro porque tiene hueso; detrás sigue el blando.",["M86 182 L262 170 L264 179 L88 191 Z"]]};
+const N=[1,2,3,4,5,6,7,8,9],ORDER=[1,8,4,7,6,5,2,9,3];
+const LC={nar:'#f2c94c',ora:'#f6a35c',pbl:'#f48fb1',far:'#5fd0f0',lar:'#9fa6f7',tra:'#e48aea',eso:'#5fd3a8',nfa:'#d6ae82',pdu:'#7fa8f5'};
+const svg=document.getElementById('rshead'),dyn=document.getElementById('rsdyn'),info=document.getElementById('rsinfo'),list=document.getElementById('rslist');
+const lblBox=document.getElementById('rslbl'),lblWrap=document.getElementById('rslblwrap');
+const tTop=x=>268+(x-446)*.165,tBot=x=>296+(x-444)*.188;
+let rings='';for(let x=458;x<640;x+=13)rings+=`M${x} ${(tTop(x)+2).toFixed(1)}L${x} ${(tBot(x)-2).toFixed(1)}`;
+dyn.innerHTML=ORDER.map(n=>{const v=S[n];return `<g class="rsst" data-n="${n}" style="--c:var(--${v[1]})">${v[7].map(d=>`<path class="h" d="${d}"/>`).join('')}${v[7].map(d=>`<path class="m" d="${d}"/>`).join('')}</g>`}).join('')+
+`<path class="rsdeco" d="M96 158 Q110 142 130 152 Q146 160 160 148 M150 138 Q170 124 190 136 Q206 146 222 132 M204 152 Q220 140 236 150 Q250 158 266 144 M240 124 Q256 114 272 122"/><path class="rsdeco" d="${rings}"/>`+
+`<path class="rsway air" id="rswA" d="M22 150 L70 150 Q150 138 280 130 Q332 134 360 162 Q382 190 394 232 Q404 258 430 280 L630 316" marker-end="url(#rsahA)"/>`+
+`<path class="rsway food" id="rswF" d="M22 202 L90 202 Q220 200 300 205 Q345 212 372 222 Q394 230 414 226 L630 252" marker-end="url(#rsahF)"/>`+
+N.map(n=>{const v=S[n],[x,y]=v[3],[lx,ly,a]=v[4];return `<g class="rsl" data-n="${n}"><line x1="${x}" y1="${y}" x2="${lx}" y2="${ly<y?ly+5:ly-14}"/><text x="${lx}" y="${ly}" text-anchor="${a}">${v[0]}</text></g>`}).join('')+
+N.map(n=>{const v=S[n],[x,y]=v[3];return `<g class="rsnum" data-n="${n}" style="--c:var(--${v[1]})" tabindex="0" role="button" aria-label="Número ${n}"><circle cx="${x}" cy="${y}" r="18" fill="transparent"/><circle class="v" cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+.5}">${n}</text></g>`}).join('');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode='explore',sel=null,deck=[],cur=null,score=0,tries=0,locked=false,seen=new Set();
+const els=n=>svg.querySelectorAll(`.rsst[data-n="${n}"],.rsnum[data-n="${n}"]`);
+const clear=()=>svg.querySelectorAll('.rsst,.rsnum').forEach(g=>g.classList.remove('on','ok','bad'));
+const mark=(n,c)=>els(n).forEach(g=>g.classList.add(c));
+const labels=hot=>svg.querySelectorAll('.rsl').forEach(l=>{const n=+l.dataset.n,h=hot.includes(n);l.classList.toggle('show',h||(mode==='explore'&&lblBox.checked));l.classList.toggle('hot',h)});
+const chip=n=>`<span class="zc"><i style="background:${LC[S[n][1]]}"></i><span style="color:${LC[S[n][1]]}">${S[n][2]}</span></span>`;
+const renderList=()=>{list.hidden=mode!=='explore';
+list.innerHTML=`<div class="grp"><h3>Las 9 estructuras</h3><div class="chips">${N.map(n=>`<button type="button" data-n="${n}" style="--c:var(--${S[n][1]})" class="${n===sel?'on':''} ${seen.has(n)&&n!==sel?'done':''}"><span class="k">${n}</span>${S[n][0]}</button>`).join('')}</div></div>`};
+const explore=n=>{sel=n;seen.add(n);clear();mark(n,'on');labels([n]);const v=S[n];
+info.innerHTML=`<div class="rg">${chip(n)}</div><b class="n">${n}. ${v[0]}</b><p>${v[5]}</p><p class="tip"><b>Truco:</b> ${v[6]}</p><div class="row"><button type="button" class="nx sec" data-act="prev">← Anterior</button><button type="button" class="nx" data-act="fwd">Siguiente →</button></div>`;renderList()};
+const intro=()=>{sel=null;clear();labels([]);
+info.innerHTML=`<b class="n">Toca una zona</b><p>Pulsa cualquier zona de color o su número para ver qué es. El aire entra por la <b>nariz</b> (a la izquierda) y la comida por la <b>boca</b>.</p><p class="tip">Has visto ${seen.size} de 9 estructuras.</p>`;renderList()};
+const head=()=>`<div class="score">Aciertos: ${score} de ${tries} · quedan ${deck.length+(cur?1:0)}</div>`;
+const newRound=()=>{deck=shuffle(N);score=0;tries=0;cur=null;next()};
+const next=()=>{locked=false;clear();labels([]);
+if(!deck.length){cur=null;info.innerHTML=`<span class="big">Ronda terminada</span><p>Has acertado ${score} de ${tries} intentos${score===tries?'. ¡Perfecto!':'. Los fallados han vuelto a salir al final.'}</p><button type="button" class="nx" data-act="again">Otra ronda</button>`;return}
+cur=deck.shift();
+if(mode==='where'){info.innerHTML=head()+`<p style="margin:0">Toca en la cabeza:</p><span class="big">${S[cur][0]}</span><p class="tip" style="font-size:14px">${chip(cur)}</p>`}
+else{mark(cur,'on');const opts=shuffle([cur,...shuffle(N.filter(n=>n!==cur)).slice(0,3)]);
+info.innerHTML=head()+`<p style="margin:0">¿Qué estructura está marcada en naranja?</p><div class="opts">${opts.map(n=>`<button type="button" data-o="${n}">${S[n][0]}</button>`).join('')}</div>`}};
+const answer=n=>{if(locked||!cur)return;locked=true;tries++;const good=n===cur;if(good)score++;else deck.push(cur);
+clear();mark(cur,'ok');if(!good)mark(n,'bad');labels(good?[cur]:[cur,n]);
+info.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(+b.dataset.o===cur)b.classList.add('ok');else if(+b.dataset.o===n)b.classList.add('bad')});
+const sc=info.querySelector('.score');if(sc)sc.textContent=`Aciertos: ${score} de ${tries} · quedan ${deck.length}`;
+info.insertAdjacentHTML('beforeend',`<p style="margin-top:10px"><b>${good?'¡Correcto!':`No: eso es ${S[n][0].toLowerCase()}.`}</b> ${good?S[cur][6]:`La respuesta era <b>${S[cur][0]}</b> (en verde). ${S[cur][6]}`}</p><button type="button" class="nx" data-act="next">Siguiente</button>`);
+info.querySelector('[data-act=next]').focus({preventScroll:true})};
+const setMode=m=>{mode=m;document.querySelectorAll('#rsseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+lblWrap.hidden=m!=='explore';if(m==='explore'){sel?explore(sel):intro()}else{renderList();newRound()}};
+const pick=n=>{if(mode==='explore')explore(n);else if(mode==='where')answer(n)};
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(g&&!g.classList.contains('rsl'))pick(+g.dataset.n)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.rsnum');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.n)}});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)explore(+b.dataset.n)});
+info.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.o)answer(+b.dataset.o);else if(b.dataset.act==='next')next();else if(b.dataset.act==='again')newRound();
+else if(b.dataset.act==='prev'||b.dataset.act==='fwd')explore(((sel||1)-1+(b.dataset.act==='fwd'?1:8))%9+1)});
+document.getElementById('rsseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+document.getElementById('rsair').addEventListener('change',e=>document.getElementById('rswA').classList.toggle('show',e.target.checked));
+document.getElementById('rsfood').addEventListener('change',e=>document.getElementById('rswF').classList.toggle('show',e.target.checked));
+document.getElementById('rscol').addEventListener('change',e=>svg.classList.toggle('nocol',!e.target.checked));
+lblBox.addEventListener('change',()=>labels(sel?[sel]:[]));
+setMode('explore');
+}
+</script>
 </main>
 
 <div class="rcbar" role="group" aria-label="Modo repaso"><label><input type="checkbox" id="rc"> Modo repaso</label><span id="rccnt">Tapa las palabras clave</span><button type="button" id="rcre" hidden>Tapar todo</button></div>
@@ -1021,7 +1462,7 @@ count();
 <script>
 /* ---------- Pestañas ---------- */
 {
-const ids=['regiones','esqueleto','cardiovascular','externa','linfatico'];
+const ids=['regiones','esqueleto','cardiovascular','externa','linfatico','respiratorio'];
 const tabs=[...document.querySelectorAll('.tabs a')];
 const show=(id,scroll)=>{
 if(!ids.includes(id))id=ids[0];
@@ -1277,7 +1718,24 @@ linfatico:[
 ["¿Con qué otro nombre se conocen los ganglios prescapulares?",["Submandibulares","Cervicales superficiales","Inguinales profundos","Axilares"],1,"Prescapulares o cervicales superficiales: delante de la escápula, en la base del cuello."],
 ["Un ganglio linfático aumentado de tamaño suele indicar…",["Que el animal es joven","Una inflamación o infección","Que está bien hidratado","Nada importante"],1,"Los ganglios activan la respuesta inmune; si crecen, hay inflamación o infección."],
 ["¿Cuál NO es una función del sistema linfático?",["Defensa del organismo","Drenaje de líquidos de los tejidos","Transporte de grasas desde el intestino","Bombear la sangre"],3,"Bombear la sangre es trabajo del corazón."],
-["¿Cómo es la linfa?",["Roja, por la hemoglobina","Transparente o ligeramente amarillenta, con linfocitos","Verde y espesa","Igual que el plasma, sin células"],1,"Es un líquido transparente o amarillento que contiene linfocitos y transporta proteínas, grasas y desechos."]]};
+["¿Cómo es la linfa?",["Roja, por la hemoglobina","Transparente o ligeramente amarillenta, con linfocitos","Verde y espesa","Igual que el plasma, sin células"],1,"Es un líquido transparente o amarillento que contiene linfocitos y transporta proteínas, grasas y desechos."]],
+respiratorio:[
+["¿Dónde se produce el intercambio gaseoso?",["En la tráquea","En los alvéolos","En la laringe","En los bronquios principales"],1,"Los alvéolos son la unidad funcional más pequeña del pulmón: ahí el oxígeno pasa a la sangre y sale el CO₂."],
+["¿Cuál es el orden correcto del aire?",["Nariz → laringe → faringe → tráquea → bronquios → pulmones","Nariz → faringe → laringe → tráquea → bronquios → pulmones","Nariz → faringe → tráquea → laringe → bronquios → pulmones","Boca → esófago → tráquea → pulmones"],1,"\"No Fumes, La Tos Bloquea Pulmones\": Nariz, Faringe, Laringe, Tráquea, Bronquios, Pulmones."],
+["¿Qué estructura se cierra al tragar para que la comida no vaya a los pulmones?",["El paladar duro","La epiglotis","Los cornetes","La carina"],1,"La epiglotis es la tapa de la laringe."],
+["La nasofaringe está…",["Ventral al paladar blando","Caudal a la nariz y dorsal al paladar blando","Dentro de la tráquea","Craneal a la nariz"],1,"Es la faringe de la nariz: caudal a la nariz y encima (dorsal) del paladar blando."],
+["La laringe se sitúa…",["Dorsal a la faringe y craneal a la boca","Ventral a la faringe y caudal a la boca","Dentro del tórax","Dorsal al esófago"],1,"Ventral a la faringe y caudal a la boca; conecta la faringe con el árbol traqueobronquial."],
+["¿Qué va dorsal (por encima) en el cuello?",["La tráquea","El esófago","La laringe","Los bronquios"],1,"El esófago va dorsal y la tráquea ventral."],
+["¿Qué pulmón es más grande y por qué?",["El izquierdo, porque el corazón está a la derecha","El derecho, por la posición desviada del corazón","Son iguales","El izquierdo, porque tiene más lóbulos"],1,"El corazón está desviado a la izquierda y le quita sitio al pulmón izquierdo."],
+["¿Qué lóbulos tiene el pulmón derecho?",["Craneal y caudal","Craneal, medio, caudal y accesorio","Craneal, medio y caudal","Solo uno"],1,"Derecho 4: craneal, medio, caudal y accesorio. Izquierdo 2: craneal (con porción craneal y caudal) y caudal."],
+["¿Qué ocurre al contraerse el diafragma?",["Sube y sale el aire","Baja, el pecho se agranda y entra el aire","Se cierra la laringe","Se para la respiración"],1,"Contrae = Coge aire. Al relajarse sube y el aire sale."],
+["¿Qué tres alteraciones forman el síndrome braquicefálico?",["Paladar blando elongado, narinas estenóticas y sáculos laríngeos evertidos","Colapso traqueal, neumonía y tos","Megaesófago, reflujo y vómitos","Paladar duro corto, tráquea ancha y pulmones grandes"],0,"N·P·S: Narinas estrechas, Paladar largo, Sáculos evertidos."],
+["En el colapso traqueal, ¿qué radiografía detecta el colapso torácico?",["La hecha en inspiración","La hecha en espiración","Una ecografía abdominal","Ninguna"],1,"ICE-T: Inspiración → Cervical, Espiración → Torácico."],
+["¿Cuál es el tratamiento del colapso traqueal?",["Antibióticos tres semanas","Una prótesis que mantenga el diámetro de la tráquea","Resección del paladar blando","Dieta baja en sodio"],1,"Se coloca una prótesis para que la tráquea no se aplaste."],
+["¿Qué perro tiene más riesgo de colapso traqueal?",["Un pastor alemán joven","Un perro de raza pequeña de mediana edad","Un gato persa","Un bóxer cachorro"],1,"Razas pequeñas de mediana edad, como yorkshire, chihuahua o pomerania."],
+["¿Cuál es una causa de neumonía química?",["Megaesófago","Inhalación de humo","Parálisis laríngea","Reflujo gastroesofágico"],1,"Química: humo o hidrocarburos como la gasolina. Las otras son causas de neumonía por aspiración."],
+["¿Cuánto tiempo se mantienen los antibióticos en la neumonía?",["Tres días","Una semana","Al menos tres semanas o hasta que la radiografía muestre el tórax limpio","Solo mientras haya fiebre"],2,"Al menos tres semanas, o hasta que el seguimiento radiológico muestre el tórax limpio."],
+["¿Cuál es la frecuencia respiratoria normal de un perro en reposo?",["5–10 por minuto","15–30 por minuto","60–80 por minuto","100 por minuto"],1,"Entre 15 y 30. Si dormido supera claramente las 30–40 de forma habitual, hay que consultar."]]};
 document.querySelectorAll('[data-quiz]').forEach(root=>{
 const Q=QS[root.dataset.quiz],qz=root.querySelector('.qbody'),qc=root.querySelector('.qcount'),qf=root.querySelector('.qfill');
 let i=0,score=0,answered=false;
