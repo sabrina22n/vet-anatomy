@@ -1,0 +1,46 @@
+/* =========================================================
+   1. Regiones anatómicas y términos de posición
+   Solo lo propio de este tema. Los componentes compartidos
+   (.info, .seg, .chips, .card, .part…) están en components.css.
+   ========================================================= */
+
+.hero .sub{margin:0 0 20px}
+.lam{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.lam svg{width:100%;height:auto;background:var(--bg);border-radius:14px;display:block}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.terms button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #4d6f95;background:transparent;color:var(--on-deep);font-size:14px}
+.terms button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.def{background:#0a2440;border-radius:12px;padding:16px 18px;min-height:120px}
+.def b{font-family:Manrope;font-size:22px;display:block;margin-bottom:4px}
+.pairs{margin-top:16px;font-size:14.5px;color:#c4d4e6}
+.pairs li{margin-bottom:4px}
+#p-regiones{--f1:light-dark(#1d5fa8,#7fb0f0);--f2:light-dark(#c2410c,#ff9a66);--f3:light-dark(#1f8a62,#5fd1a3);--f4:light-dark(#7c3aed,#b794f6);--f5:light-dark(#be185d,#f08cba)}
+.terms,.def{--f1:#7fb0f0;--f2:#ff9a66;--f3:#5fd1a3;--f4:#b794f6;--f5:#f08cba}
+.terms{display:grid!important;gap:8px}
+.fam{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fam>span{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#9fb6cf;font-weight:600}
+.terms button{border-color:var(--c);border-left-width:5px}
+.terms button.on{background:var(--c);border-color:var(--c);color:#0e1720;font-weight:600}
+.terms button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.terms button.bad{background:var(--art);border-color:var(--art);color:#fff}
+.def{border-left:5px solid var(--c,#4d6f95)}
+.def .fl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--c);font-weight:700}
+.def .ety{margin:10px 0 0;color:#ffd2b8}
+.def .ety em{font-style:normal;font-weight:700}
+.def .opp{margin-top:12px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--oc);background:transparent;color:var(--on-deep);font-size:14px}
+.def .score{font-family:Manrope;font-size:15px;color:#c4d4e6;margin-bottom:6px}
+.def .nx{margin-top:12px;min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600}
+#dog.q g[data-t] text{display:none}
+.opp2{display:grid;gap:12px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--bg));border-radius:0 12px 12px 0;padding:12px 16px}
+.pr .t b{font-family:Manrope;font-size:20px;color:var(--c);display:block}
+.pr .t small{color:var(--mute);font-size:14px}
+.pr .t:last-of-type{text-align:right}
+.pr>i{font-style:normal;font-size:22px;color:var(--c)}
+.pr .nt{grid-column:1/-1;margin:0;font-size:14.5px;color:var(--mute)}
+.faces{border-collapse:separate;border-spacing:6px;width:auto}
+.faces th,.faces td{border:0;border-radius:10px;text-align:center;padding:10px 14px}
+.faces td{background:color-mix(in srgb,var(--f5) 12%,var(--bg));font-family:Manrope;font-weight:700;font-size:17px;min-width:7em}
+.faces th{font-size:14px;color:var(--mute);font-weight:600}
+.faces th[scope=row]{text-align:right}
+@media(max-width:820px){.lam{grid-template-columns:1fr}}

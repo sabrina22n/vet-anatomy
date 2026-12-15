@@ -1,0 +1,145 @@
+/* =========================================================
+   LAYOUT: cabecera, menú de temas, paneles, paginador y
+   barra flotante de "Modo repaso".
+   ========================================================= */
+
+/* ---------- Cabecera ---------- */
+.top { background: var(--deep); color: var(--on-deep); padding: clamp(16px, 2.4vw, 32px) max(5vw, 16px) 4px; }
+.top h1 { font-size: clamp(26px, 4vw, 44px); font-weight: 800; margin: 0; }
+
+/* ---------- Menú de temas ----------
+   Cada pestaña: icono con el color del tema (--tc) + número + nombre.
+   Tres nombres posibles según el ancho:
+     .tab__long  (≥1500px)  "Sistema cardiovascular"
+     .tab__short (por defecto) "Cardiovascular"
+     .tab__tiny  (opcional, tablet estrecha) "Cardio"                 */
+.tabs {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--deep);
+  padding: 8px max(5vw, 16px);
+  box-shadow: 0 2px 12px #0005;
+}
+.tabs__list {
+  position: relative;
+  list-style: none; margin: 0 auto; padding: 0;
+  max-width: 1100px;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+}
+.tab {
+  --tc: #9fb6cf;
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  min-height: 66px; padding: 8px 4px;
+  border-radius: 12px;
+  color: #d6e2ef; text-decoration: none; text-align: center;
+  font: 700 14.5px/1.1 Manrope, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s, color .15s;
+}
+.tab:hover { background: #ffffff17; color: #fff; }
+.tab:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+
+.tab__icon {
+  position: relative; flex: none;
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: color-mix(in srgb, var(--tc) 24%, transparent);
+  color: var(--tc);
+}
+.tab__icon svg { width: 19px; height: 19px; }
+.tab__num {
+  position: absolute; right: -7px; bottom: -4px;
+  min-width: 17px; height: 17px; padding: 0 3px; border-radius: 99px;
+  background: var(--deep); border: 1.5px solid var(--tc);
+  color: #fff; font: 700 10.5px/14px Inter, sans-serif; text-align: center;
+}
+.tab__long, .tab__tiny { display: none; }
+
+/* pestaña activa: tarjeta clara, icono relleno y raya de acento */
+.tab[aria-current=page] { background: var(--bg); color: var(--ink); box-shadow: 0 2px 8px #0004; }
+.tab[aria-current=page] .tab__icon { background: var(--tc); color: var(--deep); }
+.tab[aria-current=page] .tab__num { background: var(--ink); border-color: var(--bg); color: var(--bg); }
+.tab[aria-current=page]::after {
+  content: ""; position: absolute; left: 22%; right: 22%; bottom: 4px;
+  height: 3px; border-radius: 3px; background: var(--acc);
+}
+
+/* tablet estrecha (iPad vertical) */
+@media (max-width: 899px) {
+  .tab { font-size: 13.5px; }
+  .tab:has(.tab__tiny) .tab__short { display: none; }
+  .tab__tiny { display: inline; }
+}
+
+/* escritorio ancho: fila con icono al lado y nombre completo */
+@media (min-width: 1500px) {
+  :root { --tabs-h: 70px; }
+  .tabs__list { display: flex; }
+  .tabs__list > li { flex: 1 1 auto; min-width: min-content; }
+  .tab { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 54px; padding: 8px 14px; font-size: 15.5px; text-align: left; }
+  .tab__short { display: none; }
+  .tab__long { display: inline; }
+  .tab[aria-current=page]::after { left: 14px; right: auto; width: 32px; }
+}
+
+/* móvil: tira que se desplaza en horizontal, con sombras en los bordes */
+@media (max-width: 699px) {
+  :root { --tabs-h: 64px; }
+  .tabs { padding-inline: 0; }
+  .tabs__list {
+    display: flex; gap: 4px; padding-inline: 12px;
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .tabs__list::-webkit-scrollbar { display: none; }
+  .tabs__list > li { flex: none; scroll-snap-align: center; }
+  .tab { flex-direction: row; gap: 8px; min-height: 48px; padding: 6px 12px 6px 8px; font-size: 15px; }
+  .tab__icon { width: 30px; height: 30px; }
+  .tab[aria-current=page]::after { left: 46px; right: 12px; bottom: 3px; }
+  .tabs::before, .tabs::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 28px; z-index: 1;
+    pointer-events: none; opacity: 0; transition: opacity .2s;
+  }
+  .tabs::before { left: 0; background: linear-gradient(90deg, var(--deep), transparent); }
+  .tabs::after { right: 0; background: linear-gradient(270deg, var(--deep), transparent); }
+  .tabs--more-left::before, .tabs--more-right::after { opacity: 1; }
+}
+
+/* ---------- Paneles (uno por tema) ---------- */
+.panel[hidden] { display: none; }
+
+/* ---------- Anterior / Siguiente (lo genera js/nav.js) ---------- */
+.pager { padding: 28px max(5vw, 16px) 112px; border-top: 1px solid var(--line); }
+.pager__in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.pager__link {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  min-height: 68px; padding: 12px 18px;
+  border: 1.5px solid var(--line); border-radius: var(--radius);
+  background: var(--bg); color: var(--ink); text-decoration: none;
+  transition: border-color .15s;
+}
+.pager__link:hover { border-color: var(--acc); }
+.pager__link small { color: var(--mute); font-size: 13.5px; }
+.pager__link span { font: 700 17px/1.2 Manrope, system-ui, sans-serif; }
+.pager__link--next { text-align: right; align-items: flex-end; }
+.pager__pos { color: var(--mute); font-size: 14px; text-align: center; }
+@media (max-width: 699px) {
+  .pager__in { grid-template-columns: 1fr 1fr; }
+  .pager__pos { grid-column: 1 / -1; order: -1; }
+}
+
+/* ---------- Barra flotante "Modo repaso" (js/repaso.js) ---------- */
+.rcbar {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 6;
+  display: flex; align-items: center; gap: 12px;
+  max-width: calc(100vw - 24px);
+  background: var(--deep); color: var(--on-deep);
+  border-radius: 999px; padding: 6px 8px 6px 16px;
+  box-shadow: 0 6px 24px #0006;
+  font-size: 15px; white-space: nowrap;
+}
+.rcbar label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; min-height: 44px; cursor: pointer; }
+.rcbar input { width: 20px; height: 20px; accent-color: var(--acc); }
+.rcbar span { color: var(--on-deep-mute); font-size: 14px; }
+.rcbar button { min-height: 40px; border: 0; border-radius: 999px; padding: 4px 16px; background: var(--acc); color: #fff; font-weight: 600; }
+@media (max-width: 420px) { .rcbar span { display: none; } }

@@ -1,0 +1,48 @@
+/* =========================================================
+   5. Sistema linfático
+   Solo lo propio de este tema. Los componentes compartidos
+   (.info, .seg, .chips, .card, .part…) están en components.css.
+   ========================================================= */
+
+#p-linfatico{--vas:light-dark(#0e7c86,#4fd1c5);--gan:light-dark(#6d3fc7,#b794f6);--baz:light-dark(#c2255c,#f783ac);--tim:light-dark(#2f855a,#68d391);--med:light-dark(#9c6b1f,#e0b46a);--lf:var(--gan);--lfbg:light-dark(#efe8fb,#2a1f45)}
+.lfhero{--vas:#4fd1c5;--gan:#b794f6;--baz:#f783ac;--tim:#68d391;--czb:#2f5580}
+.ddt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ddt div{background:#0a2440;border-radius:12px;padding:12px 14px}
+.ddt .l{display:block;font:800 36px/1 Manrope;color:#ffb08a;margin-bottom:6px}
+.ddt b{display:block;color:#fff}
+.ddt p{margin:0;font-size:14.5px;color:#a9bdd2}
+.lfa{display:flex;gap:14px;align-items:flex-start;background:#0a2440;border-radius:12px;padding:14px 16px}
+.lfa dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline}
+.lfa dt{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:#9fb6cf;font-weight:600}
+.lfa dd{margin:0}
+.lfa dd b{color:#ffe7a3}
+@media(max-width:560px){.ddt{grid-template-columns:1fr}}
+.orgc{border-top:5px solid var(--c)}
+.orgc .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.orgc .hd h3{margin:0}
+.orgc .hd p{margin:0;font-family:Manrope;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--c)}
+#lfdog .body{fill:var(--dog);stroke:var(--dogl);stroke-width:1.2}
+.lfpt{cursor:pointer;outline:none}
+.lfpt .m{stroke-width:2.5;transition:fill .15s}
+.lfpt.g .m{fill:var(--bg);stroke:var(--lf)}
+.lfpt.g text{font:700 12px Inter,sans-serif;fill:var(--lf);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.lfpt.o .m{fill-opacity:.75;stroke-width:2}
+.lfpt:hover .m{stroke-width:4}
+.lfpt:focus-visible .m{stroke:var(--acc)!important;stroke-width:4}
+.lfpt.on .m{fill:var(--acc)!important;stroke:var(--acc)!important;fill-opacity:1}
+.lfpt.on text{fill:#fff}
+.lfpt.ok .m{fill:var(--ok)!important;stroke:var(--ok)!important;fill-opacity:1}
+.lfpt.ok text{fill:#fff}
+.lfpt.bad .m{fill:var(--art)!important;stroke:var(--art)!important;fill-opacity:1}
+.lfpt.bad text{fill:#fff}
+.lfl{display:none;pointer-events:none}
+.lfl.show{display:inline}
+.lfl text{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.lfl line{stroke:var(--mute);stroke-width:1.2}
+.lfkey{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:10px}
+.lfkey span{display:inline-flex;align-items:center;gap:6px}
+.lfkey i{width:12px;height:12px;border-radius:50%;display:inline-block;border:2.5px solid var(--gan)}
+.lfkey i.b{border:0;border-radius:3px;background:var(--baz)}
+.lfkey i.t{border:0;border-radius:3px;background:var(--tim)}
+.lfcmp td:first-child{font-family:Manrope;font-weight:700;width:9em}
+.lfnote{border-left:4px solid var(--lf);padding:10px 16px;background:var(--lfbg);margin:14px 0;border-radius:0 10px 10px 0}

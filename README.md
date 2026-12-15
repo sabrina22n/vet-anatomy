@@ -1,0 +1,51 @@
+# Anatomía veterinaria
+
+Láminas interactivas, tablas y tests para estudiar anatomía del perro y el gato.
+Es un sitio estático: no necesita instalar nada. Abre `index.html` o publícalo en GitHub Pages.
+
+## Estructura
+
+```
+index.html                 contenido de todos los temas (solo HTML)
+css/
+  base.css                 variables de color, tipografía, tablas, bandas y utilidades
+  layout.css               cabecera, menú de temas, paginador, barra "Modo repaso"
+  components.css           piezas reutilizables (.info, .seg, .chips, .card, .cc, .part, .flow, .pat, test…)
+  temas/<tema>.css         solo lo propio de cada tema (colores y su lámina)
+js/
+  core.js                  espacio de nombres Anatomia: utilidades (shuffle, norm) y preguntas
+  temas/<tema>.js          lámina interactiva del tema + sus preguntas de test
+  quiz.js                  motor del test, igual para todos los temas
+  repaso.js                Modo repaso: tapa los <b> dentro de .cz
+  tablas.js                tablas .stack que se apilan en móvil
+  nav.js                   pestañas, Anterior/Siguiente, recuerda el último tema
+```
+
+## Piezas reutilizables en el HTML
+
+| Quiero…                               | Uso                                                        |
+|---------------------------------------|------------------------------------------------------------|
+| Banda con fondo gris / azul oscuro    | `<section class="band band--soft">` / `band--dark`         |
+| Párrafo de entrada bajo el título     | `<p class="lead">`                                          |
+| Color de un concepto                  | `style="--c:var(--pul)"` en la tarjeta, flecha, etc.        |
+| Regla mnemotécnica                    | `<div class="hook" style="--c:…"><h3>…</h3><p>…</p></div>`  |
+| Que entre en el Modo repaso           | clase `cz` en la sección; se tapan sus `<b>`               |
+| Tabla que se apila en el móvil        | `<table class="stack">`                                     |
+| Test                                  | `<div class="wrap quiz" data-quiz="tema"><h2>…</h2></div>` |
+
+## Añadir un tema nuevo
+
+1. **Menú** (`index.html`, `<nav class="tabs">`): un `<li>` con su icono `#t-…`, su color `--tc` y sus nombres
+   (`tab__long`, `tab__short`; si es muy largo, también `tab__tiny`).
+2. **Panel**: `<div class="panel" id="p-ID" hidden>` con sus `<section class="band">` dentro de `<main>`.
+3. **Estilos**: `css/temas/ID.css` con sus colores (`#p-ID{--órgano:light-dark(claro, oscuro)}`), enlazado en el `<head>`.
+4. **Script**: `js/temas/ID.js` con su lámina y `Anatomia.preguntas.ID = [[pregunta, [opciones], correcta, explicación], …]`,
+   enlazado en el `<head>` antes de `quiz.js`.
+
+Las pestañas, el paginador, el test y el Modo repaso funcionan solos con eso.
+
+## Tamaños de pantalla
+
+- Móvil (< 700 px): el menú es una tira que se desliza.
+- Tablet (700–1099 px): las 7 pestañas siempre visibles; en iPad vertical la ficha y la lista quedan lado a lado bajo la lámina.
+- Escritorio (≥ 1500 px): pestañas con el nombre completo.

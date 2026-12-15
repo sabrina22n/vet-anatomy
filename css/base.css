@@ -1,0 +1,95 @@
+/* =========================================================
+   BASE: variables de color, tipografía, layout y utilidades.
+
+   VOICE: clínico y claro, como una lámina de anatomía de aula
+   IDEA: una lámina didáctica de veterinaria que se puede tocar
+   COLOUR and TYPE: tinta azul profunda, sangre venosa azul y
+     arterial roja, acento coral; Manrope + Inter
+   LAYOUT: cabecera con pestañas; cada pestaña es un tema con
+     su lámina, sus tablas y su test
+
+   Puntos de corte (usados en todo el sitio):
+     móvil      < 700px
+     tablet     700px – 1099px   (iPad vertical ≈ 768–834, horizontal ≈ 1024–1194)
+     escritorio ≥ 1100px
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0e1720);
+  --soft: light-dark(#f1f5f9, #16222e);
+  --ink: light-dark(#10202e, #e6edf3);
+  --mute: light-dark(#4a5a69, #9fb0bf);
+  --line: light-dark(#d7dfe7, #2a3a4a);
+  --deep: light-dark(#123c69, #0b2744);
+  --deep-2: #0a2440;            /* tarjetas sobre fondo oscuro */
+  --on-deep: #eef4fb;
+  --on-deep-mute: #c4d4e6;
+  --acc: light-dark(#d9480f, #ff7a45);
+  --ven: light-dark(#2563a8, #6aa7e8);
+  --art: light-dark(#b42318, #f07167);
+  --venbg: light-dark(#e3eefa, #13304d);
+  --artbg: light-dark(#fbe7e5, #4a1a17);
+  --dog: light-dark(#d9dee4, #3a4a5a);
+  --dogl: light-dark(#9aa7b4, #6b7d8f);
+  --ok: light-dark(#2f855a, #48bb78);
+  --bone: light-dark(#efe4cc, #6e6450);
+  --bonehi: light-dark(#f7d9a8, #8a7a58);
+  --bone2: light-dark(#e2dccf, #4a463e);
+  --bline: light-dark(#9c8a6a, #241f17);
+
+  --radius: 14px;
+  --tabs-h: 82px;               /* alto del menú fijo (tablet), para que los anclajes no queden tapados */
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+/* ---------- Reset y tipografía ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: calc(var(--tabs-h) + 12px); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: Manrope, system-ui, sans-serif; line-height: 1.1; text-wrap: balance; margin: 0 0 .5em; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 800; }
+h3 { font-size: 19px; font-weight: 700; }
+h2[tabindex="-1"]:focus { outline: none; }
+p { max-width: 68ch; }
+pre, .scroll { overflow-x: auto; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+
+/* ---------- Tablas ---------- */
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: Manrope; font-weight: 700; }
+
+/* .stack: en móvil cada fila pasa a ser una ficha con etiquetas (js/tablas.js) */
+@media (max-width: 600px) {
+  table { font-size: 14px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; text-align: start; }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; white-space: normal; font-weight: 600; color: var(--mute); }
+  .stack td:empty { display: none; }
+}
+
+/* ---------- Bandas (cada <section> de un tema) ---------- */
+.band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px); }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.band--soft { background: var(--soft); }
+.band--dark { background: var(--deep); color: var(--on-deep); --czb: #2f5580; }
+.band--dark .sub { color: var(--on-deep-mute); }
+.band--dark h3 .vt2 { font: 600 15px Inter; color: #9fb6cf; margin-left: 6px; }
+
+/* ---------- Utilidades ---------- */
+.mute { color: var(--mute); }
+.lead { color: var(--mute); margin-top: -4px; }   /* párrafo de entrada bajo un h2 */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Accesibilidad ---------- */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--acc); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
