@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anatomía veterinaria: regiones, esqueleto, sistemas cardiovascular, linfático y respiratorio</title>
+<title>Anatomía veterinaria: regiones, esqueleto, sistemas cardiovascular, linfático, respiratorio y digestivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,8 +54,8 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 .tabs a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffffff1f;font-size:13px}
 .tabs a[aria-current=page] span{background:var(--acc)}
 .tabs a b{font-weight:inherit}.tabs .sh{display:none}
-@media(max-width:1280px){.tabs .lg{display:none}.tabs .sh{display:inline}}
-@media(min-width:740px) and (max-width:1060px){.tabs .scroll{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}.tabs a{flex-direction:column;justify-content:center;gap:4px;padding:10px 2px 8px;font-size:clamp(12px,1.5vw,14px);text-align:center}}
+@media(max-width:1700px){.tabs .lg{display:none}.tabs .sh{display:inline}}
+@media(min-width:740px) and (max-width:1060px){.tabs .scroll{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}.tabs a{flex-direction:column;justify-content:center;gap:4px;padding:10px 2px 8px;font-size:clamp(12px,1.5vw,14px);text-align:center}}
 @media(max-width:739px){.tabs .scroll{scrollbar-width:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}.tabs a{padding:12px 10px 10px;font-size:15px}}
 .panel[hidden]{display:none}
 </style>
@@ -71,6 +71,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--acc);o
 <a href="#externa"><span>4</span><b class="lg">Anatomía externa</b><b class="sh">Externa</b></a>
 <a href="#linfatico"><span>5</span><b class="lg">Sistema linfático</b><b class="sh">Linfático</b></a>
 <a href="#respiratorio"><span>6</span><b class="lg">Sistema respiratorio</b><b class="sh">Respiratorio</b></a>
+<a href="#digestivo"><span>7</span><b class="lg">Sistema digestivo</b><b class="sh">Digestivo</b></a>
 </div></nav>
 
 <main>
@@ -1424,6 +1425,723 @@ lblBox.addEventListener('change',()=>labels(sel?[sel]:[]));
 setMode('explore');
 }
 </script>
+
+<!-- ============ 7. SISTEMA DIGESTIVO ============ -->
+<div class="panel" id="p-digestivo" hidden>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-dboc" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 18 Q22 4 40 18 L40 21 Q22 13 4 21 Z" fill="var(--c)" fill-opacity=".35"/><path d="M4 27 Q22 41 40 27 L40 24 Q22 32 4 24 Z" fill="var(--c)" fill-opacity=".35"/><path d="M12 19 L14 24 L16 18 M28 18 L30 24 L32 19" fill="none"/></g></symbol>
+<symbol id="ic-dsal" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"><path d="M22 4 C30 16 35 22 35 28 A13 13 0 0 1 9 28 C9 22 14 16 22 4 Z" fill="var(--c)" fill-opacity=".35"/><circle cx="18" cy="29" r="3" fill="var(--c)"/></g></symbol>
+<symbol id="ic-deso" viewBox="0 0 44 44"><g fill="none" stroke="var(--c)" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 V41" stroke-width="10" stroke-opacity=".35"/><path d="M15 10 L22 16 L29 10 M15 22 L22 28 L29 22 M15 34 L22 40 L29 34" stroke-width="2.6"/></g></symbol>
+<symbol id="ic-dest" viewBox="0 0 44 44"><path d="M15 3 L17 12 Q7 17 8 28 Q10 40 25 39 Q40 37 39 22 Q38 10 25 10 Q21 10 20 3 Z" fill="var(--c)" fill-opacity=".4" stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="ic-dint" viewBox="0 0 44 44"><path d="M5 8 H34 Q40 8 40 14 Q40 20 34 20 H10 Q4 20 4 26 Q4 32 10 32 H34 Q40 32 40 38" fill="none" stroke="var(--c)" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="ic-dhig" viewBox="0 0 44 44"><path d="M4 15 Q10 5 27 7 Q41 9 40 17 Q36 30 22 35 Q9 38 5 28 Q3 21 4 15 Z" fill="var(--c)" fill-opacity=".4" stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="ic-dpan" viewBox="0 0 44 44"><path d="M3 27 Q7 18 18 20 Q28 22 33 13 Q41 10 40 19 Q37 30 22 30 Q11 32 3 27 Z" fill="var(--c)" fill-opacity=".4" stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="ic-dent" viewBox="0 0 44 44"><path d="M10 7 Q22 1 34 7 Q39 19 32 27 L30 39 Q27 42 25 38 L22 29 L19 38 Q17 42 14 39 L12 27 Q5 19 10 7 Z" fill="var(--c)" fill-opacity=".3" stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<style>
+#p-digestivo{--boc:light-dark(#c2621a,#f6a35c);--sal:light-dark(#a87b00,#f2c94c);--far:light-dark(#0369a1,#7dd3fc);--eso:light-dark(#8a5a2b,#d6ae82);--est:light-dark(#c2366e,#f48fb1);--hig:light-dark(#9b2226,#ef8a80);--duo:light-dark(#2f855a,#68d391);--pan:light-dark(#5f7a1f,#b9d36b);--yey:light-dark(#2546b8,#8ea6ff);--ile:light-dark(#6d3fc7,#b794f6);--cie:light-dark(#0f766e,#4fd1c5);--col:light-dark(#a12ba8,#e48aea);--rec:light-dark(#475569,#a3b8cc);--ano:light-dark(#1f2937,#e5e7eb);
+--inc:light-dark(#7e3bc0,#c9a0f7);--can:light-dark(#c53030,#fc8181);--pre:light-dark(#2f855a,#68d391);--mol:light-dark(#2b6cb0,#90cdf4);
+--perro:light-dark(#c05621,#f6ad55);--gato:light-dark(#0b7285,#66d9e8);
+--rcar:light-dark(#c53030,#fc8181);--rpil:light-dark(#2f855a,#68d391)}
+.dglt{--boc:#f6a35c;--sal:#f2c94c;--far:#7dd3fc;--eso:#d6ae82;--est:#f48fb1;--hig:#ef8a80;--duo:#68d391;--pan:#b9d36b;--yey:#8ea6ff;--ile:#b794f6;--cie:#4fd1c5;--col:#e48aea;--rec:#a3b8cc;--ano:#e5e7eb}
+.dghero{background:var(--deep);color:var(--on-deep);--czb:#2f5580}
+.dghero .sub{color:#c4d4e6}
+.dghero h3 .vt2{font:600 15px Inter;color:#9fb6cf;margin-left:6px}
+.dgpath{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:12px 0 6px}
+.dgpath div{position:relative;background:color-mix(in srgb,var(--c) 16%,#0a2440);border-top:4px solid var(--c);border-radius:12px;padding:10px 4px 9px;text-align:center}
+.dgpath .l{display:block;font:800 30px/1 Manrope;color:var(--c)}
+.dgpath .w{display:block;font-weight:600;color:#fff;font-size:14.5px;margin-top:4px}
+.dgpath small{display:block;color:#a9bdd2;font-size:13px;font-style:italic}
+.dgpath div+div::before{content:"›";position:absolute;left:-6px;top:50%;transform:translate(-50%,-50%);color:#9fb6cf;font:800 20px Manrope}
+@media(max-width:760px){.dgpath{grid-template-columns:repeat(4,minmax(0,1fr))}.dgpath div:nth-child(5)::before{display:none}}
+.dgverb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.dgverb div{background:#0a2440;border-radius:12px;padding:10px 12px;border-left:4px solid #ffb08a}
+.dgverb .l{display:block;font:800 22px/1 Manrope;color:#ffb08a}
+.dgverb .t{display:block;color:#fff;font-weight:700;margin-top:4px}.dgverb p{margin:2px 0 0;font-size:14px;color:#a9bdd2}
+@media(max-width:760px){.dgverb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* lámina */
+#dgdog .body{fill:var(--dog);stroke:var(--dogl);stroke-width:1.2}
+#dgdog .note{font:500 12px Inter,sans-serif;fill:var(--mute);pointer-events:none}
+.dgst{cursor:pointer;outline:none}
+.dgst .m{fill:var(--c);fill-opacity:.6;stroke:var(--c);stroke-width:1.6;transition:opacity .2s}
+.dgst .m.t{fill:none;stroke-opacity:.85;stroke-linecap:round;stroke-linejoin:round}
+.dgst .h{fill:transparent;stroke:transparent;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.dgst .h.t{fill:none}
+.dgst:hover .m{fill-opacity:.85;stroke-opacity:1}
+.dgst.on .m{stroke:var(--acc);stroke-opacity:1}.dgst.on .m:not(.t){fill:var(--acc);fill-opacity:.9}
+.dgst.ok .m{stroke:var(--ok);stroke-opacity:1}.dgst.ok .m:not(.t){fill:var(--ok);fill-opacity:.9}
+.dgst.bad .m{stroke:var(--art);stroke-opacity:1}.dgst.bad .m:not(.t){fill:var(--art);fill-opacity:.9}
+#dgdog.nocol .dgst:not(.on,.ok,.bad) .m{stroke:var(--mute);stroke-opacity:.6}
+#dgdog.nocol .dgst:not(.on,.ok,.bad) .m:not(.t){fill:var(--dogl);fill-opacity:.4}
+#dgdog.nocol .dgnum:not(.on,.ok,.bad) circle.v{stroke:var(--mute)}
+#dgdog.dim .dgst:not(.lit,.on) .m{opacity:.15}
+#dgdog.dim .dgnum:not(.lit,.on){opacity:.3}
+.dgnum{cursor:pointer;outline:none}
+.dgnum circle.v{fill:var(--bg);stroke:var(--c);stroke-width:2.5}
+.dgnum text{font:700 12.5px Inter,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dgnum:hover circle.v{stroke-width:4}
+.dgnum:focus-visible circle.v{stroke:var(--acc);stroke-width:4}
+.dgnum.on circle.v{fill:var(--acc);stroke:var(--acc)}.dgnum.ok circle.v{fill:var(--ok);stroke:var(--ok)}.dgnum.bad circle.v{fill:var(--art);stroke:var(--art)}
+.dgnum.on text,.dgnum.ok text,.dgnum.bad text{fill:#fff}
+.dgl{display:none;pointer-events:none}.dgl.show{display:inline}
+.dgl text{font:600 13.5px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.dgl line{stroke:var(--mute);stroke-width:1.2}
+.dgl.hot text{fill:var(--acc)}.dgl.hot line{stroke:var(--acc);stroke-width:2}
+.dgplay{min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:15px}
+.dgkey{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:10px}
+.dgkey span{display:inline-flex;align-items:center;gap:8px}
+.dgkey i{width:22px;height:9px;border-radius:99px;display:inline-block;background:var(--mute)}
+.dgkey i.g{width:14px;height:14px;border-radius:50%}
+#dglist .chips button{border-left:5px solid var(--c)}
+#dglist .chips button .k{font-weight:700;margin-right:4px}
+/* ordenar */
+.dgseq{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;counter-reset:s}
+.dgseq li{counter-increment:s;min-height:48px;display:flex;align-items:center;gap:8px;border:2px dashed var(--line);border-radius:10px;padding:6px 10px;font-weight:600;font-size:15px;color:var(--mute)}
+.dgseq li::before{content:counter(s);display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font:700 12px Inter}
+.dgseq li.f{border:2px solid var(--c);border-left-width:6px;background:color-mix(in srgb,var(--c) 10%,var(--bg));color:var(--ink)}
+.dgseq li.f::before{background:var(--c);color:#fff}
+#dgpool button{min-height:44px;font-size:15px;border-left:5px solid var(--line)}
+#dgpool button.bad{border-color:var(--art);color:var(--art);animation:dgsh .35s}
+@keyframes dgsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.dgstat{font-family:Manrope;font-weight:700;margin:8px 0}
+/* boca */
+.dgfun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.dgfun>div{background:var(--bg);border-top:5px solid var(--boc);border-radius:12px;padding:10px 14px}
+.dgfun .l{display:block;font:800 34px/1 Manrope;color:var(--boc)}
+.dgfun h4{margin:4px 0 2px;font:700 16px Manrope}.dgfun p{margin:0;font-size:14.5px}
+@media(max-width:820px){.dgfun{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dgvs{width:100%}
+.dgvs th:nth-child(2){color:var(--perro)}.dgvs th:nth-child(3){color:var(--gato)}
+.dgvs td:first-child{font-family:Manrope;font-weight:700;width:8em}
+.dglab{display:grid;gap:4px;margin:10px 0}
+.dglab div{border-radius:8px;padding:8px 12px;font-size:15px}
+.dglab .a{background:light-dark(#f6d5c3,#5a3a2a)}.dglab .b{background:light-dark(#e9b4a6,#7a4436);padding-block:14px}.dglab .c{background:light-dark(#f4b6c2,#6e2e3e)}
+.dglab small{color:var(--mute);font-size:13px;margin-left:6px}
+.dgfig{width:100%;height:auto;display:block;max-width:420px;margin:6px auto}
+.dgfig text{font-family:Inter,sans-serif}
+.dgtl{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.dgsoft .dgtl{stroke:var(--soft)}
+/* glándulas */
+.dggl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.dggl{grid-template-columns:1fr}}
+.dggl svg .gl{fill:var(--c);fill-opacity:.55;stroke:var(--c);stroke-width:2;transition:fill-opacity .15s}
+.dggl svg .gl.hi{fill-opacity:.95;stroke-width:3.5}
+.dgglc{display:grid;gap:10px}
+.dgglc button{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;min-height:48px}
+.dgglc button:hover,.dgglc button.hi{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.dgglc .n{grid-row:span 2;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font:800 14px Manrope;align-self:center}
+.dgglc b{font-family:Manrope;font-size:16.5px;color:var(--c)}.dgglc span{font-size:14.5px}
+/* dientes */
+.dgtooth{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:820px){.dgtooth{grid-template-columns:1fr}}
+.dgtypes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.dgtypes>div{border-top:5px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--bg));border-radius:12px;padding:10px 12px}
+.dgtypes .l{font:800 30px/1 Manrope;color:var(--c)}
+.dgtypes h4{margin:2px 0;font:700 16px Manrope;color:var(--c)}.dgtypes p{margin:0;font-size:14.5px}
+@media(max-width:820px){.dgtypes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dgform{background:var(--bg);border-radius:14px;padding:16px 18px;margin-top:14px}
+.dgrow{display:flex;align-items:center;gap:12px;margin:6px 0;flex-wrap:wrap}
+.dgrow .lb{width:5.5em;font:700 14px Manrope;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.dgteeth{display:flex;gap:3px;align-items:flex-end}
+.dgteeth svg{width:22px;height:34px}
+.dgrow.lo .dgteeth{align-items:flex-start}
+.dgfx{font:800 clamp(20px,3vw,28px) Manrope;margin:10px 0 2px}
+.dgfx .i{color:var(--inc)}.dgfx .c{color:var(--can)}.dgfx .p{color:var(--pre)}.dgfx .m{color:var(--mol)}
+.dgtot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-top:10px}
+.dgtot>div{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px}
+.dgtot h4{margin:0 0 4px;font:700 14px Manrope;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.dgtot ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.dgtot li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+/* esófago */
+.dgeso{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0;counter-reset:e;padding:0;list-style:none}
+.dgeso li{counter-increment:e;background:var(--bg);border-radius:12px;padding:10px;border-top:5px solid var(--eso);font-size:14.5px}
+.dgeso li::before{content:counter(e);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--eso);color:#fff;font:700 12px Inter;margin-bottom:4px}
+.dgeso svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto 6px}
+@media(max-width:900px){.dgeso{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}}
+/* estómago */
+.dgstom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.dgstom{grid-template-columns:1fr}}
+#dgstsvg{width:100%;height:auto;display:block;background:var(--soft);border-radius:14px}
+#dgstsvg .sp{fill:var(--c);fill-opacity:.55;stroke:none;transition:fill .2s}
+#dgstsvg.reg .sp{fill:var(--r)}
+#dgstsvg .rl{display:none}#dgstsvg.reg .rl{display:inline}#dgstsvg.reg .pl{display:none}
+.dgreg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+.dgreg>div{border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));border-radius:0 12px 12px 0;padding:10px 14px}
+.dgreg h4{margin:0 0 4px;font:700 16.5px Manrope;color:var(--c)}.dgreg p{margin:0;font-size:15px}
+/* intestino */
+.dgint{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin:14px 0}
+@media(max-width:820px){.dgint{grid-template-columns:1fr}}
+.dgint>div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.dgint h3{margin:0 0 2px}.dgint .mnx{margin:0 0 10px;color:var(--mute);font-size:14.5px}.dgint .mnx b{color:var(--acc)}
+.dgchain{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dgchain span{border:1.5px solid var(--c);border-left-width:6px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border-radius:10px;padding:6px 10px;font-weight:600;font-size:15px}
+.dgchain span small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.dgchain i{font-style:normal;color:var(--mute);font-weight:700}
+.dgchain .lim{border-style:dashed}
+.dgpat td:first-child{width:12em}
+.dgsteps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dgsteps>li{background:var(--bg);border-top:5px solid var(--c);border-radius:12px;padding:10px 14px}
+.dgsteps h4{margin:0 0 4px;font:700 16px Manrope;color:var(--c)}
+.dgsteps ol{margin:0;padding-left:1.2em;font-size:15px}
+@media(max-width:820px){.dgsteps{grid-template-columns:1fr}}
+.dgbig{display:block;font:800 38px/1 Manrope;color:var(--c,var(--acc));margin:2px 0}
+</style>
+
+<section class="band dghero dglt cz"><div class="wrap">
+<h2>Sistema digestivo: el viaje de la comida</h2>
+<p class="sub">El aparato digestivo comprende los órganos que se encargan de la <b>recepción</b>, la <b>reducción mecánica</b>, la <b>digestión química</b> y la <b>absorción</b> del alimento y de la bebida, y de la <b>eliminación</b> de los residuos no absorbidos. Es un <b>tubo digestivo</b> que va desde la <b>boca</b> hasta el <b>ano</b>, más unas <b>glándulas anexas</b>.</p>
+
+<h3 style="margin-top:22px">Cinco verbos, como una cadena de montaje</h3>
+<div class="dgverb">
+<div><span class="l">1</span><span class="t">Recibe</span><p>la comida y la bebida</p></div>
+<div><span class="l">2</span><span class="t">Tritura</span><p>reducción mecánica</p></div>
+<div><span class="l">3</span><span class="t">Digiere</span><p>digestión química</p></div>
+<div><span class="l">4</span><span class="t">Absorbe</span><p>los nutrientes</p></div>
+<div><span class="l">5</span><span class="t">Elimina</span><p>lo no absorbido</p></div>
+</div>
+
+<h3 style="margin-top:26px">El orden del tubo: "<span class="mn" style="letter-spacing:0">Buen Filete, Está Exquisito: Digestión Genial. ¡Adiós!</span>"</h3>
+<div class="dgpath">
+<div style="--c:var(--boc)"><span class="l">B</span><span class="w">Boca</span><small>Buen</small></div>
+<div style="--c:var(--far)"><span class="l">F</span><span class="w">Faringe</span><small>Filete</small></div>
+<div style="--c:var(--eso)"><span class="l">E</span><span class="w">Esófago</span><small>Está</small></div>
+<div style="--c:var(--est)"><span class="l">E</span><span class="w">Estómago</span><small>Exquisito</small></div>
+<div style="--c:var(--yey)"><span class="l">D</span><span class="w">Int. delgado</span><small>Digestión</small></div>
+<div style="--c:var(--col)"><span class="l">G</span><span class="w">Int. grueso</span><small>Genial</small></div>
+<div style="--c:var(--ano)"><span class="l">A</span><span class="w">Ano</span><small>¡Adiós!</small></div>
+</div>
+
+<div class="rsgrp" style="margin-top:22px"><h3>Tres glándulas anexas <span class="vt2">cada una vierte su jugo</span></h3>
+<div class="lfparts">
+<div class="lfc" style="--c:var(--sal)"><svg class="ic"><use href="#ic-dsal"/></svg><h3>Glándulas salivares</h3><p class="vb"><b>Saliva</b></p><p class="ex">Drenan en la boca.</p></div>
+<div class="lfc" style="--c:var(--pan)"><svg class="ic"><use href="#ic-dpan"/></svg><h3>Páncreas</h3><p class="vb"><b>Jugo pancreático</b></p><p class="ex">Lo vierte en el duodeno.</p></div>
+<div class="lfc" style="--c:var(--hig)"><svg class="ic"><use href="#ic-dhig"/></svg><h3>Hígado</h3><p class="vb"><b>Bilis</b></p><p class="ex">La glándula más grande del cuerpo.</p></div>
+</div></div>
+<p class="lfhint">Cada órgano tiene su color en toda la pestaña: en el perro, en las fichas, en los esquemas y en el test.</p>
+</div></section>
+
+<section class="band" id="dg-lamina"><div class="wrap">
+<h2>El perro por dentro: las 14 estructuras de tus apuntes</h2>
+<p class="mute" style="margin-top:-4px">Misma numeración que la Figura 3-1 de tus apuntes. Toca cada órgano o su número. Pulsa <b>Seguir la comida</b> para ver el recorrido de la boca al ano, o marca <b>Glándulas anexas</b> para ver solo las tres glándulas. Luego pasa a <b>¿Dónde está?</b> o a <b>¿Qué es?</b>: los que falles vuelven a salir al final.</p>
+<div class="tools">
+<div class="seg" id="dgseg" role="group" aria-label="Modo de estudio">
+<button type="button" data-m="explore" aria-pressed="true">Explorar</button>
+<button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button>
+<button type="button" data-m="which" aria-pressed="false">¿Qué es?</button>
+</div>
+<button type="button" class="dgplay" id="dgplay">▶ Seguir la comida</button>
+<label><input type="checkbox" id="dganx"> Glándulas anexas</label>
+<label id="dglblwrap"><input type="checkbox" id="dglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" id="dgcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg id="dgdog" viewBox="20 0 640 440" role="group" aria-label="Perro de perfil mirando a la izquierda con el aparato digestivo y 14 estructuras numeradas. Cada una se puede pulsar.">
+<g class="body">
+<path d="M472 202 L510 205 Q548 222 550 250 L550 330 L560 422 L505 422 L518 360 L515 330 L485 290 L475 240 Z"/>
+<path d="M550 193 L580 145 L598 145 L562 192 Z"/>
+<path d="M215 160 Q330 168 400 172 Q470 172 525 162 Q557 170 557 215 Q557 285 470 295 Q390 310 300 305 Q205 300 200 245 Q198 190 215 160 Z"/>
+<path d="M205 188 L255 188 L278 225 L278 340 L285 422 L232 422 L230 340 L215 280 L203 230 Z"/>
+<path d="M143 90 L133 178 L170 217 L220 245 L212 160 L180 120 Z"/>
+<circle cx="120" cy="128" r="55"/>
+<rect x="43" y="125" width="65" height="56" rx="14"/>
+<path d="M143 15 L115 90 L178 92 Z"/>
+</g>
+<circle cx="88" cy="118" r="4" fill="var(--ink)"/>
+<ellipse cx="270" cy="258" rx="24" ry="30" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="note" x="270" y="262" text-anchor="middle">corazón</text>
+<path d="M346 168 Q318 234 342 302" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 4"/>
+<text class="note" x="330" y="160" text-anchor="middle">diafragma</text>
+<line x1="20" y1="424" x2="660" y2="424" stroke="var(--line)" stroke-width="2"/>
+<g id="dgdyn"></g>
+</svg>
+<div class="dgkey"><span><i style="background:var(--yey)"></i>Tubo digestivo</span><span><i class="g" style="background:var(--hig)"></i>Glándula anexa</span><span style="display:inline">Línea discontinua: <b>diafragma</b> (separa tórax y abdomen)</span></div>
+</div>
+<div class="side">
+<div class="info dglt" id="dginfo" aria-live="polite"></div>
+<div id="dglist"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="dg-ordena" style="background:var(--soft)"><div class="wrap">
+<h2>Ordena el tubo, de craneal a caudal</h2>
+<p class="mute" style="margin-top:-4px">Toca las partes en el orden en que las recorre la comida. Si te equivocas, la ficha tiembla y sigues intentándolo.</p>
+<ol class="dgseq" id="dgseq"></ol>
+<div class="chips" id="dgpool"></div>
+<p class="dgstat" id="dgostat" aria-live="polite"></p>
+</div></section>
+
+<section class="band cz" id="dg-boca"><div class="wrap">
+<h2>La boca: A Mi Instinto Voraz</h2>
+<p style="margin-top:-4px">La boca incluye la <b>cavidad oral y sus paredes</b>, y también las <b>estructuras accesorias</b> que se proyectan dentro: la <b>lengua</b> y los <b>dientes</b>, además de las <b>glándulas salivales</b>, que vierten en ella sus secreciones.</p>
+<div class="dgfun">
+<div><span class="l">A</span><h4>Aprehensión</h4><p>Introducir el alimento en la cavidad oral.</p></div>
+<div><span class="l">M</span><h4>Masticación</h4><p>Fragmentar el alimento con los <b>dientes</b> y los movimientos de la mandíbula.</p></div>
+<div><span class="l">I</span><h4>Insalivación</h4><p>Mezclarlo con <b>saliva</b> para formar el <b>bolo alimenticio</b> e iniciar la digestión.</p></div>
+<div><span class="l">V</span><h4>Vía aérea accesoria</h4><p>Deja pasar el aire cuando la vía <b>nasal</b> está comprometida.</p></div>
+</div>
+
+<div class="grid2" style="margin-top:24px">
+<div>
+<h3>Labios: un sándwich de 3 capas</h3>
+<div class="dglab">
+<div class="a"><b>Piel</b> externa <small>el pan de fuera</small></div>
+<div class="b">Capa intermedia: <b>músculo</b>, tejido conectivo, tendones y glándulas <small>el relleno</small></div>
+<div class="c"><b>Mucosa oral</b> en la cara interna <small>el pan de dentro</small></div>
+</div>
+<table class="dgvs stack">
+<thead><tr><th></th><th>Perro</th><th>Gato</th></tr></thead>
+<tbody>
+<tr><td>Cómo son</td><td><b>Amplios</b>, finos y flexibles. En algunas razas, <b>colgantes</b> (pendulosos).</td><td>Más <b>pequeños</b> y menos móviles.</td></tr>
+<tr><td>¿Cogen comida?</td><td>Tienen cierta movilidad, pero <b>no</b> participan de forma principal en la aprehensión.</td><td><b>No</b>: la aprehensión recae en los <b>incisivos</b> y la <b>lengua</b>.</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>La cavidad de la boca es una habitación</h3>
+<svg class="dgfig" viewBox="0 0 300 190" role="img" aria-label="Corte frontal de la boca: techo el paladar, paredes los dientes y las encías, suelo la lengua">
+<path d="M40 60 Q150 10 260 60" fill="none" stroke="var(--boc)" stroke-width="10" stroke-linecap="round"/>
+<g fill="var(--bg)" stroke="var(--mute)" stroke-width="2"><rect x="34" y="70" width="22" height="34" rx="6"/><rect x="34" y="112" width="22" height="34" rx="6"/><rect x="244" y="70" width="22" height="34" rx="6"/><rect x="244" y="112" width="22" height="34" rx="6"/></g>
+<g style="fill:light-dark(#f4a3b5,#8a4a5a)"><rect x="28" y="60" width="34" height="12" rx="5"/><rect x="28" y="144" width="34" height="12" rx="5"/><rect x="238" y="60" width="34" height="12" rx="5"/><rect x="238" y="144" width="34" height="12" rx="5"/></g>
+<path d="M66 150 Q70 118 150 116 Q230 118 234 150 Z" style="fill:light-dark(#e77d8f,#b5566a)"/>
+<path d="M40 160 Q150 178 260 160" fill="none" stroke="var(--mute)" stroke-width="3" stroke-dasharray="5 4"/>
+<text class="dgtl" x="150" y="28" text-anchor="middle">Techo: paladar</text>
+<text class="dgtl" x="150" y="98" text-anchor="middle">Paredes: dientes y encías</text>
+<text class="dgtl" x="150" y="140" text-anchor="middle">Suelo: lengua</text>
+<text class="dgtl" x="150" y="186" text-anchor="middle" style="fill:var(--mute)">+ un poco de mucosa</text>
+</svg>
+<p style="margin:0">Es la cavidad que queda <b>dentro de las arcadas dentarias</b>. Techo: el <b>paladar</b>. Paredes: los <b>dientes</b> y las <b>encías</b>. Suelo: la <b>lengua</b> y una pequeña área de mucosa.</p>
+<div class="hook" style="--c:var(--boc);margin-top:14px"><h3>Mejillas</h3><p><b>Poco espaciosas</b> en los carnívoros, con <b>glándulas salivares adicionales</b>. La mucosa es <b>laxa</b> para abrir la boca al máximo, pero <b>sin grandes pliegues</b>: los dientes podrían lesionarlos.</p></div>
+</div>
+</div>
+
+<h3 style="margin-top:30px">Lengua: "A LA Mano"</h3>
+<div class="grid2">
+<div>
+<svg class="dgfig" viewBox="0 0 320 150" role="img" aria-label="Lengua de perfil dividida en vértice libre, cuerpo y raíz fija">
+<defs><clipPath id="dgtg"><path d="M20 64 Q20 34 60 32 L230 28 Q290 26 296 74 L294 108 L46 98 Q20 94 20 64 Z"/></clipPath>
+<pattern id="dghat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--mute)" stroke-width="2"/></pattern></defs>
+<rect x="210" y="108" width="100" height="16" fill="url(#dghat)"/>
+<g clip-path="url(#dgtg)"><rect x="0" y="0" width="100" height="150" style="fill:light-dark(#f4b6c2,#f4b6c2)"/><rect x="100" y="0" width="112" height="150" style="fill:light-dark(#e77d8f,#e77d8f)"/><rect x="212" y="0" width="110" height="150" style="fill:light-dark(#b5566a,#c2566c)"/></g>
+<g fill="#fff" fill-opacity=".55"><circle cx="70" cy="50" r="2"/><circle cx="96" cy="46" r="2"/><circle cx="124" cy="44" r="2"/><circle cx="150" cy="42" r="2"/><circle cx="176" cy="42" r="2"/><circle cx="202" cy="40" r="2"/><circle cx="110" cy="58" r="2"/><circle cx="160" cy="56" r="2"/><circle cx="230" cy="44" r="2.6"/><circle cx="252" cy="50" r="2.6"/></g>
+<text class="dgtl" x="58" y="20" text-anchor="middle">Vértice</text><text class="dgtl" x="58" y="128" text-anchor="middle" style="fill:var(--mute)">libre</text>
+<text class="dgtl" x="156" y="20" text-anchor="middle">Cuerpo</text>
+<text class="dgtl" x="262" y="20" text-anchor="middle">Raíz</text><text class="dgtl" x="262" y="142" text-anchor="middle" style="fill:var(--mute)">fija</text>
+</svg>
+<p style="margin:0">Ocupa la <b>mayor parte</b> de la cavidad oral. Tiene una <b>raíz fija</b>, un <b>cuerpo</b> y un <b>vértice libre</b>. Es un órgano fundamentalmente <b>muscular</b>, con la superficie cubierta en gran parte por <b>papilas</b>.</p>
+</div>
+<div>
+<div class="dgfun" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0">
+<div><span class="l">A</span><h4>Aprehensión</h4></div>
+<div><span class="l">L</span><h4>Lamer</h4></div>
+<div><span class="l">A</span><h4>Aseo</h4></div>
+<div><span class="l">M</span><h4>Manipulación</h4><p>de la comida en la boca</p></div>
+</div>
+<div class="hook" style="--c:var(--perro)"><h3>Solo en el perro, además: jadeo</h3><p>El perro usa la lengua para <b>perder calor</b> mediante el <b>jadeo</b>.</p></div>
+<p style="margin:12px 0 0;font-size:15px">La mucosa es <b>dura y adherida</b> donde la comida roza una y otra vez, y <b>menos queratinizada</b> donde el alimento es más blando o la zona está más protegida.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band cz" id="dg-glandulas" style="background:var(--soft)"><div class="wrap">
+<h2>Glándulas salivares: su nombre dice dónde están</h2>
+<p style="margin-top:-4px">Su secreción, la <b>saliva</b>, mantiene <b>húmeda</b> la boca, facilita la <b>masticación</b> y <b>lubrica</b> el bolo para tragarlo. Los colores son los de tus apuntes; el número entre paréntesis es el de la Figura 3-12. Toca una tarjeta para ver la glándula.</p>
+<div class="dggl">
+<svg class="dgfig dgsoft" id="dgglsvg" viewBox="0 0 380 250" style="max-width:none;background:var(--bg);border-radius:14px" role="img" aria-label="Cabeza de perro de perfil, mirando a la izquierda, con las cuatro glándulas salivares principales">
+<path d="M22 116 Q18 100 34 98 L124 92 Q150 58 192 48 Q232 40 262 58 L292 24 Q306 22 310 34 L300 92 Q334 120 336 162 L338 240 L262 240 Q236 206 204 192 Q174 182 150 180 L64 166 Q30 160 24 142 Z" fill="var(--dog)" stroke="var(--dogl)" stroke-width="1.5"/>
+<circle cx="152" cy="96" r="5" fill="var(--ink)"/>
+<path d="M28 140 Q90 150 182 158" fill="none" stroke="var(--dogl)" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M130 120 Q160 112 196 122" fill="none" stroke="var(--dogl)" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="164" y="112" font-size="10.5" fill="var(--mute)" text-anchor="middle">arco cigomático</text>
+<g data-g="cig" style="--c:var(--can)"><ellipse class="gl" cx="170" cy="134" rx="17" ry="9"/></g>
+<g data-g="par" style="--c:var(--pre)"><path class="gl" d="M252 84 Q278 76 296 96 Q294 132 274 148 Q262 124 252 84 Z"/></g>
+<g data-g="sub" style="--c:var(--mol)"><ellipse class="gl" cx="270" cy="170" rx="19" ry="14"/></g>
+<g data-g="sbl" style="--c:var(--perro)"><path class="gl" d="M246 166 Q210 176 172 172 Q168 165 176 163 Q210 166 240 158 Z"/></g>
+<g stroke="var(--mute)" stroke-width="1.2"><line x1="170" y1="143" x2="150" y2="222"/><line x1="290" y1="100" x2="330" y2="70"/><line x1="285" y1="178" x2="330" y2="210"/><line x1="200" y1="170" x2="210" y2="222"/></g>
+<text class="dgtl" x="128" y="236" text-anchor="middle" style="fill:var(--can)">Cigomática</text>
+<text class="dgtl" x="330" y="62" text-anchor="middle" style="fill:var(--pre)">Parótida</text>
+<text class="dgtl" x="324" y="228" text-anchor="middle" style="fill:var(--mol)">Submandibular</text>
+<text class="dgtl" x="228" y="236" text-anchor="middle" style="fill:var(--perro)">Sublingual</text>
+</svg>
+<div class="dgglc" id="dgglc">
+<button type="button" data-g="cig" style="--c:var(--can)"><span class="n">1</span><b>Cigomática <small>(8)</small></b><span>Bajo el <b>arco cigomático</b>, el "pómulo" que viste en el esqueleto.</span></button>
+<button type="button" data-g="par" style="--c:var(--pre)"><span class="n">2</span><b>Parótida <small>(1)</small></b><span><b>Para-ótida</b> = junto al oído (<i>otos</i>): en la base de la oreja.</span></button>
+<button type="button" data-g="sub" style="--c:var(--mol)"><span class="n">3</span><b>Submandibular <small>(3)</small></b><span><b>Sub-mandibular</b> = debajo de la mandíbula, detrás de su ángulo.</span></button>
+<button type="button" data-g="sbl" style="--c:var(--perro)"><span class="n">4</span><b>Sublingual <small>(6)</small></b><span><b>Sub-lingual</b> = debajo de la lengua, a lo largo de la mandíbula.</span></button>
+</div>
+</div>
+</div></section>
+
+<section class="band cz" id="dg-dientes"><div class="wrap">
+<h2>Dentición: corona con esmalte, raíz con cemento</h2>
+<div class="dgtooth">
+<svg class="dgfig" viewBox="0 0 345 330" role="img" aria-label="Corte longitudinal de un diente: corona con esmalte, cuello, raíz con cemento, dentina, pulpa, encía y alvéolo">
+<rect x="40" y="150" width="240" height="180" fill="var(--bone)"/>
+<path d="M40 150 Q70 138 92 160 L92 330 L40 330 Z M280 150 Q250 138 228 160 L228 330 L280 330 Z" fill="var(--bonehi)" opacity=".6"/>
+<path d="M88 150 Q100 132 110 150 L110 300 Q100 320 92 300 Z" fill="none"/>
+<path d="M98 40 Q160 0 222 40 L214 150 L198 300 Q160 330 122 300 L106 150 Z" fill="#d9b35b"/>
+<path d="M98 40 Q160 0 222 40 L214 150 L106 150 Z" fill="#fbfbf7" stroke="#b9c0c8" stroke-width="1.5"/>
+<path d="M112 52 Q160 22 208 52 L202 150 L190 292 Q160 314 130 292 L118 150 Z" fill="#f3e2b8"/>
+<path d="M146 70 Q160 58 174 70 L170 250 Q166 290 160 296 Q154 290 150 250 Z" fill="#e86a6a"/>
+<path d="M60 150 Q84 128 108 150 L110 172 Q84 162 60 172 Z M260 150 Q236 128 212 150 L210 172 Q236 162 260 172 Z" fill="#f4a3b5"/>
+<circle cx="160" cy="306" r="5" fill="var(--bone)" stroke="#e86a6a" stroke-width="2"/>
+<g stroke="var(--mute)" stroke-width="1.2"><line x1="214" y1="40" x2="250" y2="22"/><line x1="196" y1="100" x2="262" y2="96"/><line x1="166" y1="150" x2="262" y2="124"/><line x1="236" y1="150" x2="262" y2="150"/><line x1="203" y1="240" x2="262" y2="240"/><line x1="166" y1="308" x2="262" y2="300"/><line x1="250" y1="200" x2="262" y2="196"/></g>
+<text class="dgtl" x="254" y="24">Esmalte</text>
+<text class="dgtl" x="266" y="100">Dentina</text>
+<text class="dgtl" x="266" y="128">Pulpa</text>
+<text class="dgtl" x="266" y="154">Encía</text>
+<text class="dgtl" x="266" y="200">Alvéolo</text>
+<text class="dgtl" x="266" y="244">Cemento</text>
+<text class="dgtl" x="266" y="304">Agujero</text><text class="dgtl" x="266" y="320">apical</text>
+<g stroke="var(--ink)" stroke-width="2" fill="none"><path d="M86 30 H78 V140 H86"/><path d="M86 146 H78 V168 H86"/><path d="M86 174 H78 V306 H86"/></g>
+<text class="dgtl" x="72" y="90" text-anchor="end">Corona</text>
+<text class="dgtl" x="72" y="162" text-anchor="end">Cuello</text>
+<text class="dgtl" x="72" y="244" text-anchor="end">Raíz</text>
+</svg>
+<div>
+<p style="margin-top:0">Un diente tiene una <b>corona</b> y una <b>raíz</b>, fáciles de distinguir:</p>
+<div class="grid2" style="gap:12px">
+<div class="hook" style="--c:light-dark(#64748b,#cbd5e1)"><h3>Corona → esmalte</h3><p>Material <b>blanco</b> y <b>calcificado</b>. Como el esmalte de uñas: brilla y es duro.</p></div>
+<div class="hook" style="--c:light-dark(#a87b00,#d9b35b)"><h3>Raíz → cemento</h3><p>Material <b>amarillento</b> y <b>más blando</b>. Como el cemento: pega el diente al hueso.</p></div>
+</div>
+<p>Entre la raíz y la corona está el <b>cuello</b>. La <b>dentina</b> forma la mayor parte del diente y tiene una pequeña cavidad central que aloja la <b>pulpa</b>.</p>
+<div class="hook" style="--c:var(--art)"><h3>Limpieza dental: no es estética</h3><p>Si se forma <b>sarro</b>, hay que hacer una limpieza <b>antes</b> de que aparezca el mal olor o la <b>gingivitis</b>. Una mala higiene bucal puede causar la muerte por <b>endocarditis bacteriana</b>: infección del <b>endocardio</b>, la membrana que recubre el corazón por dentro (pestaña 3).</p></div>
+</div>
+</div>
+
+<h3 style="margin-top:30px">4 tipos de diente, de delante atrás: "<span style="color:var(--acc)">Iba Comiendo Pan Mojado</span>"</h3>
+<div class="dgtypes">
+<div style="--c:var(--inc)"><span class="l">I</span><h4>Incisivos</h4><p><b>Dividen</b> la comida antes de que entre en la boca y sirven para <b>roer</b>.</p></div>
+<div style="--c:var(--can)"><span class="l">C</span><h4>Caninos</h4><p>Para <b>agredir</b> y <b>sujetar</b>. Los colmillos.</p></div>
+<div style="--c:var(--pre)"><span class="l">P</span><h4>Premolares</h4><p><b>Cortan</b> la comida dentro de la boca.</p></div>
+<div style="--c:var(--mol)"><span class="l">M</span><h4>Molares</h4><p><b>Aplastan</b> el alimento.</p></div>
+</div>
+
+<div class="dgform" style="background:var(--soft)">
+<div class="tools" style="margin-bottom:6px">
+<div class="seg" id="dgfseg" role="group" aria-label="Animal">
+<button type="button" data-f="perro" aria-pressed="true">Perro adulto</button>
+<button type="button" data-f="cach" aria-pressed="false">Cachorro</button>
+<button type="button" data-f="gato" aria-pressed="false">Gato</button>
+</div>
+</div>
+<div id="dgfout"></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="hook" style="--c:var(--inc)"><h3>Delante nunca cambia: 3-1</h3><p>Perro, cachorro y gato tienen <b>3</b> incisivos y <b>1</b> canino en cada media arcada. Solo cambian premolares y molares.</p></div>
+<div class="hook" style="--c:var(--mol)"><h3>42 · 30 · 28</h3><p>Perro <b>42</b>, gato <b>30</b> (hocico más corto, menos dientes), cachorro <b>28</b> (los dientes de leche <b>no tienen molares</b>).</p></div>
+</div>
+</div></section>
+
+<section class="band cz" id="dg-esofago" style="background:var(--soft)"><div class="wrap">
+<h2>Faringe y esófago: de la boca al estómago</h2>
+<div class="grid2">
+<div>
+<h3>Faringe y paladar blando</h3>
+<p>La faringe se sitúa <b>caudal a la boca</b> y continúa con el <b>esófago</b>. El <b>paladar blando</b> está a continuación del <b>paladar duro</b>. Es el mismo cruce de aire y comida que viste en el sistema respiratorio.</p>
+<svg class="dgfig" viewBox="0 0 340 190" role="img" aria-label="Vista desde arriba: la comida rodea la laringe por los dos recesos piriformes y se junta otra vez detrás para entrar en el esófago">
+<defs><marker id="dgahF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L8 5L1 9Z" fill="var(--acc)"/></marker></defs>
+<rect x="250" y="80" width="90" height="30" rx="8" fill="var(--eso)" fill-opacity=".5" stroke="var(--eso)"/>
+<ellipse cx="170" cy="95" rx="34" ry="26" style="fill:light-dark(#9fa6f7,#4b55c4);stroke:light-dark(#4b55c4,#9fa6f7)" fill-opacity=".6" stroke-width="2"/>
+<rect x="204" y="84" width="30" height="22" rx="6" fill="var(--mute)" fill-opacity=".35" stroke="var(--mute)"/>
+<g fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linecap="round">
+<path d="M14 95 L100 95"/><path d="M100 95 Q120 50 170 50 Q222 50 236 82" marker-end="url(#dgahF)"/><path d="M100 95 Q120 140 170 140 Q222 140 236 108" marker-end="url(#dgahF)"/><path d="M244 95 L326 95" marker-end="url(#dgahF)"/></g>
+<text class="dgtl" x="40" y="84">Boca</text>
+<text class="dgtl" x="170" y="99" text-anchor="middle">Laringe</text>
+<text class="dgtl" x="170" y="36" text-anchor="middle" style="fill:var(--acc)">Receso piriforme</text>
+<text class="dgtl" x="170" y="166" text-anchor="middle" style="fill:var(--acc)">Receso piriforme</text>
+<text class="dgtl" x="219" y="128" text-anchor="middle" style="font-size:11.5px;fill:var(--mute)">cricoides</text>
+<text class="dgtl" x="296" y="72" text-anchor="middle" style="fill:var(--eso)">Esófago</text>
+</svg>
+</div>
+<div>
+<h3>El camino de la comida en la faringe</h3>
+<ol style="padding-left:1.2em;margin:0">
+<li>La comida sale de la <b>boca</b>, empujada por la <b>raíz de la lengua</b>.</li>
+<li>No puede ir de frente, porque la <b>laringe</b> está en medio.</li>
+<li>La rodea <b>por los lados</b>, por los <b>recesos piriformes</b>, uno a cada lado.</li>
+<li>Detrás de la laringe los dos caminos se juntan, pasan por encima del <b>cartílago cricoides</b> y entran en el <b>esófago</b>.</li></ol>
+<div class="hook" style="--c:var(--acc);margin-top:14px"><h3>Como un río y una isla</h3><p>La laringe es una <b>isla</b>: la comida se separa en dos brazos (los recesos piriformes) y se vuelve a juntar detrás.</p></div>
+</div>
+</div>
+
+<h3 style="margin-top:30px">Esófago: "<span style="color:var(--acc)">arriba, a la izquierda y otra vez arriba</span>"</h3>
+<p>Es un <b>tubo muscular</b> que conecta la <b>faringe</b> con el <b>estómago</b>. Su función es <b>transportar</b> el bolo alimenticio mediante movimientos <b>peristálticos</b> (ondas de contracción, como apretar un tubo de pasta de dientes). Los cortes se ven <b>desde atrás</b>: la izquierda del perro es tu izquierda.</p>
+<ol class="dgeso">
+<li><svg viewBox="0 0 120 108" aria-hidden="true"><ellipse cx="60" cy="38" rx="40" ry="22" fill="var(--far)" fill-opacity=".35" stroke="var(--far)" stroke-width="2"/><rect x="50" y="58" width="20" height="38" rx="6" fill="var(--eso)" fill-opacity=".55" stroke="var(--eso)" stroke-width="2"/><text x="60" y="42" font-size="12" text-anchor="middle" fill="var(--ink)">faringe</text></svg>Nace <b>caudal</b> a la faringe.</li>
+<li><svg viewBox="0 0 120 108" aria-hidden="true"><text x="60" y="12" font-size="11" text-anchor="middle" fill="var(--mute)">dorsal ↑</text><circle cx="60" cy="34" r="14" fill="var(--eso)" fill-opacity=".6" stroke="var(--eso)" stroke-width="2"/><circle cx="60" cy="68" r="18" fill="none" stroke="var(--mute)" stroke-width="5" stroke-dasharray="90 24" transform="rotate(-54 60 68)"/><text x="60" y="104" font-size="11" text-anchor="middle" fill="var(--mute)">tráquea</text></svg><b>Dorsal</b> a la laringe y la tráquea, en el cuello.</li>
+<li><svg viewBox="0 0 120 108" aria-hidden="true"><text x="12" y="12" font-size="11" fill="var(--mute)">izq.</text><text x="108" y="12" font-size="11" text-anchor="end" fill="var(--mute)">der.</text><circle cx="30" cy="48" r="14" fill="var(--eso)" fill-opacity=".6" stroke="var(--eso)" stroke-width="2"/><circle cx="66" cy="66" r="18" fill="none" stroke="var(--mute)" stroke-width="5" stroke-dasharray="90 24" transform="rotate(-54 66 66)"/><text x="66" y="104" font-size="11" text-anchor="middle" fill="var(--mute)">tráquea</text></svg>En el cuello se va un poco a la <b>izquierda</b> de la tráquea.</li>
+<li><svg viewBox="0 0 120 108" aria-hidden="true"><text x="60" y="12" font-size="11" text-anchor="middle" fill="var(--mute)">dorsal ↑</text><circle cx="60" cy="34" r="14" fill="var(--eso)" fill-opacity=".6" stroke="var(--eso)" stroke-width="2"/><circle cx="60" cy="68" r="18" fill="none" stroke="var(--mute)" stroke-width="5" stroke-dasharray="90 24" transform="rotate(-54 60 68)"/><text x="60" y="104" font-size="11" text-anchor="middle" fill="var(--mute)">tráquea</text></svg>Al entrar en el <b>tórax</b> vuelve a estar <b>dorsal</b>.</li>
+<li><svg viewBox="0 0 120 108" aria-hidden="true"><rect x="52" y="0" width="16" height="52" rx="5" fill="var(--eso)" fill-opacity=".55" stroke="var(--eso)" stroke-width="2"/><path d="M6 56 Q60 34 114 56" fill="none" stroke="var(--mute)" stroke-width="6" stroke-dasharray="44 20 200"/><path d="M60 52 Q40 62 44 82 Q52 98 76 94 Q94 88 88 70 Q82 58 66 56 Z" fill="var(--est)" fill-opacity=".5" stroke="var(--est)" stroke-width="2"/></svg>Recorre el <b>mediastino</b>, cruza el diafragma por el <b>hiato esofágico</b> y desemboca en el estómago (<b>cardias</b>).</li>
+</ol>
+</div></section>
+
+<section class="band cz" id="dg-estomago"><div class="wrap">
+<h2>Abdomen y estómago</h2>
+<div class="grid2">
+<div>
+<h3>La cavidad abdominal</h3>
+<p>El abdomen es la porción del tronco <b>caudal al diafragma</b>. Contiene la <b>mayor</b> de las cavidades del cuerpo. Por <b>delante</b> (craneal) lo protegen las <b>costillas</b>; por <b>detrás</b> (caudal) lo cierran el <b>sacro</b> y la <b>pelvis</b>.</p>
+</div>
+<div class="hook" style="--c:var(--perro);align-self:start"><h3>Saco peritoneal</h3><p>Espacio <b>cerrado</b> recubierto por una membrana delgada llamada <b>peritoneo</b>. Está dentro del abdomen y la pelvis, y <b>envuelve y protege</b> los órganos abdominales.</p></div>
+</div>
+<p style="margin-bottom:6px">Dentro de la cavidad abdominal y pélvica están:</p>
+<div class="flow" style="margin-top:0">
+<span style="--c:var(--est)">Estómago</span><span style="--c:var(--yey)">Intestino delgado</span><span style="--c:var(--col)">Intestino grueso</span><span style="--c:var(--hig)">Hígado</span><span style="--c:var(--pan)">Páncreas</span><span style="--c:light-dark(#c2255c,#f783ac)">Bazo</span><span style="--c:light-dark(#b7791f,#f6c35b)">Riñones, uréteres, vejiga y uretra</span><span style="--c:light-dark(#6b7280,#cbd5e1)">Ovarios y parte del tracto reproductor de la hembra; una pequeña parte del del macho</span>
+</div>
+
+<h3 style="margin-top:30px">El estómago: donde empieza a digerirse</h3>
+<p>Es una porción <b>dilatada</b> del tubo digestivo, entre el <b>esófago</b> y el <b>intestino delgado</b>. En él empieza la digestión <b>química</b> (con el <b>jugo gástrico</b>) y <b>mecánica</b> (con los <b>movimientos de mezcla</b>).</p>
+<div class="dgstom">
+<div>
+<div class="tools" style="margin-bottom:10px"><div class="seg" id="dgstseg" role="group" aria-label="Vista del estómago"><button type="button" data-v="p" aria-pressed="true">5 partes</button><button type="button" data-v="r" aria-pressed="false">2 regiones</button></div></div>
+<svg id="dgstsvg" viewBox="0 0 360 270" role="img" aria-label="Estómago visto desde abajo, con el esófago entrando por el cardias, el fondo, el cuerpo, el antro pilórico y el píloro que sigue con el duodeno">
+<defs><clipPath id="dgstc"><path d="M128 52 Q132 24 176 22 Q258 20 288 84 Q310 150 276 196 Q240 238 178 232 Q132 228 108 206 L88 198 Q72 194 72 180 Q76 168 92 172 L112 178 Q150 180 178 168 Q202 156 198 130 Q194 102 172 90 Q160 84 150 80 Z"/></clipPath></defs>
+<path d="M139 -5 L139 60" stroke="var(--eso)" stroke-width="22" stroke-linecap="round" stroke-opacity=".7"/>
+<path d="M76 185 Q40 185 30 150 L28 116" fill="none" stroke="var(--duo)" stroke-width="20" stroke-linecap="round" stroke-opacity=".6"/>
+<g clip-path="url(#dgstc)">
+<rect class="sp" style="--c:light-dark(#b7791f,#f6c35b);--r:var(--rcar)" x="165" y="0" width="200" height="80"/>
+<path class="sp" style="--c:var(--est);--r:var(--rcar)" d="M165 80 H360 V270 H240 L215 150 L165 100 Z"/>
+<rect class="sp" style="--c:var(--can);--r:var(--rcar)" x="60" y="0" width="105" height="140"/>
+<path class="sp" style="--c:var(--ile);--r:var(--rpil)" d="M112 150 L215 150 L240 270 H112 Z"/>
+<rect class="sp" style="--c:var(--duo);--r:var(--rpil)" x="40" y="140" width="72" height="130"/>
+</g>
+<path d="M128 52 Q132 24 176 22 Q258 20 288 84 Q310 150 276 196 Q240 238 178 232 Q132 228 108 206 L88 198 Q72 194 72 180 Q76 168 92 172 L112 178 Q150 180 178 168 Q202 156 198 130 Q194 102 172 90 Q160 84 150 80 Z" fill="none" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/>
+<g class="pl">
+<g stroke="var(--mute)" stroke-width="1.2"><line x1="132" y1="60" x2="70" y2="60"/><line x1="112" y1="190" x2="70" y2="236"/></g>
+<text class="dgtl" x="66" y="64" text-anchor="end">Cardias</text>
+<text class="dgtl" x="228" y="48" text-anchor="middle">Fondo</text>
+<text class="dgtl" x="262" y="150" text-anchor="middle">Cuerpo</text>
+<text class="dgtl" x="176" y="214" text-anchor="middle">Antro pilórico</text>
+<text class="dgtl" x="70" y="252" text-anchor="middle">Píloro</text>
+</g>
+<g class="rl">
+<text class="dgtl" x="236" y="110" text-anchor="middle" style="fill:var(--rcar)">Región cardial</text><text class="dgtl" x="236" y="128" text-anchor="middle">izquierda · mayor</text>
+<text class="dgtl" x="150" y="252" text-anchor="middle" style="fill:var(--rpil)">Región pilórica</text><text class="dgtl" x="150" y="268" text-anchor="middle">derecha · menor</text>
+</g>
+<text class="dgtl" x="158" y="14">Esófago</text>
+<text class="dgtl" x="40" y="108" text-anchor="middle">Duodeno</text>
+</svg>
+<p class="mute" style="font-size:14px;margin:6px 0 0">Visto desde abajo (ventral), como en tus láminas: la <b>derecha</b> del animal queda a <b>tu izquierda</b>.</p>
+</div>
+<div>
+<div class="dgreg">
+<div style="--c:var(--rcar)"><h4>Región cardial: izquierda y mayor</h4><p>Por aquí <b>desemboca el esófago</b>, a través del <b>cardias</b>. Incluye el <b>fondo</b> y el <b>cuerpo</b>.</p></div>
+<div style="--c:var(--rpil)"><h4>Región pilórica: derecha y menor</h4><p>Va hacia la <b>derecha</b> y caudalmente, y continúa con el <b>duodeno</b> a través del <b>píloro</b>, el orificio que <b>regula</b> el paso del contenido gástrico al intestino delgado.</p></div>
+</div>
+<div class="hook" style="--c:var(--can)"><h3>Entrada y salida</h3><p><b>Cardias</b> viene de <i>kardia</i>, corazón: es la puerta que queda cerca del corazón (la <b>entrada</b>). <b>Píloro</b> significa "portero": decide cuándo <b>sale</b> la comida.</p></div>
+<table class="dgvs stack" style="margin-top:14px">
+<thead><tr><th></th><th>Perro</th><th>Gato</th></tr></thead>
+<tbody>
+<tr><td>Dieta</td><td><b>Omnívoro facultativo</b></td><td><b>Carnívoro estricto</b></td></tr>
+<tr><td>Estómago</td><td><b>Simple</b>, se adapta a dietas variadas (proteínas, grasas y algunos carbohidratos).</td><td><b>Simple</b> y relativamente <b>pequeño</b>, para proteínas y grasas animales, que digiere con facilidad.</td></tr>
+<tr><td>Capacidad</td><td>Variable según tamaño y raza: entre <b>0,5 y 6 litros</b>.</td><td>Pequeña.</td></tr>
+</tbody></table>
+</div>
+</div>
+</div></section>
+
+<section class="band cz" id="dg-intestino" style="background:var(--soft)"><div class="wrap">
+<h2>Intestino, hígado y páncreas</h2>
+<p style="margin-top:-4px">El intestino se encarga de la <b>digestión final</b> del alimento, la <b>absorción</b> de nutrientes y la <b>formación de las heces</b>. Empieza en el <b>píloro</b> y sigue hasta el <b>ano</b>. Se divide en intestino <b>delgado</b> (craneal) e intestino <b>grueso</b> (caudal).</p>
+<div class="dgint">
+<div><h3 style="color:var(--yey)">Intestino delgado</h3><p class="mnx">"<b>D</b>ulce <b>Y</b>ogur <b>I</b>taliano"</p>
+<div class="dgchain"><span style="--c:var(--duo)">Duodeno<small>pegado al páncreas</small></span><i>›</i><span style="--c:var(--yey)">Yeyuno<small>asas enrolladas</small></span><i>›</i><span style="--c:var(--ile)">Íleon<small>llega al ciego</small></span></div></div>
+<div><h3 style="color:var(--col)">Intestino grueso</h3><p class="mnx">"<b>C</b>ome <b>C</b>hocolate <b>R</b>ico" · el colon <b>sube, cruza y baja</b></p>
+<div class="dgchain"><span class="lim" style="--c:var(--cie)">Ciego<small>límite: fondo de saco</small></span><i>›</i><span style="--c:var(--col)">Colon<small>ascendente › transverso › descendente</small></span><i>›</i><span style="--c:var(--rec)">Recto</span></div></div>
+</div>
+<div class="hook" style="--c:var(--cie)"><h3>El ciego marca la frontera</h3><p>El límite entre el delgado y el grueso es fácil de ver gracias al <b>ciego</b>: un <b>divertículo</b> que termina en <b>fondo de saco</b> (sin salida), en el <b>origen</b> del intestino grueso. Ciego = calle sin salida.</p></div>
+
+<div class="comp" style="margin-top:24px">
+<div class="cc" style="--c:var(--hig)"><div class="hd"><svg class="ic" style="width:44px;height:44px"><use href="#ic-dhig"/></svg><h4>Hígado<small>glándula anexa</small></h4></div>
+<p class="vb"><b>El más grande, el más craneal</b></p><ul>
+<li>Está en la parte <b>más craneal</b> del abdomen, ligeramente a la <b>derecha</b>, justo <b>detrás del diafragma</b>.</li>
+<li>Es la <b>glándula más grande</b> del cuerpo.</li>
+<li>Función más evidente: producir <b>bilis</b>. La guarda la <b>vesícula biliar</b> y llega al duodeno por el <b>colédoco</b>.</li>
+<li>También <b>metaboliza</b> proteínas, grasas y carbohidratos.</li></ul></div>
+<div class="cc" style="--c:var(--pan)"><div class="hd"><svg class="ic" style="width:44px;height:44px"><use href="#ic-dpan"/></svg><h4>Páncreas<small>glándula anexa</small></h4></div>
+<p class="vb"><b>Glándula mixta</b></p><ul>
+<li>Es <b>endocrina</b> y <b>exocrina</b> a la vez.</li>
+<li>Muy relacionado con el <b>duodeno</b>, en la parte <b>dorsal</b> de la cavidad abdominal.</li>
+<li>Segrega un jugo con <b>enzimas</b> que desdoblan las proteínas, los carbohidratos y las grasas.</li></ul>
+<p style="margin:8px 0 0;font-size:14.5px"><b>EXO</b>crina: <b>EX</b>porta jugo al duodeno. <b>ENDO</b>crina: <b>EN</b>vía hormonas a la sangre (como la insulina).</p></div>
+</div>
+<div class="hook" style="--c:var(--pan);margin-top:14px"><h3>Los tres de siempre: proteínas, grasas y carbohidratos</h3><p>El <b>hígado</b> los metaboliza y las enzimas del <b>páncreas</b> los desdoblan. Son los mismos tres nutrientes de la dieta del perro.</p></div>
+</div></section>
+
+<section class="band cz" id="dg-patologias"><div class="wrap">
+<h2>Dos patologías: una urgencia y una inflamación</h2>
+<div class="scroll">
+<table class="stack pat dgpat">
+<thead><tr><th>Patología</th><th>Qué es</th><th>Causa</th><th>Diagnóstico</th><th>Tratamiento</th></tr></thead>
+<tbody>
+<tr><td>Síndrome de dilatación-torsión gástrica<br><span class="rstag" style="--c:var(--art)">Urgencia</span><span class="pk"><b>Clave:</b> perro grande · tambor · vómito que no sale</span></td>
+<td>Enfermedad <b>aguda</b> de pronóstico <b>muy grave</b>. Se trata con la <b>máxima urgencia</b>: el perro puede morir en <b>horas</b>.</td>
+<td>Predisponen las <b>razas grandes y gigantes</b>.</td>
+<td>Signos: <b>inquietud</b>; <b>dolor e inflamación abdominal</b> (a la percusión suena como un <b>tambor</b>); <b>vómitos improductivos</b> o saliva espumosa. <b>Radiografía abdominal</b>.</td>
+<td>Fluidoterapia agresiva, descompresión con <b>sonda orogástrica</b>, lavados gástricos, antibioterapia y <b>cirugía</b> con <b>gastropexia</b> (ver los 3 pasos abajo).</td></tr>
+<tr><td>Gastroenteritis<br><span class="rstag" style="--c:var(--yey)">Estómago e intestino</span><span class="pk"><b>Clave:</b> gastro + entero + itis</span></td>
+<td><b>Inflamación</b> de la mucosa gástrica e intestinal, <b>aguda o crónica</b>.</td>
+<td>Origen <b>alimentario</b> o <b>infeccioso</b>.</td>
+<td>Signos: <b>anorexia</b>, <b>vómito y diarrea</b>, <b>deshidratación</b> y <b>fiebre</b>. <b>Ecografía abdominal</b> y/o <b>análisis de heces</b>. En procesos crónicos, <b>biopsia</b> (gastroduodenoscopia).</td>
+<td>Alimentario: <b>ayuno</b> y después <b>dieta blanda</b> (fluidoterapia y antieméticos si hacen falta). Infeccioso: tratamiento <b>sintomático</b> y <b>antibioterapia</b>.</td></tr>
+</tbody></table>
+</div>
+
+<h3 style="margin-top:28px">Torsión gástrica: primero el perro, luego el estómago</h3>
+<ol class="dgsteps">
+<li style="--c:var(--ven)"><h4>Estabilizar al perro</h4><ol><li><b>Fluidoterapia agresiva</b> al inicio, para restaurar la <b>volemia</b> (volumen total de sangre).</li></ol></li>
+<li style="--c:var(--est)"><h4>Vaciar el estómago</h4><ol start="2"><li><b>Descompresión</b> con <b>sonda orogástrica</b>.</li><li><b>Lavados gástricos</b> con solución salina <b>tibia</b> (suero fisiológico).</li></ol></li>
+<li style="--c:var(--art)"><h4>Proteger y operar</h4><ol start="4"><li><b>Antibioterapia</b> para prevenir la <b>septicemia</b> (bacterias en la sangre).</li><li><b>Cirugía</b>: <b>resituar</b> el estómago y el bazo y valorar si siguen <b>viables</b>.<br>Si hace falta, <b>gastrectomía parcial</b> (quitar un trozo de estómago) y/o <b>esplenectomía</b> (quitar el bazo).</li><li><b>Gastropexia</b>: fijar el estómago a la pared abdominal para que <b>no vuelva</b> a pasar.</li></ol></li>
+</ol>
+
+<div class="grid2" style="margin-top:22px">
+<div class="hook" style="--c:var(--art)"><h3>Torsión: el perro grande que quiere vomitar y no puede</h3><p>Está <b>inquieto</b>, tiene la tripa hinchada que suena a <b>tambor</b> y hace arcadas sin sacar nada (o solo saliva espumosa). Es una <b>urgencia</b>: cuenta en horas.</p></div>
+<div class="hook" style="--c:var(--yey)"><h3>Gastroenteritis: <i>gastro</i> + <i>entero</i> + <i>itis</i></h3><p>Estómago + intestino + inflamación. Signos: <b>no come, vomita, tiene diarrea, se deshidrata y tiene fiebre</b>. El tratamiento depende del <b>origen</b>: ayuno y dieta blanda, o antibioterapia.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap quiz" data-quiz="digestivo">
+<h2>Ponte a prueba: sistema digestivo</h2>
+<div class="mute qcount"></div>
+<div class="qbar"><i class="qfill"></i></div>
+<div class="qbody"></div>
+</div></section>
+
+</div>
+
+<script>
+/* ---------- 7. Sistema digestivo ---------- */
+{
+const E=(cx,cy,rx,ry)=>`M${cx-rx} ${cy}A${rx} ${ry} 0 1 0 ${cx+rx} ${cy}A${rx} ${ry} 0 1 0 ${cx-rx} ${cy}Z`;
+/* n: [nombre, color, tipo, [x,y] número, [x,y,anclaje] etiqueta, descripción, truco, formas ['f'|'t', d, grosor]] */
+const S={
+1:["Boca","boc","Tubo digestivo · entrada",[74,167],[60,232,'middle'],"Incluye la cavidad oral y sus paredes, más la lengua y los dientes. Aquí la comida se coge, se mastica y se mezcla con saliva.","A Mi Instinto Voraz: Aprehensión, Masticación, Insalivación y Vía aérea accesoria.",[['f',"M46 160 L120 158 Q136 160 146 167 Q136 174 120 175 L50 176 Q44 170 46 160 Z"]]],
+2:["Glándulas salivales","sal","Glándula anexa → saliva",[158,128],[205,108,'start'],"Drenan en la boca. La saliva mantiene húmeda la boca, facilita la masticación y lubrica el bolo para tragarlo. Las cuatro principales: cigomática, parótida, submandibular y sublingual.","Su nombre dice dónde están: parótida junto al oído, sublingual bajo la lengua…",[['f',E(158,128,8,12)],['f',E(154,192,8,6)],['f',E(100,146,7,5)]]],
+3:["Faringe","far","Tubo digestivo · cruce",[172,182],[150,262,'middle'],"Caudal a la boca y continúa con el esófago. La comparten la comida y el aire: la comida rodea la laringe por los recesos piriformes.","El cruce de caminos, como en el sistema respiratorio.",[['f',"M160 172 Q174 166 184 176 Q190 188 182 198 Q170 194 162 182 Z"]]],
+4:["Esófago","eso","Tubo digestivo",[270,209],[262,140,'middle'],"Tubo muscular de la faringe al estómago. Empuja el bolo con movimientos peristálticos. Va dorsal a la tráquea, recorre el mediastino y cruza el diafragma por el hiato esofágico.","Arriba, a la izquierda y otra vez arriba.",[['t',"M182 194 Q200 206 232 208 L318 210 Q348 212 368 220",9]]],
+5:["Estómago","est","Tubo digestivo",[392,232],[395,330,'middle'],"Porción dilatada entre el esófago y el intestino delgado. Empieza la digestión química (jugo gástrico) y mecánica (movimientos de mezcla). Entra por el cardias y sale por el píloro.","Cardias = cerca del corazón (entrada). Píloro = el portero (salida).",[['f',"M366 212 Q390 196 410 210 Q422 228 412 248 Q400 266 384 262 Q370 258 370 244 Q368 228 366 212 Z"]]],
+6:["Hígado","hig","Glándula anexa → bilis",[352,262],[328,356,'middle'],"La glándula más grande del cuerpo. Es lo más craneal del abdomen, un poco a la derecha, justo detrás del diafragma. Produce bilis y metaboliza proteínas, grasas y carbohidratos.","El más grande y el más craneal: pegado al diafragma.",[['f',"M342 194 Q366 188 374 206 L378 266 Q370 292 348 292 Q334 270 336 236 Q336 210 342 194 Z"]]],
+7:["Duodeno","duo","Intestino delgado · 1.º",[486,226],[470,140,'middle'],"Primer tramo del intestino delgado: empieza en el píloro. Está muy relacionado con el páncreas, que vierte en él su jugo.","Dulce Yogur Italiano: Duodeno es el primero.",[['t',"M410 246 Q414 220 436 214 L474 214 Q486 218 484 228 Q482 238 470 238 L444 240",8]]],
+8:["Páncreas","pan","Glándula anexa → jugo pancreático",[454,227],[392,140,'middle'],"Glándula mixta (endocrina y exocrina) pegada al duodeno, en la parte dorsal del abdomen. Su jugo tiene enzimas que desdoblan proteínas, carbohidratos y grasas.","EXOcrina: EXporta jugo al duodeno. ENDOcrina: ENvía hormonas a la sangre.",[['f',"M440 222 L470 222 Q476 226 470 231 L442 232 Q436 227 440 222 Z"]]],
+9:["Yeyuno","yey","Intestino delgado · 2.º",[446,274],[450,366,'middle'],"Tramo central del intestino delgado, en asas enrolladas en la parte ventral del abdomen. Aquí sigue la digestión y se absorben nutrientes.","Dulce Yogur Italiano: Yeyuno en medio.",[['t',"M444 240 Q420 246 424 258 Q430 270 448 262 Q466 254 470 266 Q474 278 456 282 Q438 286 432 274 Q426 264 412 272 Q400 282 414 290 Q436 298 468 290 Q488 284 490 268",7]]],
+10:["Íleon","ile","Intestino delgado · 3.º",[500,250],[585,300,'start'],"Último tramo del intestino delgado. Termina donde empieza el intestino grueso, junto al ciego.","Dulce Yogur Italiano: Íleon, el último del delgado.",[['t',"M490 268 Q500 256 502 240 L503 230",7]]],
+11:["Ciego","cie","Intestino grueso · 1.º",[512,218],[585,262,'start'],"Divertículo que termina en fondo de saco (sin salida). Marca el límite entre el intestino delgado y el grueso: está en el origen del grueso.","Ciego = calle sin salida.",[['f',E(506,220,9,12)]]],
+12:["Colon","col","Intestino grueso · 2.º",[440,191],[520,124,'middle'],"Tiene tres tramos: ascendente, transverso y descendente. Aquí se van formando las heces.","Sube, cruza y baja: ascendente, transverso, descendente.",[['t',"M504 210 Q504 200 490 200 L404 200 Q392 198 392 191 Q394 182 406 182 L512 182",9]]],
+13:["Recto","rec","Intestino grueso · 3.º",[530,186],[592,226,'start'],"Último tramo del intestino grueso, que termina en el canal anal.","Come Chocolate Rico: Ciego, Colon, Recto.",[['t',"M512 182 Q534 184 546 194",9]]],
+14:["Ano","ano","Final del tubo",[556,204],[600,192,'start'],"La salida del tubo digestivo, al final del canal anal. A sus lados están las glándulas anales.","De la boca al ano: un solo tubo continuo.",[['f',E(551,198,6,6)]]]};
+const N=Object.keys(S).map(Number),ORDER=[6,5,4,12,7,8,9,10,11,13,14,1,2,3];
+const FOOD=[1,3,4,5,7,9,10,11,12,13,14],ANX=[2,6,8];
+const LC={boc:'#f6a35c',sal:'#f2c94c',far:'#7dd3fc',eso:'#d6ae82',est:'#f48fb1',hig:'#ef8a80',duo:'#68d391',pan:'#b9d36b',yey:'#8ea6ff',ile:'#b794f6',cie:'#4fd1c5',col:'#e48aea',rec:'#a3b8cc',ano:'#e5e7eb'};
+const svg=document.getElementById('dgdog'),dyn=document.getElementById('dgdyn'),info=document.getElementById('dginfo'),list=document.getElementById('dglist');
+const lblBox=document.getElementById('dglbl'),lblWrap=document.getElementById('dglblwrap'),anx=document.getElementById('dganx'),playBtn=document.getElementById('dgplay');
+dyn.innerHTML=ORDER.map(n=>{const v=S[n];return `<g class="dgst" data-n="${n}" style="--c:var(--${v[1]})">${v[7].map(([t,d,w])=>t==='t'?`<path class="h t" d="${d}" style="stroke-width:${w+12}px"/>`:`<path class="h" d="${d}"/>`).join('')}${v[7].map(([t,d,w])=>t==='t'?`<path class="m t" d="${d}" style="stroke-width:${w}px"/>`:`<path class="m" d="${d}"/>`).join('')}</g>`}).join('')+
+N.map(n=>{const v=S[n],[x,y]=v[3],[lx,ly,a]=v[4];return `<g class="dgl" data-n="${n}"><line x1="${x}" y1="${y}" x2="${a==='start'?lx-4:lx}" y2="${a==='start'?ly-5:ly<y?ly+5:ly-14}"/><text x="${lx}" y="${ly}" text-anchor="${a}">${v[0]}</text></g>`}).join('')+
+N.map(n=>{const v=S[n],[x,y]=v[3];return `<g class="dgnum" data-n="${n}" style="--c:var(--${v[1]})" tabindex="0" role="button" aria-label="Número ${n}"><circle cx="${x}" cy="${y}" r="17" fill="transparent"/><circle class="v" cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+.5}">${n}</text></g>`}).join('');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode='explore',sel=null,deck=[],cur=null,score=0,tries=0,locked=false,seen=new Set(),timer=null;
+const els=n=>svg.querySelectorAll(`.dgst[data-n="${n}"],.dgnum[data-n="${n}"]`);
+const clear=()=>svg.querySelectorAll('.dgst,.dgnum').forEach(g=>g.classList.remove('on','ok','bad'));
+const mark=(n,c)=>els(n).forEach(g=>g.classList.add(c));
+const dim=ns=>{svg.querySelectorAll('.lit').forEach(g=>g.classList.remove('lit'));svg.classList.toggle('dim',!!ns);if(ns)ns.forEach(n=>els(n).forEach(g=>g.classList.add('lit')))};
+const labels=hot=>svg.querySelectorAll('.dgl').forEach(l=>{const n=+l.dataset.n,h=hot.includes(n);l.classList.toggle('show',h||(mode==='explore'&&(lblBox.checked||(anx.checked&&ANX.includes(n)))));l.classList.toggle('hot',h)});
+const chip=n=>`<span class="zc"><i style="background:${LC[S[n][1]]}"></i><span style="color:${LC[S[n][1]]}">${S[n][2]}</span></span>`;
+const stop=()=>{if(timer){clearTimeout(timer);timer=null}playBtn.textContent='▶ Seguir la comida';dim(anx.checked&&mode==='explore'?ANX:null)};
+const renderList=()=>{list.hidden=mode!=='explore';
+list.innerHTML=`<div class="grp"><h3>Las 14 estructuras</h3><div class="chips">${N.map(n=>`<button type="button" data-n="${n}" style="--c:var(--${S[n][1]})" class="${n===sel?'on':''} ${seen.has(n)&&n!==sel?'done':''}"><span class="k">${n}</span>${S[n][0]}</button>`).join('')}</div></div>`};
+const explore=n=>{stop();sel=n;seen.add(n);clear();mark(n,'on');labels([n]);const v=S[n];
+info.innerHTML=`<div class="rg">${chip(n)}</div><b class="n">${n}. ${v[0]}</b><p>${v[5]}</p><p class="tip"><b>Truco:</b> ${v[6]}</p><div class="row"><button type="button" class="nx sec" data-act="prev">← Anterior</button><button type="button" class="nx" data-act="fwd">Siguiente →</button></div>`;renderList()};
+const intro=()=>{sel=null;clear();labels([]);
+info.innerHTML=`<b class="n">Toca un órgano</b><p>Pulsa cualquier zona de color o su número para ver qué es. La comida entra por la <b>boca</b> (a la izquierda) y sale por el <b>ano</b> (a la derecha).</p><p class="tip">Has visto ${seen.size} de 14 estructuras.</p>`;renderList()};
+const play=()=>{if(timer){stop();sel?explore(sel):intro();return}
+if(mode!=='explore')setMode('explore');anx.checked=false;sel=null;renderList();dim([]);let i=0;playBtn.textContent='■ Parar';
+const step=()=>{if(i>=FOOD.length){timer=null;playBtn.textContent='▶ Otra vez';clear();labels(FOOD);
+info.innerHTML=`<span class="big">¡Fin del viaje!</span><p>De la boca al ano: <b>Buen Filete, Está Exquisito: Digestión Genial. ¡Adiós!</b></p><p class="tip">Las que quedaron apagadas (2, 6 y 8) son las <b>glándulas anexas</b>: la comida no pasa por ellas, solo reciben su jugo.</p>`;return}
+const n=FOOD[i++];els(n).forEach(g=>g.classList.add('lit'));clear();mark(n,'on');labels([n]);
+info.innerHTML=`<div class="rg">Paso ${i} de ${FOOD.length}</div><b class="n">${n}. ${S[n][0]}</b><p>${chip(n)}</p><p class="tip">${S[n][6]}</p>`;timer=setTimeout(step,1700)};step()};
+const head=()=>`<div class="score">Aciertos: ${score} de ${tries} · quedan ${deck.length+(cur?1:0)}</div>`;
+const newRound=()=>{deck=shuffle(N);score=0;tries=0;cur=null;next()};
+const next=()=>{locked=false;clear();labels([]);
+if(!deck.length){cur=null;info.innerHTML=`<span class="big">Ronda terminada</span><p>Has acertado ${score} de ${tries} intentos${score===tries?'. ¡Perfecto!':'. Los fallados han vuelto a salir al final.'}</p><button type="button" class="nx" data-act="again">Otra ronda</button>`;return}
+cur=deck.shift();
+if(mode==='where'){info.innerHTML=head()+`<p style="margin:0">Toca en el perro:</p><span class="big">${S[cur][0]}</span><p class="tip" style="font-size:14px">${chip(cur)}</p>`}
+else{mark(cur,'on');const opts=shuffle([cur,...shuffle(N.filter(n=>n!==cur)).slice(0,3)]);
+info.innerHTML=head()+`<p style="margin:0">¿Qué estructura está marcada en naranja?</p><div class="opts">${opts.map(n=>`<button type="button" data-o="${n}">${S[n][0]}</button>`).join('')}</div>`}};
+const answer=n=>{if(locked||!cur)return;locked=true;tries++;const good=n===cur;if(good)score++;else deck.push(cur);
+clear();mark(cur,'ok');if(!good)mark(n,'bad');labels(good?[cur]:[cur,n]);
+info.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(+b.dataset.o===cur)b.classList.add('ok');else if(+b.dataset.o===n)b.classList.add('bad')});
+const sc=info.querySelector('.score');if(sc)sc.textContent=`Aciertos: ${score} de ${tries} · quedan ${deck.length}`;
+info.insertAdjacentHTML('beforeend',`<p style="margin-top:10px"><b>${good?'¡Correcto!':`No: eso es ${S[n][0].toLowerCase()}.`}</b> ${good?S[cur][6]:`La respuesta era <b>${S[cur][0]}</b> (en verde). ${S[cur][6]}`}</p><button type="button" class="nx" data-act="next">Siguiente</button>`);
+info.querySelector('[data-act=next]').focus({preventScroll:true})};
+const setMode=m=>{if(timer){clearTimeout(timer);timer=null;playBtn.textContent='▶ Seguir la comida'}mode=m;document.querySelectorAll('#dgseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+lblWrap.hidden=m!=='explore';dim(m==='explore'&&anx.checked?ANX:null);if(m==='explore'){sel?explore(sel):intro()}else{renderList();newRound()}};
+const pick=n=>{if(mode==='explore')explore(n);else if(mode==='where')answer(n)};
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(g&&!g.classList.contains('dgl'))pick(+g.dataset.n)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.dgnum');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.n)}});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)explore(+b.dataset.n)});
+info.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.o)answer(+b.dataset.o);else if(b.dataset.act==='next')next();else if(b.dataset.act==='again')newRound();
+else if(b.dataset.act==='prev'||b.dataset.act==='fwd')explore(((sel||1)-1+(b.dataset.act==='fwd'?1:13))%14+1)});
+document.getElementById('dgseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+playBtn.addEventListener('click',play);
+anx.addEventListener('change',()=>{if(mode!=='explore')setMode('explore');stop();labels(sel?[sel]:[])});
+document.getElementById('dgcol').addEventListener('change',e=>svg.classList.toggle('nocol',!e.target.checked));
+lblBox.addEventListener('change',()=>labels(sel?[sel]:[]));
+addEventListener('hashchange',()=>{if(timer)stop()});
+setMode('explore');
+
+/* --- ordenar el tubo --- */
+const SEQ=[["Cavidad oral","boc"],["Faringe","far"],["Esófago","eso"],["Estómago","est"],["Duodeno","duo"],["Yeyuno","yey"],["Íleon","ile"],["Ciego","cie"],["Colon ascendente","col"],["Colon transverso","col"],["Colon descendente","col"],["Recto","rec"],["Canal anal","ano"]];
+const seq=document.getElementById('dgseq'),pool=document.getElementById('dgpool'),ost=document.getElementById('dgostat');
+let pos=0,errs=0;
+const oreset=()=>{pos=0;errs=0;seq.innerHTML=SEQ.map(()=>'<li>?</li>').join('');
+pool.innerHTML=shuffle(SEQ.map((s,i)=>i)).map(i=>`<button type="button" data-i="${i}">${SEQ[i][0]}</button>`).join('');ost.textContent='¿Por dónde empieza la comida?'};
+pool.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.a==='again'){oreset();return}
+const i=+b.dataset.i;
+if(i===pos){const li=seq.children[pos];li.textContent=SEQ[i][0];li.classList.add('f');li.style.setProperty('--c',`var(--${SEQ[i][1]})`);b.remove();pos++;
+pool.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+ost.textContent=pos<SEQ.length?`Bien: ${pos} de ${SEQ.length}. ¿Qué viene después?`:'';
+if(pos===SEQ.length){ost.textContent=errs?`¡Completo! Con ${errs} fallo${errs>1?'s':''}. Repite hasta hacerlo sin fallos.`:'¡Perfecto, sin ningún fallo!';pool.innerHTML='<button type="button" data-a="again">Otra vez</button>'}}
+else{errs++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');ost.textContent=`No va ahí. Fallos: ${errs}.`}});
+oreset();
+
+/* --- glándulas salivares --- */
+const gsvg=document.getElementById('dgglsvg'),gcards=document.getElementById('dgglc');
+const ghi=g=>{gsvg.querySelectorAll('[data-g] .gl').forEach(x=>x.classList.toggle('hi',x.parentNode.dataset.g===g));gcards.querySelectorAll('button').forEach(b=>b.classList.toggle('hi',b.dataset.g===g))};
+gcards.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ghi(b.classList.contains('hi')?null:b.dataset.g)});
+gcards.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b&&!gcards.querySelector('.hi'))gsvg.querySelectorAll('[data-g] .gl').forEach(x=>x.classList.toggle('hi',x.parentNode.dataset.g===b.dataset.g))});
+gcards.addEventListener('mouseleave',()=>{if(!gcards.querySelector('.hi'))gsvg.querySelectorAll('.gl').forEach(x=>x.classList.remove('hi'))});
+
+/* --- fórmula dentaria --- */
+const F={perro:{t:'Perro adulto',s:'dentición permanente',up:[3,1,4,2],lo:[3,1,4,3]},cach:{t:'Cachorro',s:'dentición temporal (de leche o decidua)',up:[3,1,3,0],lo:[3,1,3,0]},gato:{t:'Gato adulto',s:'dentición permanente',up:[3,1,3,1],lo:[3,1,2,1]}};
+const TT=[['inc','I','incisivos'],['can','C','caninos'],['pre','P','premolares'],['mol','M','molares']];
+const TP={inc:'M8 2 H16 V24 Q12 32 8 24 Z',can:'M7 2 H17 V14 Q14 26 12 33 Q10 26 7 14 Z',pre:'M3 2 H21 V16 L17 26 L13 18 L11 18 L7 26 L3 16 Z',mol:'M1 2 H23 V18 L19 26 L15 19 L12 26 L9 19 L5 26 L1 18 Z'};
+const tooth=(k,flip)=>`<svg viewBox="0 0 24 34" aria-hidden="true"${flip?' style="transform:scaleY(-1)"':''}><path d="${TP[k]}" fill="var(--${k})" fill-opacity=".45" stroke="var(--${k})" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const row=(a,flip)=>a.map((c,j)=>Array.from({length:c},()=>tooth(TT[j][0],flip)).join('')).join('');
+const fmt=a=>a.map((c,j)=>c?`<span class="${TT[j][1].toLowerCase()}">${c}</span>`:'').filter(Boolean).join('-');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const tot=(lb,a)=>`<div><h4>${lb}</h4><ul>${a.map((c,j)=>c?`<li style="--c:var(--${TT[j][0]})"><b>${c*2}</b> ${TT[j][2]}</li>`:'').join('')}</ul></div>`;
+const fout=document.getElementById('dgfout');
+const fshow=k=>{const f=F[k];document.querySelectorAll('#dgfseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));
+const total=(sum(f.up)+sum(f.lo))*2;
+fout.innerHTML=`<p class="mute" style="margin:0 0 6px;font-size:14.5px">${f.t}: ${f.s}. Media boca (un lado), de delante (incisivos) hacia atrás (molares):</p>
+<div class="dgrow"><span class="lb">Superior</span><span class="dgteeth">${row(f.up,false)}</span></div>
+<div class="dgrow lo"><span class="lb">Inferior</span><span class="dgteeth">${row(f.lo,true)}</span></div>
+<p class="dgfx">${fmt(f.up)} <span class="mute">/</span> ${fmt(f.lo)} <span class="mute">=</span> <b>${total}</b> dientes</p>
+<p class="mute" style="margin:0;font-size:14.5px">La fórmula cuenta media boca; por eso el total es (${sum(f.up)} + ${sum(f.lo)}) × 2 = ${total}.${k==='cach'?' Los cachorros no tienen molares de leche.':''}</p>
+<div class="dgtot">${tot('Arcada superior completa',f.up)}${tot('Arcada inferior completa',f.lo)}</div>`};
+document.getElementById('dgfseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)fshow(b.dataset.f)});
+fshow('perro');
+
+/* --- estómago: partes / regiones --- */
+const st=document.getElementById('dgstsvg');
+document.getElementById('dgstseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('#dgstseg button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.classList.toggle('reg',b.dataset.v==='r')});
+}
+</script>
 </main>
 
 <div class="rcbar" role="group" aria-label="Modo repaso"><label><input type="checkbox" id="rc"> Modo repaso</label><span id="rccnt">Tapa las palabras clave</span><button type="button" id="rcre" hidden>Tapar todo</button></div>
@@ -1462,7 +2180,7 @@ count();
 <script>
 /* ---------- Pestañas ---------- */
 {
-const ids=['regiones','esqueleto','cardiovascular','externa','linfatico','respiratorio'];
+const ids=['regiones','esqueleto','cardiovascular','externa','linfatico','respiratorio','digestivo'];
 const tabs=[...document.querySelectorAll('.tabs a')];
 const show=(id,scroll)=>{
 if(!ids.includes(id))id=ids[0];
@@ -1719,6 +2437,36 @@ linfatico:[
 ["Un ganglio linfático aumentado de tamaño suele indicar…",["Que el animal es joven","Una inflamación o infección","Que está bien hidratado","Nada importante"],1,"Los ganglios activan la respuesta inmune; si crecen, hay inflamación o infección."],
 ["¿Cuál NO es una función del sistema linfático?",["Defensa del organismo","Drenaje de líquidos de los tejidos","Transporte de grasas desde el intestino","Bombear la sangre"],3,"Bombear la sangre es trabajo del corazón."],
 ["¿Cómo es la linfa?",["Roja, por la hemoglobina","Transparente o ligeramente amarillenta, con linfocitos","Verde y espesa","Igual que el plasma, sin células"],1,"Es un líquido transparente o amarillento que contiene linfocitos y transporta proteínas, grasas y desechos."]],
+digestivo:[
+["¿Qué segregan las glándulas anexas?",["Salivares: bilis; páncreas: saliva; hígado: jugo pancreático","Salivares: saliva; páncreas: jugo pancreático; hígado: bilis","Las tres segregan jugo gástrico","Salivares: saliva; páncreas: bilis; hígado: insulina"],1,"Cada glándula, su jugo: salivares → saliva, páncreas → jugo pancreático, hígado → bilis."],
+["¿Cuál es el orden del tubo digestivo?",["Boca, esófago, faringe, estómago, intestino grueso, intestino delgado, ano","Boca, faringe, esófago, estómago, intestino delgado, intestino grueso, ano","Boca, faringe, estómago, esófago, intestino delgado, intestino grueso, ano","Boca, faringe, esófago, intestino delgado, estómago, intestino grueso, ano"],1,"Buen Filete, Está Exquisito: Digestión Genial. ¡Adiós!"],
+["¿Cuál es el orden del intestino delgado?",["Duodeno, íleon, yeyuno","Yeyuno, duodeno, íleon","Duodeno, yeyuno, íleon","Ciego, colon, recto"],2,"Dulce Yogur Italiano: Duodeno, Yeyuno, Íleon."],
+["¿Qué estructura marca el límite entre el intestino delgado y el grueso?",["El píloro","El cardias","El recto","El ciego"],3,"El ciego, un divertículo en fondo de saco en el origen del intestino grueso."],
+["¿Cuál NO es una función de la boca?",["Aprehensión","Absorción de nutrientes","Insalivación","Vía aérea accesoria"],1,"A Mi Instinto Voraz: Aprehensión, Masticación, Insalivación y Vía aérea accesoria. La absorción es del intestino."],
+["En el gato, ¿quién se encarga sobre todo de la aprehensión?",["Los labios","Los incisivos y la lengua","Los molares","Las mejillas"],1,"Los labios del gato son pequeños y poco móviles: la aprehensión recae en los incisivos y la lengua."],
+["¿Por qué la mucosa de las mejillas no forma grandes pliegues?",["Porque no tiene glándulas","Porque los dientes podrían lesionarlos","Porque es muy dura","Porque no se mueve"],1,"Es laxa para abrir mucho la boca, pero sin grandes pliegues que los dientes podrían morder."],
+["¿Qué partes tiene la lengua?",["Corona, cuello y raíz","Raíz fija, cuerpo y vértice libre","Fondo, cuerpo y antro","Vértice fijo y raíz libre"],1,"Raíz fija, cuerpo y vértice libre. Funciones: A LA Mano (Aprehensión, Lamer, Aseo, Manipulación) y, en el perro, el jadeo."],
+["¿Qué glándula salival está junto al oído?",["Cigomática","Sublingual","Parótida","Submandibular"],2,"Para-ótida: junto al oído, en la base de la oreja."],
+["¿Qué material cubre la raíz del diente?",["Esmalte","Cemento","Pulpa","Dentina"],1,"Corona → esmalte (blanco y calcificado). Raíz → cemento (amarillento y más blando)."],
+["¿Para qué sirven los caninos?",["Para roer","Para aplastar el alimento","Para agredir y sujetar","Para cortar la comida dentro de la boca"],2,"Incisivos roen, caninos agreden y sujetan, premolares cortan, molares aplastan."],
+["¿Cuál es la fórmula dentaria permanente del perro?",["3-1-3-1 / 3-1-2-1 = 30","3-1-4-2 / 3-1-4-3 = 42","3-1-3 / 3-1-3 = 28","3-1-4-3 / 3-1-4-2 = 42"],1,"I3-C1-P4-M2 arriba e I3-C1-P4-M3 abajo: 42 dientes. Abajo hay un molar más."],
+["¿Cuántos dientes tiene un gato adulto?",["28","30","42","32"],1,"3-1-3-1 / 3-1-2-1: (8 + 7) × 2 = 30."],
+["¿Qué puede causar una mala higiene bucal?",["Colapso traqueal","Endocarditis bacteriana","Gastroenteritis alimentaria","Torsión gástrica"],1,"Las bacterias del sarro pueden llegar al endocardio, la membrana interna del corazón."],
+["¿Cómo pasa la comida junto a la laringe?",["Por encima, por la nasofaringe","Por dentro de la laringe","La rodea por los lados, por los recesos piriformes","Por debajo, por la tráquea"],2,"La laringe está en medio: la comida pasa por los dos recesos piriformes y se junta detrás, sobre el cartílago cricoides."],
+["En el cuello, el esófago…",["Va ventral a la tráquea","Es dorsal a la laringe y la tráquea y se desvía un poco a la izquierda","Va a la derecha de la tráquea","Ya ha cruzado el diafragma"],1,"Arriba, a la izquierda y otra vez arriba al entrar en el tórax."],
+["¿Por dónde cruza el esófago el diafragma?",["Por el hiato esofágico","Por el píloro","Por el cardias","Por el ciego"],0,"Recorre el mediastino y cruza el diafragma por el hiato esofágico; luego desemboca en el estómago por el cardias."],
+["¿Qué es el saco peritoneal?",["Un músculo que separa el tórax del abdomen","Una parte del estómago","Un espacio cerrado recubierto por el peritoneo que envuelve y protege los órganos abdominales","Una glándula anexa"],2,"El peritoneo es la membrana delgada que lo recubre. El músculo que separa tórax y abdomen es el diafragma."],
+["¿Qué orificio regula el paso del contenido gástrico al intestino?",["El cardias","El píloro","El fondo","El hiato esofágico"],1,"Píloro = el portero. El cardias es la entrada desde el esófago."],
+["La región cardial del estómago es…",["La porción derecha y menor","La porción izquierda y mayor, donde desemboca el esófago","La que continúa con el duodeno","La parte más caudal"],1,"Cardial: izquierda y mayor. Pilórica: derecha y menor, continúa con el duodeno."],
+["¿Cómo es el estómago del perro?",["Simple, con una capacidad de 0,5 a 6 litros según tamaño y raza","Con cuatro compartimentos","Igual que el del gato","Siempre de 1 litro"],0,"Omnívoro facultativo: estómago simple que se adapta a dietas variadas."],
+["¿Dónde está el hígado?",["En la parte más caudal del abdomen","Dentro del tórax","En la parte más craneal del abdomen, un poco a la derecha, justo detrás del diafragma","Junto al recto"],2,"Es la glándula más grande y la más craneal del abdomen."],
+["¿Por qué el páncreas es una glándula mixta?",["Porque es endocrina y exocrina","Porque produce bilis y saliva","Porque está en el tórax y en el abdomen","Porque tiene dos lóbulos"],0,"EXOcrina: EXporta jugo con enzimas al duodeno. ENDOcrina: ENvía hormonas a la sangre."],
+["¿Qué perro tiene más riesgo de dilatación-torsión gástrica?",["Un chihuahua","Un yorkshire de mediana edad","Un perro de raza grande o gigante","Un gato persa"],2,"Predisponen las razas grandes y gigantes."],
+["¿Qué signos hacen sospechar una torsión gástrica?",["Tos de ganso y cianosis","Inquietud, abdomen que suena a tambor y vómitos improductivos o saliva espumosa","Diarrea crónica sin dolor","Estornudos y fiebre"],1,"El perro grande que quiere vomitar y no puede, con la tripa como un tambor."],
+["¿Qué se hace primero en una torsión gástrica?",["Gastropexia","Dieta blanda","Fluidoterapia agresiva para restaurar la volemia","Biopsia"],2,"Primero el perro (fluidos y antibióticos), luego el estómago (sonda y lavados), al final la cirugía."],
+["¿Para qué sirve la gastropexia?",["Para quitar el bazo","Para fijar el estómago a la pared abdominal y que no vuelva a pasar","Para vaciar el estómago","Para ver la mucosa por dentro"],1,"Gastropexia: fijar el estómago. Esplenectomía: quitar el bazo. Gastrectomía parcial: quitar un trozo de estómago."],
+["Gastroenteritis de origen alimentario: ¿tratamiento?",["Antibioterapia y cirugía","Ayuno y después dieta blanda","Prótesis","Gastropexia"],1,"Ayuno y dieta blanda (con fluidoterapia y antieméticos si hacen falta). Si es infecciosa: sintomático y antibioterapia."],
+["En una gastroenteritis crónica, ¿qué prueba se hace?",["Biopsia por gastroduodenoscopia","Radiografía en espiración","Ecocardiografía","Sonda orogástrica"],0,"En los procesos crónicos se hace biopsia; en general, ecografía abdominal y/o análisis de heces."]],
 respiratorio:[
 ["¿Dónde se produce el intercambio gaseoso?",["En la tráquea","En los alvéolos","En la laringe","En los bronquios principales"],1,"Los alvéolos son la unidad funcional más pequeña del pulmón: ahí el oxígeno pasa a la sangre y sale el CO₂."],
 ["¿Cuál es el orden correcto del aire?",["Nariz → laringe → faringe → tráquea → bronquios → pulmones","Nariz → faringe → laringe → tráquea → bronquios → pulmones","Nariz → faringe → tráquea → laringe → bronquios → pulmones","Boca → esófago → tráquea → pulmones"],1,"\"No Fumes, La Tos Bloquea Pulmones\": Nariz, Faringe, Laringe, Tráquea, Bronquios, Pulmones."],
