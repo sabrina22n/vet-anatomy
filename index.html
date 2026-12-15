@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/temas/linfatico.css">
 <link rel="stylesheet" href="css/temas/respiratorio.css">
 <link rel="stylesheet" href="css/temas/digestivo.css">
+<link rel="stylesheet" href="css/temas/glosario.css">
 
 <!-- Scripts (defer = se ejecutan en este orden cuando el HTML ya está cargado) -->
 <script defer src="js/core.js"></script>
@@ -31,6 +32,7 @@
 <script defer src="js/temas/linfatico.js"></script>
 <script defer src="js/temas/respiratorio.js"></script>
 <script defer src="js/temas/digestivo.js"></script>
+<script defer src="js/temas/glosario.js"></script>
 <script defer src="js/quiz.js"></script>
 <script defer src="js/repaso.js"></script>
 <script defer src="js/tablas.js"></script>
@@ -58,6 +60,7 @@
 <symbol id="t-linfatico" viewBox="0 0 24 24"><path d="M2 7l5 3M2 17l5-3M17 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 5.5c5-2 10 1 9 6.5s-7 8-10 5c2-1.6 2.4-3.4 1-5-2-1.7-2.6-5 0-6.5z" fill="currentColor"/></symbol>
 <symbol id="t-respiratorio" viewBox="0 0 24 24"><path d="M12 3v8M12 9l-2.5 2.5M12 9l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 8.8C6 8.6 3.5 13.5 3.5 17.4c0 2 1.4 3 3.4 2.6 2.4-.5 3.6-2 3.6-4V10zM14 8.8c4-.2 6.5 4.7 6.5 8.6 0 2-1.4 3-3.4 2.6-2.4-.5-3.6-2-3.6-4V10z" fill="currentColor"/></symbol>
 <symbol id="t-digestivo" viewBox="0 0 24 24"><path d="M9 2.5v4c0 2.2-3.8 3.4-3.8 8.2a5.8 5.8 0 0 0 10.3 3.7c1.6-1.7 2.3-4.2 1-5.4-1.4-1.3-3.2-.3-4.1.7-1 1-2.4.3-2.4-1.3V2.5M16.6 13.5c1.5-.6 2.7.2 3.4 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-glosario" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="currentColor"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 11.5h5" stroke="var(--deep)" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 <ol class="tabs__list">
 <li><a class="tab" href="#regiones" style="--tc:#7fb0f0"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-regiones"/></svg><span class="tab__num">1</span></span><span class="tab__long">Regiones anatómicas</span><span class="tab__short">Regiones</span></a></li>
@@ -65,8 +68,9 @@
 <li><a class="tab" href="#cardiovascular" style="--tc:#f07167"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-cardiovascular"/></svg><span class="tab__num">3</span></span><span class="tab__long">Sistema cardiovascular</span><span class="tab__short">Cardiovascular</span><span class="tab__tiny">Cardio</span></a></li>
 <li><a class="tab" href="#externa" style="--tc:#ff9a66"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-externa"/></svg><span class="tab__num">4</span></span><span class="tab__long">Anatomía externa</span><span class="tab__short">Externa</span></a></li>
 <li><a class="tab" href="#linfatico" style="--tc:#b794f6"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-linfatico"/></svg><span class="tab__num">5</span></span><span class="tab__long">Sistema linfático</span><span class="tab__short">Linfático</span></a></li>
-<li><a class="tab" href="#respiratorio" style="--tc:#5fd0f0"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-respiratorio"/></svg><span class="tab__num">6</span></span><span class="tab__long">Sistema respiratorio</span><span class="tab__short">Respiratorio</span></a></li>
+<li><a class="tab" href="#respiratorio" style="--tc:#5fd0f0"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-respiratorio"/></svg><span class="tab__num">6</span></span><span class="tab__long">Sistema respiratorio</span><span class="tab__short">Respiratorio</span><span class="tab__tiny">Respira</span></a></li>
 <li><a class="tab" href="#digestivo" style="--tc:#68d391"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-digestivo"/></svg><span class="tab__num">7</span></span><span class="tab__long">Sistema digestivo</span><span class="tab__short">Digestivo</span></a></li>
+<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">8</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
 </ol>
 </nav>
 
@@ -1291,6 +1295,48 @@
 
 <section class="band band--soft"><div class="wrap quiz" data-quiz="digestivo">
 <h2>Ponte a prueba: sistema digestivo</h2>
+</div></section>
+
+</div>
+
+<!-- ============ 8. GLOSARIO ============
+     Los términos están en js/temas/glosario.js: de ahí salen la lista,
+     las flashcards y el test. -->
+<div class="panel" id="p-glosario" hidden>
+
+<section class="band band--dark gllt"><div class="wrap">
+<h2>Glosario</h2>
+<p class="sub">Todos los términos clínicos de tus apuntes en un solo sitio. Cada apartado tiene su color, igual en la lista y en las tarjetas. Para aprenderlos, sigue tres pasos:</p>
+<ol class="glsteps">
+<li><a href="#gl-lista" style="--c:#7fb0f0"><span class="l">1</span><span class="t">Lee la lista</span><small>Primera lectura, en orden. Luego activa el <b>Modo repaso</b>: se tapan los términos y solo ves la definición.</small></a></li>
+<li><a href="#gl-flash" style="--c:#f6a35c"><span class="l">2</span><span class="t">Flashcards</span><small>Intenta recordarlo antes de girar la tarjeta. Las que fallas vuelven a salir y se guardan en <b>★ Mis difíciles</b>.</small></a></li>
+<li><a href="#gl-test" style="--c:#68d391"><span class="l">3</span><span class="t">Test</span><small>20 preguntas al azar. Recarga la página para que salgan otras.</small></a></li>
+</ol>
+</div></section>
+
+<section class="band band--soft" id="gl-flash"><div class="wrap">
+<h2>Flashcards</h2>
+<p class="lead">Mira la tarjeta, <b>di la respuesta en voz alta</b> y gírala (tócala o pulsa espacio). Si dudaste, cuenta como fallo: pulsa <b>Otra vez</b>.</p>
+<div class="tools">
+<label>Tema <select id="glfsel"></select></label>
+<div class="seg" id="glfdir" role="group" aria-label="Qué ves primero">
+<button type="button" data-d="td" aria-pressed="true">Término → definición</button>
+<button type="button" data-d="dt" aria-pressed="false">Definición → término</button>
+</div>
+</div>
+<div class="glfc" id="glfc"></div>
+</div></section>
+
+<section class="band cz" id="gl-lista"><div class="wrap">
+<h2>La lista completa</h2>
+<p class="lead">En el mismo orden que tus apuntes. Toca un apartado para ir a él o busca una palabra.</p>
+<div class="glbar"><input type="search" id="glq" placeholder="Buscar: disnea, orina, q8h…" aria-label="Buscar en el glosario"><span class="mute" id="glqcnt" aria-live="polite"></span></div>
+<nav class="glidx" id="glidx" aria-label="Apartados del glosario"></nav>
+<div id="gllist"></div>
+</div></section>
+
+<section class="band band--soft" id="gl-test"><div class="wrap quiz" data-quiz="glosario">
+<h2>Ponte a prueba: glosario</h2>
 </div></section>
 
 </div>

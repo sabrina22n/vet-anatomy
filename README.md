@@ -43,9 +43,17 @@ js/
    enlazado en el `<head>` antes de `quiz.js`.
 
 Las pestañas, el paginador, el test y el Modo repaso funcionan solos con eso.
+(El menú es una rejilla de 8 columnas en `css/layout.css`: súbela si añades otro tema.)
+
+## Glosario
+
+Los términos están en `js/temas/glosario.js` (array `G`, por apartados). De ahí salen la lista,
+las flashcards y un test de 20 preguntas al azar. Para añadir un término, añade `[término, definición]`
+(o `[término, definición, origen]`) a su apartado. Las flashcards falladas se guardan en el navegador
+(`localStorage`, clave `anatomia:glosario:dificiles`).
 
 ## Tamaños de pantalla
 
 - Móvil (< 700 px): el menú es una tira que se desliza.
-- Tablet (700–1099 px): las 7 pestañas siempre visibles; en iPad vertical la ficha y la lista quedan lado a lado bajo la lámina.
+- Tablet (700–1099 px): las 8 pestañas siempre visibles; en iPad vertical la ficha y la lista quedan lado a lado bajo la lámina.
 - Escritorio (≥ 1500 px): pestañas con el nombre completo.

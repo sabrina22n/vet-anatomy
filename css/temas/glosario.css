@@ -1,0 +1,122 @@
+/* =========================================================
+   8. Glosario
+   Solo lo propio de este tema. Cada apartado tiene su color
+   (--gl-<id>) en la lista, el índice y las flashcards.
+   ========================================================= */
+
+#p-glosario {
+  --gl-esq: light-dark(#8a6d1f, #f2d49b);
+  --gl-san: light-dark(#b42318, #ff8a80);
+  --gl-car: light-dark(#c2366e, #f48fb1);
+  --gl-lin: light-dark(#6d3fc7, #b794f6);
+  --gl-dig: light-dark(#2f855a, #68d391);
+  --gl-pre: light-dark(#c2621a, #f6a35c);
+  --gl-abr: light-dark(#2563a8, #7fb0f0);
+  --gl-sig: light-dark(#0f766e, #4fd1c5);
+  --gl-otr: light-dark(#475569, #a3b8cc);
+}
+/* sobre la banda oscura, siempre los tonos claros */
+.gllt { --gl-esq:#f2d49b; --gl-san:#ff8a80; --gl-car:#f48fb1; --gl-lin:#b794f6; --gl-dig:#68d391; --gl-pre:#f6a35c; --gl-abr:#7fb0f0; --gl-sig:#4fd1c5; --gl-otr:#a3b8cc; }
+
+/* ---------- Entrada: tres pasos ---------- */
+.glsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 4px; padding: 0; list-style: none; }
+.glsteps a { display: block; height: 100%; background: #0a2440; border-left: 4px solid var(--c); border-radius: 12px; padding: 12px 14px; color: #e6edf3; text-decoration: none; transition: background .15s; }
+.glsteps a:hover { background: color-mix(in srgb, var(--c) 18%, #0a2440); }
+.glsteps .l { display: block; font: 800 22px/1 Manrope; color: var(--c); }
+.glsteps .t { display: block; font: 700 17px Manrope; color: #fff; margin: 4px 0 2px; }
+.glsteps small { display: block; color: #a9bdd2; font-size: 14px; line-height: 1.4; }
+@media (max-width: 700px) { .glsteps { grid-template-columns: 1fr; } }
+
+/* ---------- Flashcards ---------- */
+.glfc { max-width: 680px; }
+.glfc__st { display: flex; justify-content: space-between; gap: 12px; color: var(--mute); font-size: 15px; }
+.glfc .qbar { margin: 6px 0 16px; }
+.glfc .qbar i { background: var(--ok); }
+
+.glcard { cursor: pointer; perspective: 1400px; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
+.glcard:focus-visible { outline: 3px solid var(--acc); outline-offset: 4px; }
+.glcard__in { display: grid; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.3, .7, .3, 1); }
+.glcard.flip .glcard__in { transform: rotateY(180deg); }
+.glcard__f {
+  grid-area: 1 / 1; position: relative;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  min-height: 250px; padding: 22px 26px 20px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 6px;
+  border-radius: 18px; background: var(--bg);
+  border: 1.5px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-top: 8px solid var(--c);
+  box-shadow: 0 6px 22px light-dark(#10202e1a, #0007);
+}
+.glcard__back { transform: rotateY(180deg); background: color-mix(in srgb, var(--c) 9%, var(--bg)); }
+.glcard__cat { position: absolute; top: 12px; left: 18px; right: 18px; font-size: 12.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--c); }
+.glcard__term { margin: 18px 0 0; font: 800 clamp(26px, 4.4vw, 38px)/1.15 Manrope, system-ui, sans-serif; text-wrap: balance; overflow-wrap: anywhere; }
+.glcard__def { margin: 18px 0 0; font-size: clamp(17px, 2.2vw, 20px); line-height: 1.5; text-wrap: pretty; }
+.glcard__or { margin: 0; color: var(--mute); font-size: 15px; }
+.glcard__hint { margin-top: 10px; color: var(--mute); font-size: 14px; }
+
+.glfc__act { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.glfc__act button { flex: 1; min-height: 52px; border-radius: 12px; font-weight: 700; font-size: 16.5px; }
+.glfc__show { width: 100%; }
+.glfc__no { border: 1.5px solid var(--art); background: var(--artbg); color: var(--art); }
+.glfc__yes { border: 1.5px solid var(--ok); background: light-dark(#e6f4ea, #173a24); color: var(--ok); }
+.glfc__act kbd { font: 600 12px Inter; opacity: .7; border: 1px solid currentColor; border-radius: 5px; padding: 0 5px; margin-left: 6px; }
+@media (pointer: coarse) { .glfc__act kbd { display: none; } }
+
+.glfc__end { background: var(--deep); color: var(--on-deep); border-radius: 18px; padding: 22px 24px; }
+.glfc__end .big { display: block; font: 800 28px Manrope; color: #fff; margin-bottom: 6px; }
+.glfc__end p { margin: 0; }
+.glfc__end .glfc__act button.qbtn { background: var(--acc); color: #fff; }
+
+/* ---------- Lista ---------- */
+.glbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 14px; }
+.glbar input { font: inherit; flex: 1 1 260px; min-height: 46px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.glbar input:focus { border-color: var(--acc); }
+.glidx { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.glidx a { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--c) 55%, var(--line)); background: var(--bg); color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+.glidx a:hover { background: color-mix(in srgb, var(--c) 14%, var(--bg)); }
+.glidx small { color: var(--mute); font-weight: 500; margin-left: 6px; }
+.glidx .dot { margin-right: 7px; width: 10px; height: 10px; }
+
+.glgrp { margin-top: 30px; scroll-margin-top: calc(var(--tabs-h) + 12px); }
+.glgrp > h3 { display: flex; align-items: center; font-size: 22px; padding-bottom: 8px; border-bottom: 3px solid var(--c); }
+.glintro, .glnote { color: var(--mute); margin: 8px 0; }
+.glnote a { color: inherit; }
+.glsub h4 { margin: 18px 0 4px; font: 700 14px Manrope; text-transform: uppercase; letter-spacing: .06em; color: var(--c); }
+
+.gldl { margin: 0; }
+.gldl > div { display: grid; grid-template-columns: minmax(10em, 15em) 1fr; gap: 4px 20px; padding: 10px 0 10px 14px; border-bottom: 1px solid var(--line); border-left: 3px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.gldl dt b { font-family: Manrope; font-weight: 800; color: var(--c); }
+.gldl dd { margin: 0; }
+.glor { color: var(--mute); font-size: 14px; }
+@media (max-width: 640px) {
+  .gldl > div { grid-template-columns: 1fr; }
+}
+
+.glabr td:first-child b { font-family: Manrope; font-weight: 800; color: var(--c); white-space: nowrap; }
+.glabr td:last-child { color: var(--mute); }
+
+/* Arma la palabra */
+.glarma { margin-top: 20px; }
+.glarma h4 { margin: 0 0 8px; font: 700 14px Manrope; text-transform: uppercase; letter-spacing: .06em; color: var(--c); }
+.glarma h4 small { text-transform: none; letter-spacing: 0; font: 500 13.5px Inter; color: var(--mute); margin-left: 6px; }
+.glarma__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; }
+.glarma__it { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; background: color-mix(in srgb, var(--c) 9%, var(--bg)); border: 1.5px solid color-mix(in srgb, var(--c) 35%, var(--line)); border-radius: 12px; padding: 8px 12px; }
+.glarma__it .glp { font: 700 15px Manrope; padding: 1px 7px; border-radius: 6px; background: color-mix(in srgb, var(--c) 22%, var(--bg)); }
+.glarma__it i { font-style: normal; color: var(--mute); font-weight: 700; }
+.glarma__it b { font: 800 16px Manrope; color: var(--c); }
+.glarma__it small { flex-basis: 100%; color: var(--mute); font-size: 13.5px; }
+
+.glnone { color: var(--mute); font-style: italic; }
+#p-glosario [hidden] { display: none !important; }
+
+/* Abreviaturas en el móvil: dos columnas compactas (abreviatura | significado + latín) */
+@media (max-width: 600px) {
+  .glabr tr { grid-template-columns: 6.5em 1fr; column-gap: 12px; }
+  .glabr td { padding-inline-start: 0; }
+  .glabr td::before { display: none; }
+  .glabr td:first-child { grid-row: span 2; }
+  .glabr td:last-child { font-size: 13.5px; padding-top: 0; }
+}
+
+/* reverso: la otra cara, en pequeño, para unir término y definición */
+.glcard__ctx { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); color: var(--mute); font-size: 15px; max-width: 46ch; }
+.glcard__ctx b { color: var(--c); font-family: Manrope; }
