@@ -23,6 +23,7 @@
   };
   const pinned = t => /^(ninguna|todas|ambas)\b/i.test(String(t).replace(/<[^>]*>/g, '').trim());
   const GAP = 3; // cuántas preguntas después vuelve a salir una fallada
+  const AUTO_MS = 900; // tras un acierto, cuánto se ve el verde antes de pasar sola
 
   const build = root => {
     const Q = Anatomia.preguntas[root.dataset.quiz];
@@ -77,11 +78,13 @@
         '<div class="after"></div>';
     };
 
+    const goNext = () => { render(); qz.querySelector('.qp')?.scrollIntoView({ block: 'nearest' }); };
+
     qz.addEventListener('click', e => {
       const act = e.target.closest('[data-act]')?.dataset.act;
       if (act === 'again') { start(Q.map((_, k) => k)); return; }
       if (act === 'missed') { start([...missed]); return; }
-      if (act === 'next') { render(); qz.querySelector('.qp')?.scrollIntoView({ block: 'nearest' }); return; }
+      if (act === 'next') { goNext(); return; }
 
       const b = e.target.closest('.opt');
       if (!b || answered) return;
@@ -102,12 +105,20 @@
         if (cur.opts[k].ok) o.classList.add('ok');
         else if (k === j) o.classList.add('bad');
       });
-      qz.querySelector('.after').innerHTML =
-        `<div class="exp"><b>${ok ? 'Correcto.' : 'No es esa. Te la vuelvo a preguntar en un rato.'}</b> ${Q[qi][3]}</div>
-         <button class="qbtn" type="button" data-act="next">${queue.length ? 'Siguiente' : 'Ver resultado'}</button>`;
-      qz.querySelector('[data-act=next]').focus({ preventScroll: true });
       qf.style.width = (solved / round.length * 100) + '%';
       status();
+
+      // Acierto: se ve el verde un momento y pasa sola a la siguiente.
+      if (ok) {
+        qz.querySelector('.after').innerHTML = '<div class="exp"><b>¡Correcto!</b></div>';
+        setTimeout(goNext, AUTO_MS);
+        return;
+      }
+      // Fallo: se queda la explicación y hay que pulsar "Siguiente".
+      qz.querySelector('.after').innerHTML =
+        `<div class="exp"><b>No es esa. Te la vuelvo a preguntar en un rato.</b> ${Q[qi][3]}</div>
+         <button class="qbtn" type="button" data-act="next">${queue.length ? 'Siguiente' : 'Ver resultado'}</button>`;
+      qz.querySelector('[data-act=next]').focus({ preventScroll: true });
     });
 
     start(Q.map((_, k) => k));
