@@ -29,7 +29,11 @@
 
 /* ---------- Flashcards ---------- */
 .glfc { max-width: 680px; }
-.glfc__st { display: flex; justify-content: space-between; gap: 12px; color: var(--mute); font-size: 15px; }
+.glfc__st { display: flex; justify-content: space-between; gap: 12px; color: var(--mute); font-size: 15px; flex-wrap: wrap; align-items: center; }
+.glfc__reset { flex-basis: 100%; text-align: right; background: none; border: 0; padding: 4px 0; color: var(--mute); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.glfc__reset:hover { color: var(--ink); }
+.glfc__restart { border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); }
+.glfc__restart:hover { border-color: var(--ink); }
 .glfc .qbar { margin: 6px 0 16px; }
 .glfc .qbar i { background: var(--ok); }
 

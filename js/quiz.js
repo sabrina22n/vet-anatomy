@@ -5,11 +5,28 @@
      <div class="wrap quiz" data-quiz="esqueleto"><h2>Ponte a prueba</h2></div>
    y en js/temas/esqueleto.js:
      Anatomia.preguntas.esqueleto = [[pregunta, [opciones], índiceCorrecto, explicación], ...];
+
+   Cada ronda:
+   - las preguntas salen en orden aleatorio y las opciones se barajan
+     (las que empiezan por "Ninguna" o "Todas" se quedan al final);
+   - si fallas una, vuelve a salir unas preguntas más tarde hasta que la aciertes;
+   - al final puedes repetir todo o solo las que fallaste.
    ========================================================= */
 {
+  const shuffle = a => {
+    a = a.slice();
+    for (let k = a.length - 1; k > 0; k--) {
+      const r = Math.floor(Math.random() * (k + 1));
+      [a[k], a[r]] = [a[r], a[k]];
+    }
+    return a;
+  };
+  const pinned = t => /^(ninguna|todas|ambas)\b/i.test(String(t).replace(/<[^>]*>/g, '').trim());
+  const GAP = 3; // cuántas preguntas después vuelve a salir una fallada
+
   const build = root => {
     const Q = Anatomia.preguntas[root.dataset.quiz];
-    if (!Q) return;
+    if (!Q || !Q.length) return;
 
     root.insertAdjacentHTML('beforeend',
       '<div class="mute qcount" aria-live="polite"></div>' +
@@ -18,50 +35,82 @@
     const qz = root.querySelector('.qbody'),
           qc = root.querySelector('.qcount'),
           qf = root.querySelector('.qfill');
-    let i = 0, score = 0, answered = false;
 
-    const status = () => { qc.textContent = `Pregunta ${i + 1} de ${Q.length} · aciertos: ${score}`; };
+    let queue = [], round = [], solved = 0, score = 0, cur = null, answered = false;
+    const missed = new Set();
+
+    // Baraja las opciones de una pregunta y devuelve [{t, ok}]
+    const optsFor = qi => {
+      const [, opts, ok] = Q[qi];
+      const all = opts.map((t, j) => ({ t, ok: j === ok }));
+      return [...shuffle(all.filter(o => !pinned(o.t))), ...all.filter(o => pinned(o.t))];
+    };
+
+    const start = ids => {
+      round = shuffle(ids);
+      queue = round.slice();
+      solved = 0; score = 0; missed.clear();
+      render();
+    };
+
+    const status = () => {
+      qc.textContent = `Quedan ${queue.length} · resueltas ${solved} de ${round.length} · aciertos a la primera: ${score}`;
+    };
 
     const render = () => {
       answered = false;
-      qf.style.width = (i / Q.length * 100) + '%';
-      if (i >= Q.length) {
+      qf.style.width = (solved / round.length * 100) + '%';
+      if (!queue.length) {
         qc.textContent = 'Terminado';
-        qz.innerHTML = `<p class="qp">Has acertado ${score} de ${Q.length}</p>
-          <p>${score === Q.length ? 'Perfecto, lo tienes dominado.' : 'Repasa las que fallaste y vuelve a intentarlo.'}</p>
-          <button class="qbtn" type="button" data-act="again">Repetir el test</button>`;
+        const n = round.length;
+        qz.innerHTML = `<p class="qp">Has acertado ${score} de ${n} a la primera</p>
+          <p>${score === n ? 'Perfecto, lo tienes dominado.' : `Fallaste ${missed.size}: ya te han vuelto a salir hasta acertarlas. Repásalas otra vez para afianzarlas.`}</p>
+          ${missed.size ? '<button class="qbtn" type="button" data-act="missed">Repetir solo las falladas</button> ' : ''}
+          <button class="qbtn" type="button" data-act="again">Nueva ronda con todas</button>`;
         return;
       }
-      const [q, opts] = Q[i];
+      cur = { qi: queue[0], opts: optsFor(queue[0]) };
       status();
-      qz.innerHTML = `<p class="qp">${q}</p>` +
-        opts.map((o, j) => `<button class="opt" type="button" data-j="${j}">${o}</button>`).join('') +
+      qz.innerHTML = (missed.has(cur.qi) ? '<p class="mute" style="margin:0 0 6px">Otra vez esta, que la fallaste antes:</p>' : '') +
+        `<p class="qp">${Q[cur.qi][0]}</p>` +
+        cur.opts.map((o, j) => `<button class="opt" type="button" data-j="${j}">${o.t}</button>`).join('') +
         '<div class="after"></div>';
     };
 
     qz.addEventListener('click', e => {
       const act = e.target.closest('[data-act]')?.dataset.act;
-      if (act === 'again') { i = 0; score = 0; render(); return; }
-      if (act === 'next') { i++; render(); qz.querySelector('.qp')?.scrollIntoView({ block: 'nearest' }); return; }
+      if (act === 'again') { start(Q.map((_, k) => k)); return; }
+      if (act === 'missed') { start([...missed]); return; }
+      if (act === 'next') { render(); qz.querySelector('.qp')?.scrollIntoView({ block: 'nearest' }); return; }
 
       const b = e.target.closest('.opt');
       if (!b || answered) return;
       answered = true;
-      const [, , ok, why] = Q[i], j = +b.dataset.j;
-      if (j === ok) score++;
+      const j = +b.dataset.j, ok = cur.opts[j].ok, qi = cur.qi;
+
+      queue.shift();
+      if (ok) {
+        solved++;
+        if (!missed.has(qi)) score++;
+      } else {
+        missed.add(qi);
+        queue.splice(Math.min(GAP, queue.length), 0, qi);
+      }
+
       qz.querySelectorAll('.opt').forEach(o => {
         const k = +o.dataset.j;
-        if (k === ok) o.classList.add('ok');
+        if (cur.opts[k].ok) o.classList.add('ok');
         else if (k === j) o.classList.add('bad');
       });
       qz.querySelector('.after').innerHTML =
-        `<div class="exp"><b>${j === ok ? 'Correcto.' : 'No es esa.'}</b> ${why}</div>
-         <button class="qbtn" type="button" data-act="next">${i === Q.length - 1 ? 'Ver resultado' : 'Siguiente'}</button>`;
+        `<div class="exp"><b>${ok ? 'Correcto.' : 'No es esa. Te la vuelvo a preguntar en un rato.'}</b> ${Q[qi][3]}</div>
+         <button class="qbtn" type="button" data-act="next">${queue.length ? 'Siguiente' : 'Ver resultado'}</button>`;
       qz.querySelector('[data-act=next]').focus({ preventScroll: true });
+      qf.style.width = (solved / round.length * 100) + '%';
       status();
     });
 
-    render();
+    start(Q.map((_, k) => k));
   };
 
   document.querySelectorAll('[data-quiz]').forEach(build);

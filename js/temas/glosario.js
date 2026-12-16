@@ -2,7 +2,7 @@
    8. Glosario
    Una sola fuente de datos (G) para las tres formas de estudiar:
      - la lista ordenada (#gllist), que entra en el Modo repaso
-     - las flashcards (#glfc), con "Otra vez" / "Lo sé"
+     - las flashcards (#glfc), con "No la sé" / "Lo sé", por rondas
      - el test (Anatomia.preguntas.glosario), generado al azar
    Cada término: [término, definición, origen opcional]
    ========================================================= */
@@ -330,9 +330,10 @@ filter();
 
 /* =========================================================
    2. FLASHCARDS
-   "Otra vez": la tarjeta vuelve a salir unas tarjetas después
-   y se guarda en "Mis difíciles". "Lo sé" a la primera: sale
-   de "Mis difíciles".
+   Se hace la ronda entera. Las de "No la sé" se apartan para la
+   ronda siguiente (y se guardan en "Mis difíciles"); al acabar
+   cada ronda salen solo esas, barajadas, hasta saberlas todas.
+   "Lo sé" a la primera: sale de "Mis difíciles".
    ========================================================= */
 const fc = document.getElementById('glfc'),
       selEl = document.getElementById('glfsel'),
@@ -343,7 +344,7 @@ let hard = new Set();
 try { hard = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch { /* sin datos */ }
 const saveHard = () => { try { localStorage.setItem(KEY, JSON.stringify([...hard])); } catch { /* modo privado */ } };
 
-let dir = 'td', deck = [], cur = null, flipped = false, firstTry = 0, again = new Set(), done = 0, size = 0;
+let dir = 'td', deck = [], later = [], round = 1, cur = null, flipped = false, firstTry = 0, again = new Set(), done = 0, size = 0;
 
 const fillSelect = () => {
   const v = selEl.value || 'all';
@@ -361,6 +362,7 @@ const pool = () => {
 
 const start = (cards = pool()) => {
   deck = Anatomia.shuffle(cards);
+  later = []; round = 1;
   size = deck.length; done = 0; firstTry = 0; again = new Set();
   next();
 };
@@ -377,13 +379,13 @@ const face = (c, side) => {
     (side === 'back' ? `<p class="glcard__ctx"><b>${esc(c.term)}</b>${c.orig && c.s.kind !== 'abrev' ? ` (${c.orig})` : ''}</p>` : `<span class="glcard__hint">${c.s.kind === 'abrev' ? '¿Qué abreviatura es?' : c.s.kind === 'pieza' ? '¿Qué pieza es?' : '¿Qué término es?'}</span>`);
 };
 
-const status = () => `<div class="glfc__st"><span>Sabidas <b>${done}</b> de ${size}</span><span>${deck.length + (cur ? 1 : 0)} por repasar</span></div>
+const status = () => `<div class="glfc__st"><span>Ronda ${round} · sabidas <b>${done}</b> de ${size}</span><span>${deck.length + (cur ? 1 : 0)} en esta ronda${later.length ? ` · ${later.length} para la siguiente` : ''}</span>${round > 1 || done || later.length ? '<button type="button" class="glfc__reset" data-act="restart">↺ Empezar de nuevo con todas</button>' : ''}</div>
   <div class="qbar" aria-hidden="true"><i style="width:${size ? done / size * 100 : 0}%"></i></div>`;
 
 const next = () => {
   flipped = false;
   cur = deck.shift() || null;
-  if (!cur) return finish();
+  if (!cur) return later.length ? roundEnd() : finish();
   fc.innerHTML = status() + `
     <div class="glcard" style="--c:var(--gl-${cur.s.id})" tabindex="0" role="button" aria-label="Tarjeta. Pulsa para darle la vuelta">
       <div class="glcard__in">
@@ -404,7 +406,7 @@ const flip = () => {
   card.querySelector('.glcard__back').removeAttribute('aria-hidden');
   fc.querySelector('#glfclive').textContent = card.querySelector('.glcard__back').textContent;
   fc.querySelector('.glfc__act').innerHTML =
-    `<button type="button" class="glfc__no" data-act="no">✗ Otra vez <kbd>1</kbd></button>
+    `<button type="button" class="glfc__no" data-act="no">✗ No la sé <kbd>1</kbd></button>
      <button type="button" class="glfc__yes" data-act="yes">✓ Lo sé <kbd>2</kbd></button>`;
   fc.querySelector('[data-act=yes]').focus({ preventScroll: true });
 };
@@ -417,12 +419,27 @@ const answer = ok => {
   } else {
     again.add(cur.key);
     hard.add(cur.key);
-    deck.splice(Math.min(3, deck.length), 0, cur);   /* vuelve a salir dentro de 3 tarjetas */
+    later.push(cur);   /* se aparta para la ronda siguiente */
   }
   saveHard();
   cur = null;
   next();
   fc.querySelector('.glcard, .glfc__end button')?.focus({ preventScroll: true });
+};
+
+/* Fin de una ronda con tarjetas pendientes: pausa y luego solo esas */
+const roundEnd = () => {
+  fc.innerHTML = status() + `<div class="glfc__end">
+    <span class="big">Ronda ${round} terminada</span>
+    <p>Llevas ${done} de ${size} sabidas. Te quedan <b>${later.length}</b> por aprender: vamos con ellas en la ronda ${round + 1}.</p>
+    <div class="glfc__act"><button type="button" class="qbtn" data-act="round">Empezar ronda ${round + 1}</button></div></div>`;
+  fc.querySelector('.glfc__reset')?.remove();   /* aquí ya hay su propio botón abajo */
+  fc.querySelector('.glfc__act').insertAdjacentHTML('beforeend', '<button type="button" class="glfc__restart" data-act="restart">↺ Empezar de nuevo con todas</button>');
+};
+const nextRound = () => {
+  deck = Anatomia.shuffle(later);
+  later = []; round++;
+  next();
 };
 
 const finish = () => {
@@ -444,6 +461,7 @@ fc.addEventListener('click', e => {
   else if (act === 'yes') answer(true);
   else if (act === 'no') answer(false);
   else if (act === 'restart') start();
+  else if (act === 'round') nextRound();
   else if (act === 'missed') start(fc._missed);
   else if (e.target.closest('.glcard')) flipped ? null : flip();
 });
