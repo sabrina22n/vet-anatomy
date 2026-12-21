@@ -82,7 +82,7 @@ Anatomia.preguntas.regiones=[["En la pata delantera, por debajo del carpo, ¿có
 ["El esternón respecto a las costillas está en posición…",["Lateral","Dorsal","Medial","Caudal"],2,"El esternón está en la línea del centro (plano medio); las costillas se van hacia los flancos."],
 ["La cara externa del muslo, la que ves desde el lado, es…",["Medial","Lateral","Axial","Plantar"],1,"Lateral = hacia el lado, alejándose del plano medio."],
 ["¿Cómo se llama el plano que divide al animal en mitad derecha e izquierda?",["Plano transversal","Plano dorsal","Plano medio (sagital)","Plano parasagital"],2,"El plano medio o sagital. Medial y lateral se miden respecto a él."],
-["Un plano paralelo al plano medio, pero desplazado hacia un lado, se llama…",["Transversal","Parasagital o paramediano","Dorsal","Axial"],1,"Parasagital o paramediano: paralelo al medio, sin pasar por el centro."],
+["Un plano paralelo al plano medio, pero desplazado hacia un lado, se llama…",["Transversal","Parasagital o parameridiano","Dorsal","Axial"],1,"Parasagital o parameridiano: paralelo al medio, sin pasar por el centro."],
 ["En los dedos, ¿qué término indica cerca del eje central de la pata?",["Medial","Proximal","Axial","Dorsal"],2,"Axial = cerca del eje; abaxial = lejos del eje. Se usa en los dedos."],
 ["En los dedos, ¿qué término indica lejos del eje central?",["Abaxial","Lateral","Distal","Palmar"],0,"Abaxial es el opuesto de axial."],
 ["¿Por qué se dice que los términos de posición son relativos?",["Porque cambian según la raza","Porque siempre comparan una estructura con otra","Porque solo valen con el animal tumbado","Porque cada autor usa los suyos"],1,"Algo es más dorsal que otra cosa, o más distal que otra: siempre es una comparación."],
