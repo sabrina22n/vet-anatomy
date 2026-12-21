@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/temas/linfatico.css">
 <link rel="stylesheet" href="css/temas/respiratorio.css">
 <link rel="stylesheet" href="css/temas/digestivo.css">
+<link rel="stylesheet" href="css/temas/urogenital.css">
 <link rel="stylesheet" href="css/temas/glosario.css">
 
 <!-- Scripts (defer = se ejecutan en este orden cuando el HTML ya está cargado) -->
@@ -32,6 +33,7 @@
 <script defer src="js/temas/linfatico.js"></script>
 <script defer src="js/temas/respiratorio.js"></script>
 <script defer src="js/temas/digestivo.js"></script>
+<script defer src="js/temas/urogenital.js"></script>
 <script defer src="js/temas/glosario.js"></script>
 <script defer src="js/quiz.js"></script>
 <script defer src="js/repaso.js"></script>
@@ -60,6 +62,7 @@
 <symbol id="t-linfatico" viewBox="0 0 24 24"><path d="M2 7l5 3M2 17l5-3M17 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 5.5c5-2 10 1 9 6.5s-7 8-10 5c2-1.6 2.4-3.4 1-5-2-1.7-2.6-5 0-6.5z" fill="currentColor"/></symbol>
 <symbol id="t-respiratorio" viewBox="0 0 24 24"><path d="M12 3v8M12 9l-2.5 2.5M12 9l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 8.8C6 8.6 3.5 13.5 3.5 17.4c0 2 1.4 3 3.4 2.6 2.4-.5 3.6-2 3.6-4V10zM14 8.8c4-.2 6.5 4.7 6.5 8.6 0 2-1.4 3-3.4 2.6-2.4-.5-3.6-2-3.6-4V10z" fill="currentColor"/></symbol>
 <symbol id="t-digestivo" viewBox="0 0 24 24"><path d="M9 2.5v4c0 2.2-3.8 3.4-3.8 8.2a5.8 5.8 0 0 0 10.3 3.7c1.6-1.7 2.3-4.2 1-5.4-1.4-1.3-3.2-.3-4.1.7-1 1-2.4.3-2.4-1.3V2.5M16.6 13.5c1.5-.6 2.7.2 3.4 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-urogenital" viewBox="0 0 24 24"><path d="M12 2.5C4.5 2.5 4.5 16 12 16c4.4 0 5.6-4 2.8-5.6-1.3-.8-1.3-2 0-2.8C17.6 6.4 16.4 2.5 12 2.5z" fill="currentColor"/><path d="M12.5 16.5c0 2.5 1.2 3.4 3.5 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 16.6c2.6 0 3.6 1.3 3.6 3s-1 3-3.6 3-3.6-1.3-3.6-3 1-3 3.6-3z" fill="currentColor"/></symbol>
 <symbol id="t-glosario" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="currentColor"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 11.5h5" stroke="var(--deep)" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 <ol class="tabs__list">
@@ -70,7 +73,8 @@
 <li><a class="tab" href="#linfatico" style="--tc:#b794f6"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-linfatico"/></svg><span class="tab__num">5</span></span><span class="tab__long">Sistema linfático</span><span class="tab__short">Linfático</span></a></li>
 <li><a class="tab" href="#respiratorio" style="--tc:#5fd0f0"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-respiratorio"/></svg><span class="tab__num">6</span></span><span class="tab__long">Sistema respiratorio</span><span class="tab__short">Respiratorio</span><span class="tab__tiny">Respira</span></a></li>
 <li><a class="tab" href="#digestivo" style="--tc:#68d391"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-digestivo"/></svg><span class="tab__num">7</span></span><span class="tab__long">Sistema digestivo</span><span class="tab__short">Digestivo</span></a></li>
-<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">8</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
+<li><a class="tab" href="#urogenital" style="--tc:#4fd1c5"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-urogenital"/></svg><span class="tab__num">8</span></span><span class="tab__long">Sistema urogenital</span><span class="tab__short">Urogenital</span><span class="tab__tiny">Urogen.</span></a></li>
+<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">9</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
 </ol>
 </nav>
 
@@ -1299,7 +1303,533 @@
 
 </div>
 
-<!-- ============ 8. GLOSARIO ============
+<!-- ============ 8. SISTEMA UROGENITAL ============
+     Láminas, ordenar caminos, ciclo y gestación: js/temas/urogenital.js -->
+<div class="panel" id="p-urogenital" hidden>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-urin" viewBox="0 0 44 44"><path d="M22 5 C3 5 3 39 22 39 C33 39 36 29 29 25 Q25 22 29 19 C36 15 33 5 22 5 Z" fill="var(--c)" fill-opacity=".4" stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="ic-uure" viewBox="0 0 44 44"><g fill="none" stroke="var(--c)" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 C8 14 30 24 22 41" stroke-width="7" stroke-opacity=".35"/><path d="M16 3 C8 14 30 24 22 41" stroke-width="2.4"/><path d="M28 12 L32 17 L36 12 M28 24 L32 29 L36 24" stroke-width="2.2"/></g></symbol>
+<symbol id="ic-uvej" viewBox="0 0 44 44"><path d="M22 5 C37 5 39 23 31 31 Q26 35 25 41 L19 41 Q18 35 13 31 C5 23 7 5 22 5 Z" fill="var(--c)" fill-opacity=".4" stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+<symbol id="ic-uutr" viewBox="0 0 44 44"><g fill="none" stroke="var(--c)" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 V28" stroke-width="9" stroke-opacity=".35"/><path d="M22 3 V30" stroke-width="2.4"/><path d="M13 31 L22 41 L31 31" stroke-width="2.6"/></g></symbol>
+<symbol id="ic-utes" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="19" cy="26" rx="12" ry="14" fill="var(--c)" fill-opacity=".4"/><path d="M27 8 Q40 12 35 32" fill="none"/></g></symbol>
+<symbol id="ic-uepi" viewBox="0 0 44 44"><path d="M6 34 Q4 12 22 12 Q38 12 38 26 Q38 34 30 34 Q22 34 22 26 Q22 20 28 20" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="ic-ucon" viewBox="0 0 44 44"><path d="M4 36 C14 36 12 10 22 10 S32 34 40 8" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round"/><path d="M34 8 L40 7 L41 13" fill="none" stroke="var(--c)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-upen" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"><path d="M4 17 H32 Q41 17 41 22 Q41 27 32 27 H4 Z" fill="var(--c)" fill-opacity=".3"/><ellipse cx="25" cy="22" rx="6" ry="7" fill="var(--c)" fill-opacity=".6"/></g></symbol>
+<symbol id="ic-uova" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4"><ellipse cx="22" cy="22" rx="17" ry="13" fill="var(--c)" fill-opacity=".3"/><circle cx="15" cy="19" r="4" fill="var(--c)"/><circle cx="27" cy="25" r="3" fill="var(--c)"/><circle cx="27" cy="16" r="2" fill="var(--c)"/></g></symbol>
+<symbol id="ic-utro" viewBox="0 0 44 44"><path d="M5 38 Q5 9 22 10 Q35 11 31 22 Q27 30 38 35" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="35" r="3" fill="var(--c)"/></symbol>
+<symbol id="ic-uute" viewBox="0 0 44 44"><g fill="none" stroke="var(--c)" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 Q9 22 22 26 Q35 22 37 4" stroke-width="6" stroke-opacity=".5"/><path d="M22 24 V40" stroke-width="10" stroke-opacity=".5"/><path d="M7 4 Q9 22 22 26 Q35 22 37 4 M22 26 V41" stroke-width="2"/></g></symbol>
+<symbol id="ic-uvag" viewBox="0 0 44 44"><g stroke="var(--c)" stroke-width="2.4" stroke-linejoin="round"><path d="M17 3 H27 V28 H17 Z" fill="var(--c)" fill-opacity=".35"/><path d="M22 29 Q34 30 32 36 Q30 42 22 42 Q14 42 12 36 Q10 30 22 29 Z" fill="var(--c)" fill-opacity=".6"/></g></symbol>
+</svg>
+
+<section class="band band--dark uglt cz"><div class="wrap">
+<h2>Sistema urogenital: la orina y la reproducción</h2>
+<p class="sub">El aparato urogenital reúne dos sistemas que comparten camino: el <b>urinario</b>, que forma la <b>orina</b> a partir de la <b>filtración de la sangre</b>, y el <b>reproductor</b>, que produce las células sexuales y permite la <b>fecundación</b>. En el macho, la <b>uretra</b> sirve para los dos: orina y semen.</p>
+
+<h3 style="margin-top:22px">El camino de la orina en cuatro verbos</h3>
+<div class="ugverb">
+<div style="--c:var(--rin)"><span class="t">Filtra</span><span class="w">2 riñones</span><p>forman la orina a partir de la sangre</p></div>
+<div style="--c:var(--ure)"><span class="t">Lleva</span><span class="w">2 uréteres</span><p>conducen la orina a la vejiga</p></div>
+<div style="--c:var(--vej)"><span class="t">Guarda</span><span class="w">1 vejiga</span><p>la almacena</p></div>
+<div style="--c:var(--utr)"><span class="t">Saca</span><span class="w">1 uretra</span><p>al exterior, por el meato urinario</p></div>
+</div>
+
+<div class="parts-group"><h3>Reproductor del macho <span class="vt2">producir espermatozoides y transportarlos</span></h3>
+<div class="parts">
+<div class="part" style="--c:var(--tes)"><svg class="ic"><use href="#ic-utes"/></svg><h3>Testículos</h3><p class="vb"><b>Produce</b></p><p class="ex">Espermatozoides y testosterona.</p></div>
+<div class="part" style="--c:var(--epi)"><svg class="ic"><use href="#ic-uepi"/></svg><h3>Epidídimo</h3><p class="vb"><b>Madura</b></p><p class="ex">Y almacena los espermatozoides.</p></div>
+<div class="part" style="--c:var(--def)"><svg class="ic"><use href="#ic-ucon"/></svg><h3>Conducto deferente</h3><p class="vb"><b>Transporta</b></p><p class="ex">Del epidídimo a la uretra.</p></div>
+<div class="part" style="--c:var(--pen)"><svg class="ic"><use href="#ic-upen"/></svg><h3>Pene y escroto</h3><p class="vb"><b>Copula · protege</b></p><p class="ex">El escroto enfría los testículos.</p></div>
+</div></div>
+
+<div class="parts-group"><h3>Reproductor de la hembra <span class="vt2">producir óvulos y alojar la gestación</span></h3>
+<div class="parts">
+<div class="part" style="--c:var(--ova)"><svg class="ic"><use href="#ic-uova"/></svg><h3>Ovarios</h3><p class="vb"><b>Produce</b></p><p class="ex">Óvulos, estrógenos y progesterona.</p></div>
+<div class="part" style="--c:var(--tro)"><svg class="ic"><use href="#ic-utro"/></svg><h3>Trompas uterinas</h3><p class="vb"><b>Conduce</b></p><p class="ex">El óvulo baja, el esperma sube.</p></div>
+<div class="part" style="--c:var(--cue)"><svg class="ic"><use href="#ic-uute"/></svg><h3>Útero</h3><p class="vb"><b>Aloja</b></p><p class="ex">Al embrión durante la gestación.</p></div>
+<div class="part" style="--c:var(--vag)"><svg class="ic"><use href="#ic-uvag"/></svg><h3>Vagina, vestíbulo, vulva</h3><p class="vb"><b>Conecta</b></p><p class="ex">Con el exterior: cópula y parto.</p></div>
+</div></div>
+<p class="hint">Cada órgano tiene su color en toda la pestaña: en las láminas, las fichas y los juegos. Gata en <b style="color:var(--gato)">azul</b> y perra en <b style="color:var(--perro)">naranja</b>, como en tus apuntes.</p>
+</div></section>
+
+<section class="band" id="ug-urinario"><div class="wrap">
+<h2>Órganos urinarios: de la sangre a la calle</h2>
+<p class="lead">Toca cada órgano o su número. Cuando lo tengas, pasa a <b>¿Dónde está?</b> o a <b>¿Qué es?</b>: los que falles vuelven a salir al final.</p>
+<div class="uglam" id="ug-l-uri">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk tall">
+<div>
+<svg viewBox="0 0 420 470" role="group" aria-label="Sistema urinario visto desde abajo: dos riñones, uréteres, vejiga, uretra, aorta y vena cava. Cada estructura se puede pulsar.">
+<path class="body" d="M210 8 C330 8 362 120 354 250 C348 362 300 456 210 464 C120 456 72 362 66 250 C58 120 90 8 210 8 Z"/>
+<text class="note" x="372" y="24" text-anchor="end">craneal ↑</text>
+<text class="note" x="372" y="460" text-anchor="end">caudal ↓</text>
+<text class="note" x="20" y="360">derecha</text>
+<text class="note" x="400" y="360" text-anchor="end">izquierda</text>
+<g class="ugdyn"></g>
+</svg>
+<p class="mute" style="font-size:14px;margin:6px 0 0">Vista ventral (desde abajo): la <b>derecha</b> del animal queda a <b>tu izquierda</b>.</p>
+</div>
+<div class="side"><div class="info uglt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+
+<div class="ugorg cz">
+<div style="--c:var(--rin)"><h4>Riñones</h4><p class="vb">Filtran · forman la orina</p><p><b>Glándulas</b> de consistencia <b>firme</b>, con forma de <b>alubia</b> en perros y gatos. Están contra el <b>techo abdominal</b>, uno a cada lado de la <b>columna vertebral</b>, en la zona <b>lumbar</b>.</p></div>
+<div style="--c:var(--ure)"><h4>Uréteres</h4><p class="vb">Llevan</p><p><b>Dos conductos</b> que llevan la orina de los <b>riñones</b> a la <b>vejiga</b>, donde la introducen para <b>almacenarla</b> antes de eliminarla.</p></div>
+<div style="--c:var(--vej)"><h4>Vejiga urinaria</h4><p class="vb">Guarda</p><p>Órgano de almacenaje <b>distensible</b>; en los carnívoros queda dentro del <b>abdomen</b>. Llena, toma forma de <b>pera</b>; su <b>cuello</b> queda fijo en la pelvis por la continuidad con la <b>uretra</b>.</p></div>
+<div style="--c:var(--utr)"><h4>Uretra</h4><p class="vb">Saca</p><p>Comunica la vejiga con el <b>exterior</b>. En los machos también lleva el <b>semen</b>. Termina en el <b>meato urinario</b>: en la hembra, en la zona <b>vulvar</b>; en el macho, en la <b>punta del pene</b>.</p></div>
+</div>
+<div class="grid2 cz">
+<div class="hook" style="--c:var(--ure)"><h3>¿Uréter o uretra?</h3><p><b>URÉTER</b>: hay <b>dos</b>, uno por riñón, y <b>llegan</b> a la vejiga. <b>URETRA</b>, con <b>A de afuera</b>: hay <b>una</b> y saca la orina a la calle.</p></div>
+<div class="hook" style="--c:var(--rin)"><h3>Riñones: dos fábricas de orina</h3><p>Como dos <b>alubias</b> pegadas al <b>techo</b> del abdomen, una a cada lado de la columna. En la lámina, el <b>derecho</b> queda algo más <b>craneal</b>.</p></div>
+</div>
+</div></section>
+
+<section class="band band--soft" id="ug-rinon"><div class="wrap">
+<h2>El riñón por dentro: de la gota al río</h2>
+<p class="lead">El riñón tiene como finalidad principal el <b>mantenimiento del medio interno</b>. Abre el corte y sigue a la orina: de las pirámides a los cálices, a la pelvis y al uréter.</p>
+<div class="uglam" id="ug-l-rin">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div><svg viewBox="0 0 410 362" role="group" aria-label="Corte de un riñón con cápsula, corteza, médula, pirámides, cálices, pelvis renal, uréter, arteria y vena renal. Cada parte se puede pulsar." style="background:var(--bg)"><g class="ugdyn"></g></svg></div>
+<div class="side"><div class="info uglt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+<h3 style="margin-top:26px">Qué hace: tres pasos con el plasma</h3>
+<div class="flow cz">
+<span style="--c:var(--art)">1. <b>Filtra</b> el plasma: saca un enorme volumen de líquido</span><i>→</i>
+<span style="--c:var(--def)">2. <b>Reabsorbe</b> las sustancias útiles</span><i>→</i>
+<span style="--c:var(--ure)">3. <b>Concentra</b> y <b>elimina</b> los desechos: la orina</span>
+</div>
+<div class="hook cz" style="--c:var(--cal);margin-top:16px"><h3>De fuera adentro: Cápsula, Corteza, Médula</h3><p>Como un árbol: la <b>cápsula</b> es la funda, la <b>corteza</b> la parte de fuera y la <b>médula</b> lo de dentro, hecha de <b>pirámides</b>. La orina gotea de cada pirámide a su <b>cáliz</b> (copa), se junta en la <b>pelvis renal</b> (embudo) y sale por el <b>uréter</b>. Por el <b>hilio</b> entra la <b>arteria renal</b> y salen la <b>vena renal</b> y el uréter.</p></div>
+</div></section>
+
+<section class="band" id="ug-macho"><div class="wrap">
+<h2>Reproductor del macho: TEDU, todos en dirección a la uretra</h2>
+<p class="lead">Sigue a los espermatozoides: se producen en el <b>Testículo</b>, maduran en el <b>Epidídimo</b>, viajan por el conducto <b>Deferente</b> y salen por la <b>Uretra</b>.</p>
+<div class="uglam" id="ug-l-mac">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 520 345" role="group" aria-label="Perro macho de perfil, mirando a la izquierda, con los órganos urinarios y reproductores. Cada estructura se puede pulsar.">
+<path class="body" d="M0 18 Q240 0 432 20 Q504 36 502 112 L476 338 L428 338 L432 260 Q392 246 360 256 Q300 302 150 304 Q60 304 0 276 Z"/>
+<path d="M8 26 Q250 10 470 36" fill="none" stroke="var(--dogl)" stroke-width="3" stroke-dasharray="10 6"/>
+<text class="note" x="30" y="16">columna</text>
+<text class="note" x="8" y="334">← craneal</text>
+<text class="note" x="512" y="16" text-anchor="end">caudal →</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info uglt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+
+<div class="ugorg cz">
+<div style="--c:var(--tes)"><h4>Testículos</h4><p class="vb">Producen</p><p><b>Gónadas</b> masculinas: producen <b>espermatozoides</b> y hormonas como la <b>testosterona</b>. Están en el <b>escroto</b>, fuera del abdomen, para tener una <b>temperatura</b> adecuada.</p></div>
+<div style="--c:var(--epi)"><h4>Epidídimo</h4><p class="vb">Madura y almacena</p><p>Conducto <b>enrollado</b> situado <b>sobre el testículo</b>. Los espermatozoides <b>maduran</b> y se <b>almacenan</b>; luego pasan al conducto deferente. Tiene <b>cabeza</b>, <b>cuerpo</b> y <b>cola</b>.</p></div>
+<div style="--c:var(--def)"><h4>Conducto deferente</h4><p class="vb">Transporta</p><p>Tubo que lleva los espermatozoides del <b>epidídimo</b> a la <b>uretra</b>. Participa en la <b>eyaculación</b>.</p></div>
+<div style="--c:var(--esc)"><h4>Escroto</h4><p class="vb">Protege y enfría</p><p>Bolsa <b>cutánea</b> entre los <b>muslos</b> con los testículos. Los <b>protege</b> y los mantiene <b>más fríos</b> que el cuerpo para favorecer la <b>espermatogénesis</b>.</p></div>
+</div>
+
+<h3>Pene y escroto: perro frente a gato</h3>
+<p style="margin-top:0" class="cz">En los dos, el pene es el <b>órgano copulador</b> y forma parte del sistema <b>urinario</b>, porque por él pasa la <b>uretra</b>.</p>
+<div class="scroll cz">
+<table class="ugvs pg stack">
+<thead><tr><th></th><th>Perro</th><th>Gato</th></tr></thead>
+<tbody>
+<tr><td>Pene</td><td><b>Hueso peneano</b> y <b>bulbo del glande</b>.</td><td>Pequeñas <b>espículas</b> o espinas <b>queratinizadas</b> que dependen de la <b>testosterona</b>.</td></tr>
+<tr><td>En la cópula</td><td>El bulbo se llena de <b>sangre</b> y crece: macho y hembra quedan <b>unidos varios minutos</b> para que el semen se mantenga dentro. Es natural: <b>no se debe forzar la separación</b>.</td><td>Las espículas <b>estimulan la ovulación</b> de la gata (ovulación <b>inducida</b>).</td></tr>
+<tr><td>Escroto</td><td>Más <b>pendular</b> (colgante).</td><td>Más <b>compacto</b> y menos pendular. Misma función.</td></tr>
+</tbody></table>
+</div>
+<div class="grid2 cz" style="margin-top:16px">
+<div class="hook" style="--c:var(--bul)"><h3>Perro: el bulbo hace de tapón</h3><p>Por eso los perros se quedan "pegados" tras la monta. Si lo ves en la calle o en la clínica: <b>no separarlos</b>, podría hacerles daño.</p></div>
+<div class="hook" style="--c:var(--gato)"><h3>Gato: las espículas encienden la ovulación</h3><p>La gata <b>no ovula sola</b>: las espinas del pene la estimulan. Sin testosterona (macho castrado), las espículas <b>desaparecen</b>.</p></div>
+</div>
+</div></section>
+
+<section class="band band--soft" id="ug-hembra"><div class="wrap">
+<h2>Reproductor de la hembra: una Y de dentro a fuera</h2>
+<p class="lead">Ovarios, trompas uterinas, útero, vagina y vulva: producen <b>óvulos</b>, permiten la <b>fecundación</b> y <b>alojan al embrión</b> durante la gestación.</p>
+<div class="uglam" id="ug-l-hem">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk tall">
+<div>
+<svg viewBox="0 0 420 460" role="group" aria-label="Aparato reproductor de la perra en forma de Y: ovarios, trompas, cuernos, cuerpo del útero, cérvix, vagina, orificio uretral, vestíbulo y vulva. Cada parte se puede pulsar." style="background:var(--bg)">
+<ellipse cx="118" cy="272" rx="40" ry="30" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text class="note" x="118" y="276" text-anchor="middle">vejiga</text>
+<text class="note" x="404" y="200" text-anchor="end">craneal ↑</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info uglt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+
+<div class="ugorg cz">
+<div style="--c:var(--ova)"><h4>Ovario</h4><p class="vb">Produce</p><p><b>Gónadas</b> femeninas: producen <b>óvulos</b> y hormonas sexuales (<b>estrógenos</b> y <b>progesterona</b>). Cuerpo <b>elipsoidal</b>, sólido e <b>irregular</b> por los <b>folículos</b> y <b>cuerpos lúteos</b>. En la parte <b>dorsal</b> del abdomen, junto a la punta de los <b>cuernos</b>.</p></div>
+<div style="--c:var(--tro)"><h4>Trompas uterinas</h4><p class="vb">Conducen</p><p>Llevan los <b>óvulos</b> del <b>ovario</b> al <b>útero</b>. También conducen el <b>esperma</b> en su <b>ascenso</b> hasta la fecundación.</p></div>
+<div style="--c:var(--cue)"><h4>Útero</h4><p class="vb">Aloja</p><p>Órgano <b>muscular</b> donde se desarrolla el <b>embrión</b> y se produce la <b>gestación</b>. En perra y gata es <b>bicorne</b>: dos <b>cuernos</b>, un <b>cuerpo</b> y el <b>cérvix</b> (cuello).</p></div>
+<div style="--c:var(--vag)"><h4>Vagina, vestíbulo y vulva</h4><p class="vb">Conectan con el exterior</p><p><b>Vagina</b>: del útero al exterior; cópula y <b>parto</b>. <b>Vestíbulo</b>: del <b>orificio uretral</b> a la vulva; <b>reproductor y urinario</b>. <b>Vulva</b>: la parte <b>externa</b>; protege la entrada.</p></div>
+</div>
+<div class="grid2 cz">
+<div class="hook" style="--c:var(--vag)"><h3>Tres V, de dentro a fuera</h3><p><strong>V</strong>agina → <strong>V</strong>estíbulo → <strong>V</strong>ulva. Solo la <b>vulva</b> se ve desde fuera.</p></div>
+<div class="hook" style="--c:var(--cue)"><h3>Útero bicorne: una Y</h3><p>Los dos <b>cuernos</b> son los brazos y el <b>cuerpo</b> es el tronco. Los embriones se reparten y se implantan a lo largo de los <b>cuernos</b>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="ug-ordena"><div class="wrap">
+<h2>Ordena los caminos</h2>
+<p class="lead">Elige un camino y toca las piezas en orden. Si te equivocas, la ficha tiembla y sigues intentándolo.</p>
+<div class="tools"><div class="seg" id="ugoseg" role="group" aria-label="Camino">
+<button type="button" data-p="orina" aria-pressed="true">La orina</button>
+<button type="button" data-p="esperma" aria-pressed="false">El espermatozoide</button>
+<button type="button" data-p="hembra" aria-pressed="false">Hembra: ovario → vulva</button>
+</div></div>
+<ol class="ugseq" id="ugseq"></ol>
+<div class="chips" id="ugpool"></div>
+<p class="ugstat" id="ugostat" aria-live="polite"></p>
+</div></section>
+
+<section class="band band--soft cz" id="ug-ciclo"><div class="wrap">
+<h2>El ciclo estral de la perra: PRO · ESTRO · DI · AN</h2>
+<p style="margin-top:-4px">La perra suele tener <b>1 o 2 celos al año</b> (cada 6–7 meses), en <b>cualquier época</b>. Mandan dos hormonas: los <b style="color:var(--estr)">estrógenos</b> preparan el celo (primera parte) y la <b style="color:var(--prog)">progesterona</b> prepara y mantiene la gestación (segunda parte). Toca una fase para verla en la gráfica.</p>
+<div class="ugfases" id="ugfases">
+<button type="button" data-f="pro" style="--c:var(--fpro)" aria-pressed="false"><span class="l">Pro = antes</span><span class="n">Proestro</span><span class="du">9–11 días <small>(3–17)</small></span><p>Comienza el <b>sangrado vaginal</b> y la vulva <b>aumenta de tamaño</b>. <b>Atrae</b> a los machos, pero <b>no acepta</b> la monta.</p><span class="hm">Hormona: estrógenos subiendo</span></button>
+<button type="button" data-f="est" style="--c:var(--fest)" aria-pressed="false"><span class="l">Estro = el celo de verdad</span><span class="n">Estro</span><span class="du">5–9 días <small>(3–21)</small></span><p><b>Acepta la monta</b> y tiene lugar la <b>ovulación</b>. El flujo se aclara (color paja) y aparta la cola.</p><span class="hm">Bajan los estrógenos, sube la progesterona</span></button>
+<button type="button" data-f="die" style="--c:var(--fdie)" aria-pressed="false"><span class="l">Di = después</span><span class="n">Diestro</span><span class="du">60–90 días <small>(≈60–65)</small></span><p>Se desarrolla y mantiene activo el <b>cuerpo lúteo</b>, que produce <b>progesterona</b>. Si no hay gestación, puede aparecer una <b>pseudogestación</b>. Ya rechaza al macho.</p><span class="hm">Hormona: progesterona (fase lútea)</span></button>
+<button type="button" data-f="ane" style="--c:var(--fane)" aria-pressed="false"><span class="l">An = sin celo</span><span class="n">Anestro</span><span class="du">2–5 meses <small>(≈4–5)</small></span><p><b>Inactividad reproductiva</b> entre ciclos, hasta el siguiente proestro. Reposo, sin signos; el útero se recupera.</p><span class="hm">Hormonas bajas</span></button>
+</div>
+<p class="mute" style="font-size:14px;margin:-4px 0 12px">En grande, las cifras de tus apuntes (para el examen). Entre paréntesis, las de tu resumen del ciclo.</p>
+<svg id="ughorm" viewBox="0 0 640 250" role="img" aria-label="Gráfica de hormonas: los estrógenos suben en el proestro y bajan en el estro; la progesterona empieza a subir antes de la ovulación, se mantiene alta en el diestro y cae al final">
+<g data-f="pro" style="--c:var(--fpro)"><rect class="col" x="40" y="10" width="150" height="200"/><text class="ph" x="115" y="32">Proestro</text></g>
+<g data-f="est" style="--c:var(--fest)"><rect class="col" x="190" y="10" width="110" height="200"/><text class="ph" x="245" y="32">Estro</text></g>
+<g data-f="die" style="--c:var(--fdie)"><rect class="col" x="300" y="10" width="210" height="200"/><text class="ph" x="405" y="32">Diestro</text></g>
+<g data-f="ane" style="--c:var(--fane)"><rect class="col" x="510" y="10" width="120" height="200"/><text class="ph" x="570" y="32">Anestro</text></g>
+<line x1="40" y1="210" x2="630" y2="210" stroke="var(--mute)" stroke-width="1.5"/>
+<path d="M40 196 C100 190 150 120 182 66 C200 50 214 110 240 170 C262 200 290 200 630 200" fill="none" stroke="var(--estr)" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 202 C120 202 160 200 182 188 C210 170 240 120 290 90 C330 66 360 62 420 62 C470 62 480 100 500 190 C506 202 520 202 630 202" fill="none" stroke="var(--prog)" stroke-width="4" stroke-linecap="round"/>
+<line x1="232" y1="44" x2="232" y2="210" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="lb" x="236" y="58" fill="var(--ink)">ovulación</text>
+<text class="lb" x="96" y="96" fill="var(--estr)">Estrógenos</text>
+<text class="lb" x="346" y="52" fill="var(--prog)">Progesterona</text>
+<text class="lb" x="496" y="130" fill="var(--prog)" text-anchor="end">luteólisis ↘</text>
+<text x="335" y="238" font-size="12.5" fill="var(--mute)" text-anchor="middle">Esquema sin escala: el diestro y el anestro duran mucho más.</text>
+</svg>
+
+<h3 style="margin-top:28px">¿Qué son los cuerpos lúteos?</h3>
+<div class="uglut">
+<div style="--c:var(--ova)"><h4>1. Folículo</h4><p>"Bolsita" del <b>ovario</b> con un <b>óvulo</b> dentro.</p></div>
+<div style="--c:var(--fest)"><h4>2. Ovulación</h4><p>El folículo se <b>rompe</b> y suelta el óvulo.</p></div>
+<div style="--c:var(--prog)"><h4>3. Cuerpo lúteo</h4><p>La bolsita vacía se transforma (<b>luteinización</b>) en el "cuerpo <b>amarillo</b>", que fabrica <b>progesterona</b>.</p></div>
+<div style="--c:var(--fane)"><h4>4. Luteólisis</h4><p>El cuerpo lúteo se <b>destruye</b> y deja de producir progesterona.</p></div>
+</div>
+<p style="margin:0">Por eso al diestro también se le llama <b>fase lútea</b>: mandan los cuerpos lúteos. Lo que el dueño llama "estar en celo" suele ser <b>proestro + estro</b>, unas <b>2–3 semanas</b>.</p>
+
+<h3 style="margin-top:24px">Lo que hace especial a la perra (preguntas típicas de examen)</h3>
+<ol class="ugexam">
+<li><b>El cuerpo lúteo dura unos 2 meses, esté preñada o no.</b> Su cuerpo "cree" que está gestante: por eso son tan frecuentes las <b>pseudogestaciones</b> (leche, nido, adoptar juguetes).</li>
+<li><b>La progesterona sube antes de la ovulación.</b> En clínica se mide en <b>sangre</b> para saber el mejor momento para cruzarla.</li>
+<li><b>Los óvulos salen inmaduros.</b> Tardan <b>2–3 días</b> en poder ser fecundados: el momento fértil no coincide justo con la ovulación.</li>
+<li><b>Antes del parto, luteólisis.</b> Cae la progesterona y <b>baja la temperatura</b>: el parto llegará en unas <b>24 horas</b>.</li>
+</ol>
+
+<h3 style="margin-top:28px">El celo: gata frente a perra</h3>
+<div class="scroll">
+<table class="ugvs stack">
+<thead><tr><th></th><th>Gata</th><th>Perra</th></tr></thead>
+<tbody>
+<tr><td>Tipo</td><td><b>Poliéstrica estacional</b>: según las <b>estaciones</b> y las <b>horas de luz</b>. Las domésticas, casi <b>todo el año</b>.</td><td>Celo en <b>cualquier época</b>, no por temporadas.</td></tr>
+<tr><td>Frecuencia</td><td>Cada <b>2–3 semanas</b> en temporada.</td><td><b>1–2 veces al año</b> (según raza; entre 4 y 13 meses).</td></tr>
+<tr><td>Ovulación</td><td><b>Inducida</b> por el apareamiento.</td><td><b>Espontánea</b>, sin cópula.</td></tr>
+<tr><td>Primer celo</td><td>Entre los <b>6 y 9 meses</b> (antes del primer año).</td><td>—</td></tr>
+<tr><td>Cómo se ve</td><td><b>Inquieta</b>, <b>maúlla</b> más fuerte, <b>restriega el vientre</b> contra el suelo con la <b>cadera</b> hacia arriba, atrae a los machos e intenta <b>salir</b>.</td><td>Proestro: <b>sangrado</b> y vulva hinchada. Estro: <b>acepta</b> la monta.</td></tr>
+</tbody></table>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="hook" style="--c:var(--gato)"><h3>Gata en celo: paciencia o esterilización</h3><p>Para evitar la gestación, que <b>no salga</b> o vigilarla; maullará día y noche hasta que acabe. La gata <b>sufre</b> en los celos, sobre todo sin cópula: se recomienda la <b>esterilización</b>.</p></div>
+<div class="hook" style="--c:var(--art)"><h3>Madre demasiado joven</h3><p>Puede quedar gestante en su <b>primer celo</b> (media: unos <b>6 meses</b>), pero <b>no es recomendable</b>: no ha completado su <b>desarrollo físico</b>. Una madre primeriza inexperta puede descuidar a las crías (no amamantarlas o no <b>estimularlas</b> para orinar y defecar).</p></div>
+</div>
+</div></section>
+
+<section class="band cz" id="ug-gestacion"><div class="wrap">
+<h2>Gestación: gata y perra, semana a semana</h2>
+<div class="ugbig">
+<div style="--c:var(--gato)"><h4>Gata · duración</h4><span class="v">58–67 días</span><p>Unos <b>dos meses</b>. Si pasa de <b>70 días</b>, al veterinario.</p></div>
+<div style="--c:var(--perro)"><h4>Perra · duración</h4><span class="v">≈ 65 días</span><p>Entre <b>58 y 68</b>, a veces hasta <b>70</b>. Con pocos cachorros suele parir antes; con muchos, después.</p></div>
+<div style="--c:var(--cue)"><h4>Camada</h4><span class="v"><span style="color:var(--gato)">1–6</span> · <span style="color:var(--perro)">4–8</span></span><p>Gata <b>1–6</b> gatitos (tabla: 2–6), y puede tener <b>más de un parto al año</b>. Perra <b>4–8</b> (las razas grandes, más).</p></div>
+</div>
+
+<h3 style="margin-top:22px">¿Está gestante? Las señales</h3>
+<div class="ugsig">
+<div style="--c:var(--gato)"><h3>Gata</h3>
+<p style="margin:0 0 4px;font-size:14.5px" class="mute">Al principio, cambios de comportamiento:</p>
+<ul><li><b>Pérdida de apetito</b>: come poco, incluso su comida favorita. Es normal y en días come bien.</li>
+<li><b>Duerme más</b>: apática, sin ganas de jugar; quiere estar sola.</li>
+<li><b>Más cariñosa y casera</b>: no quiere salir, señal de que hubo cópula. O al revés, <b>más arisca</b>.</li></ul>
+<p style="margin:8px 0 4px;font-size:14.5px" class="mute">Desde la <b>4.ª semana</b>, cambios físicos:</p>
+<ul><li><b>Vientre abultado</b>.</li><li><b>Pezones</b> inflamados, más grandes y más <b>rosas</b>; luego las mamas se llenan de leche.</li></ul></div>
+<div style="--c:var(--perro)"><h3>Perra</h3>
+<ul><li><b>Pezones</b>: el síntoma más evidente. Más grandes y de color más <b>intenso</b>.</li>
+<li><b>Vientre abultado</b>: hacia los <b>30 días</b> el veterinario puede palpar el útero.</li>
+<li><b>Flujo vaginal</b> blanco o transparente; <b>nunca</b> con sangre, negro o verde.</li>
+<li><b>Comportamiento</b> (poco fiable): más activa o más apática, rechaza a otros perros, busca un <b>nido</b>.</li>
+<li><b>Vómitos</b> hacia los <b>35 días</b>, cuando el útero gira y se repliega.</li>
+<li><b>Apetito</b>: casi todas comen más; algunas rechazan su comida.</li>
+<li>El <b>celo</b> no es un indicador fiable.</li></ul>
+<p style="margin:6px 0 0;font-size:14.5px">Puede ser una <b>pseudogestación</b>: solo el veterinario lo confirma.</p></div>
+</div>
+
+<h3 style="margin-top:26px">Perra: qué prueba y desde cuándo</h3>
+<p style="margin-top:0">No existe un test de embarazo en <b>orina</b> para perras: hay que ir al <b>veterinario</b>.</p>
+<div class="ugtl" role="img" aria-label="Pruebas de gestación en la perra: palpación desde el día 30, relaxina en sangre desde los 30 a 35 días, ecografía desde los 25 a 35 días y radiografía desde el día 45">
+<div class="ax"><div></div><div><span style="left:0%">0</span><span style="left:15.4%">10</span><span style="left:30.8%">20</span><span style="left:46.2%">30</span><span style="left:61.5%">40</span><span style="left:76.9%">50</span><span style="left:92.3%">60 días</span></div></div>
+<div class="row"><strong>Ecografía</strong><div class="tr"><span class="bar" style="--c:var(--cal);left:38.5%;width:61.5%">desde 25–35 d · nº y vivos</span></div></div>
+<div class="row"><strong>Palpación</strong><div class="tr"><span class="bar" style="--c:var(--tro);left:46.2%;width:53.8%">desde 30 d · barata, no 100 %</span></div></div>
+<div class="row"><strong>Relaxina (sangre)</strong><div class="tr"><span class="bar" style="--c:var(--estr);left:46.2%;width:53.8%">desde 30–35 d · salud de la madre</span></div></div>
+<div class="row"><strong>Radiografía</strong><div class="tr"><span class="bar" style="--c:var(--hue);left:69.2%;width:30.8%">desde 45 d · nº y malformaciones</span></div></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div class="hook" style="--c:var(--cal)"><h3>Ecografía: la más recomendada</h3><p>Dice <b>cuántos</b> cachorros hay y que están <b>vivos</b>. Si no se hace a fondo, se puede pasar alguno por alto. En la gata, la ecografía también <b>confirma</b> la gestación y, por el tamaño, la <b>semana</b> y la fecha de parto.</p></div>
+<div class="hook" style="--c:var(--hue)"><h3>Radiografía: cuando hay huesos</h3><p>Hace falta que los huesos estén <b>calcificados</b> (6.ª semana). Mejor en el <b>último tercio</b> (7.ª semana): menos riesgo y se prevén problemas del parto. Cuenta el <b>número exacto</b>.</p></div>
+</div>
+
+<h3 style="margin-top:28px">Semana a semana</h3>
+<div class="tools"><div class="seg" id="ugwseg" role="group" aria-label="Qué especie ver">
+<button type="button" data-v="gata" aria-pressed="false">Gata</button>
+<button type="button" data-v="perra" aria-pressed="false">Perra</button>
+<button type="button" data-v="ambas" aria-pressed="true">Las dos, comparadas</button>
+</div></div>
+<div id="ugweeks" data-v="ambas"></div>
+<div class="grid2" style="margin-top:16px">
+<div class="hook" style="--c:var(--gato)"><h3>Gata: B-I-C-F</h3><p><strong>B</strong>lastocistos el día <b>8</b> → <strong>I</strong>mplantación días <b>12–13</b> → <strong>C</strong>orazón late en la <b>3.ª</b> semana → <strong>F</strong>etos desde el día <b>28</b>.</p></div>
+<div class="hook" style="--c:var(--perro)"><h3>Perra: 3 · 5 · 6 · 7</h3><p>Se <b>implantan</b> en la 3.ª semana; <b>ecografía</b> en la 5.ª; huesos <b>calcificados</b> y nido en la 6.ª; <b>radiografía</b> ideal en la 7.ª.</p></div>
+</div>
+
+<h3 style="margin-top:28px">Diferencias con la gestación de la perra (tabla de tus apuntes)</h3>
+<div class="scroll">
+<table class="ugvs stack">
+<thead><tr><th>Característica</th><th>Gata</th><th>Perra</th></tr></thead>
+<tbody>
+<tr><td>Duración</td><td><b>63–65 días</b> (≈9 semanas)</td><td><b>58–68 días</b> (≈8–9 semanas)</td></tr>
+<tr><td>Ovulación</td><td><b>Inducida</b> por el apareamiento</td><td><b>Espontánea</b>, independiente de la cópula</td></tr>
+<tr><td>Frecuencia de celo</td><td>Cada <b>2–3 semanas</b> en temporada</td><td><b>1–2 veces al año</b> (según raza)</td></tr>
+<tr><td>Camada</td><td><b>2–6</b> gatitos</td><td><b>4–8</b> cachorros (razas grandes, más)</td></tr>
+<tr><td>Útero</td><td><b>Bicorne</b>, más <b>estrecho</b> y alargado</td><td><b>Bicorne</b>, más <b>amplio</b> y musculoso</td></tr>
+<tr><td>Parto</td><td><b>Rápido</b>: <b>15–30 min</b> entre gatitos</td><td>Más <b>largo</b>: <b>30 min–2 h</b> entre cachorros</td></tr>
+<tr><td>Desarrollo fetal</td><td>Similar, dentro de <b>saco amniótico</b></td><td>Similar, dentro de <b>saco amniótico</b></td></tr>
+</tbody></table>
+</div>
+
+<h3 style="margin-top:28px">Cuidados durante la gestación</h3>
+<div class="scroll">
+<table class="ugvs stack">
+<thead><tr><th></th><th>Gata</th><th>Perra</th></tr></thead>
+<tbody>
+<tr><td>Comida</td><td>Dieta <b>equilibrada</b>, aumentando un <b>25–35 %</b>, sobre todo desde la <b>mitad</b> de la gestación. Hay <b>piensos para gatas gestantes</b>. Comida siempre disponible: a veces come poco o vomita.</td><td><b>Igual que antes</b> hasta la 5.ª–6.ª semana (evitar el <b>sobrepeso</b>). Desde los <b>36–42 días</b>, <b>pienso de cachorros</b> (puppy) y <b>+5 % cada semana</b>. Al final, menos cantidad y <b>más tomas</b>. Suele dejar de comer antes del parto.</td></tr>
+<tr><td>Lactancia</td><td>Más <b>calorías</b>, <b>proteínas</b> y <b>calcio</b>. Complementos <b>vitamínicos</b> si los prescribe el veterinario.</td><td>Sigue con <b>pienso de cachorros</b>; según su leche, el veterinario puede indicar una fórmula especial.</td></tr>
+<tr><td>Ejercicio</td><td>Puede seguir, con cuidado de no hacerse daño.</td><td>Normal al principio. Desde la <b>5.ª–6.ª semana</b>, menos ejercicio y actividades tranquilas; los paseos siguen.</td></tr>
+<tr><td>Parásitos</td><td><b>Sí</b> se puede desparasitar (interna y externa), con el producto que decida el <b>veterinario</b>.</td><td>Desparasitar y vacunar, cuándo y con qué lo decide el <b>veterinario</b>. <b>Ninguna medicación</b> sin consultarle.</td></tr>
+<tr><td>Ambiente</td><td><b>Tranquilo</b> y relajado: el estrés puede hacer que <b>rechace</b> a las crías.</td><td>Sin estrés: afecta al desarrollo de los cachorros y a su carácter. <b>No regañarla</b> si gruñe; aislamiento progresivo normal.</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<section class="band band--soft cz" id="ug-parto"><div class="wrap">
+<h2>El parto: nido, señales y tres fases</h2>
+<div class="ugsig">
+<div style="--c:var(--gato)"><h3>Nido de la gata</h3><ul>
+<li>Busca lugares <b>apartados</b>, <b>cálidos</b>, <b>tranquilos</b> y con <b>poca luz</b> (desván, sótano).</li>
+<li>Una <b>caja de cartón</b> o cama con mantas o ropa (que no sea la suya: la manchará).</li>
+<li><b>Agua</b> y <b>comida</b> cerca; si el arenero queda lejos, acercarlo.</li>
+<li>Los gatitos nacen con los <b>ojos cerrados</b>: poca luz y <b>nada de flash</b>.</li></ul></div>
+<div style="--c:var(--perro)"><h3>Paridera de la perra</h3><ul>
+<li>Caja cuadrada con placas o cilindros que evitan el <b>aplastamiento</b> de los cachorros.</li>
+<li>En una habitación <b>aislada</b>, con colchón, mantas y un <b>hule</b> encima.</li>
+<li><b>Luz natural</b> y temperatura agradable, sin <b>corrientes</b> ni sol directo.</li>
+<li>Prepararla hacia la <b>6.ª semana</b>; días antes del parto querrá estar allí.</li></ul></div>
+</div>
+
+<h3 style="margin-top:26px">Señales de que el parto llega</h3>
+<div class="ugsig">
+<div style="--c:var(--gato)"><h3>Gata: en las próximas horas</h3><ul>
+<li><b>Cambia de comportamiento</b>: intranquila, se tumba y se levanta, se lame los genitales.</li>
+<li><b>Ayuno</b> horas antes: así no vomita con las contracciones.</li>
+<li><b>Avisa</b>: busca al dueño y maúlla (o se retira sola; respetarla).</li>
+<li><b>Contracciones</b> cada pocos minutos: espasmos en el vientre.</li>
+<li><b>Tapón mucoso</b> blanquecino o amarillento: parto <b>inminente</b>.</li>
+<li><b>Temperatura</b> por debajo de <b>39 °C</b>.</li></ul></div>
+<div style="--c:var(--perro)"><h3>Perra</h3><ul>
+<li><b>Leche</b>: 24–48 h antes si es experimentada; <b>7–10 días</b> antes si es primeriza.</li>
+<li>Se <b>esconde</b> en la paridera: dejarle espacio.</li>
+<li><b>Temblores</b>, vómitos y orina.</li>
+<li><b>Contracciones</b> cada <b>5–15 minutos</b>.</li>
+<li>Secreción <b>mucosa-sanguinolenta</b> ("flujo marrón"): normal, el parto se acerca.</li>
+<li><b>Baja la temperatura 1–2 °C</b>: parto en unas <b>24 h</b>.</li></ul></div>
+</div>
+
+<h3 style="margin-top:26px">Las tres fases del parto de la perra</h3>
+<ol class="ugsteps">
+<li style="--c:var(--cer)"><span class="l">I</span><h4>Dilatación</h4><p>Unas <b>4–24 h</b>. Contracciones del útero que <b>no se ven</b> por fuera; el <b>cuello uterino</b> se dilata. Inquietud; la vulva se agranda.</p></li>
+<li style="--c:var(--perro)"><span class="l">II</span><h4>Expulsión de los cachorros</h4><p>Contracciones fuertes (de al menos <b>60 s</b>) y visibles; se lame la zona. Entre cachorro y cachorro, <b>30 min–2 h</b>. Suele durar unas <b>2 h</b>, hasta <b>24 h</b> con camadas grandes.</p></li>
+<li style="--c:var(--pel)"><span class="l">III</span><h4>Expulsión de la placenta</h4><p>Cada cachorro nace en su <b>placenta</b>: la madre la rompe y se la come (muy nutritiva). Alterna las fases <b>II y III</b> hasta el final.</p></li>
+</ol>
+<p class="mute" style="font-size:14px;margin:8px 0 0">Mala señal: contracciones durante mucho rato <b>sin que salga</b> ningún cachorro. Cuenta los cachorros y compáralo con la radiografía.</p>
+
+<div class="grid2" style="margin-top:20px">
+<div class="hook" style="--c:var(--gato)"><h3>Gata: lo hace ella sola</h3><p>La madre los ayuda a salir, los <b>lame</b> y corta el cordón con los <b>dientes</b>. Puede tardar <b>toda la noche</b>. Al final expulsa la <b>placenta</b> y se la come: es normal y nutritivo. Si <b>no la expulsa</b>, puede infectarse. Si tras la noche queda un gatito dentro: al veterinario (pueden nacer muertos).</p></div>
+<div class="hook" style="--c:var(--perro)"><h3>Perra: cuándo ayudar</h3><p>Si no rompe la <b>placenta</b>, rómpela tú o el cachorro puede morir. Si la placenta es <b>muy grande</b>, que no se la coma (problemas digestivos). Si no corta el cordón: <b>atar</b> en dos puntos y <b>cortar</b> con tijera desinfectada.</p></div>
+</div>
+
+<h3 style="margin-top:26px">Urgencias del parto: llama al veterinario</h3>
+<div class="flow">
+<span style="--c:var(--art)">Sin contracciones</span><span style="--c:var(--art)">Contracciones sin nacimiento</span><span style="--c:var(--art)">Hemorragia</span><span style="--c:var(--art)">Aborto</span><span style="--c:var(--art)">Feto atascado</span><span style="--c:var(--art)">Placenta retenida</span><span style="--c:var(--art)">Muerte fetal</span><span style="--c:var(--art)">Momificación</span>
+</div>
+<div class="ugorg">
+<div style="--c:var(--art)"><h4>Cachorro atascado</h4><p><b>Nunca tirar</b>. Girarlo en el sentido de las <b>agujas del reloj</b>.</p></div>
+<div style="--c:var(--tro)"><h4>No corta el cordón</h4><p>Cortarlo con <b>tijeras</b> y hacer un <b>nudo</b> (hilo dental); limpiar con <b>yodo</b>.</p></div>
+<div style="--c:var(--cal)"><h4>No respira</h4><p>Abrirle la boca, <b>respiración artificial</b>, masajear el <b>tórax</b> con energía y dar <b>calor</b>.</p></div>
+</div>
+<h4 style="margin:18px 0 0;font:700 16px Manrope">Material para el parto de la perra</h4>
+<ul class="ugkit"><li>Periódicos</li><li>Toallas limpias</li><li>Papel de cocina</li><li><b>Termómetro</b></li><li>Hilo dental (cordón)</li><li>Tijeras estériles</li><li>Bolsa de agua caliente</li><li>Yodo</li><li>Balanza</li><li>Libreta (pesos)</li></ul>
+
+<h3 style="margin-top:28px">Después del parto: las crías</h3>
+<div class="ugorg">
+<div style="--c:var(--vej)"><h4>Calostro</h4><p>La primera leche, cargada de <b>nutrientes</b> y <b>anticuerpos</b>. Nada más nacer buscan los <b>pezones</b>. Si la madre <b>rechaza</b> a una cría: al veterinario, <b>leche maternizada</b>.</p></div>
+<div style="--c:var(--gato)"><h4>Gatitos</h4><p>Nacen sin <b>ver ni oír</b>. Abren los ojos a la <b>semana o semana y media</b> y ven bien a las <b>10 semanas</b>. <b>Destete</b> hacia las <b>3 semanas</b>.</p></div>
+<div style="--c:var(--art)"><h4>No molestar</h4><p>Las primeras horas, <b>no cogerlos</b> ni moverlos: la madre podría <b>rechazarlos</b>. Tras una <b>cesárea</b> también puede rechazarlos.</p></div>
+</div>
+</div></section>
+
+<section class="band cz" id="ug-mamas"><div class="wrap">
+<h2>Glándulas mamarias: PERRA 5, GATA 4</h2>
+<div class="ugmam">
+<svg viewBox="0 0 440 300" role="img" aria-label="Perra y gata vistas desde abajo: la perra con 5 pares de mamas y la gata con 4 pares">
+<g fill="var(--dog)" stroke="var(--dogl)" stroke-width="1.5">
+<ellipse cx="130" cy="40" rx="26" ry="22"/><path d="M84 66 Q130 52 176 66 L178 242 Q130 266 82 242 Z"/>
+<ellipse cx="330" cy="70" rx="20" ry="17"/><path d="M296 90 Q330 80 364 90 L366 236 Q330 254 294 236 Z"/>
+</g>
+<g fill="var(--perro)"><circle cx="112" cy="96" r="6"/><circle cx="148" cy="96" r="6"/><circle cx="112" cy="128" r="6"/><circle cx="148" cy="128" r="6"/><circle cx="112" cy="160" r="6"/><circle cx="148" cy="160" r="6"/><circle cx="112" cy="192" r="6"/><circle cx="148" cy="192" r="6"/><circle cx="114" cy="224" r="6"/><circle cx="146" cy="224" r="6"/></g>
+<g fill="var(--gato)"><circle cx="316" cy="116" r="5.5"/><circle cx="344" cy="116" r="5.5"/><circle cx="316" cy="148" r="5.5"/><circle cx="344" cy="148" r="5.5"/><circle cx="316" cy="180" r="5.5"/><circle cx="344" cy="180" r="5.5"/><circle cx="316" cy="212" r="5.5"/><circle cx="344" cy="212" r="5.5"/></g>
+<g font-size="13" fill="var(--mute)" text-anchor="end"><text x="74" y="100">1</text><text x="74" y="132">2</text><text x="74" y="164">3</text><text x="74" y="196">4</text><text x="74" y="228">5</text></g>
+<g font-size="13" fill="var(--mute)"><text x="378" y="120">1</text><text x="378" y="152">2</text><text x="378" y="184">3</text><text x="378" y="216">4</text></g>
+<text x="130" y="288" text-anchor="middle" font-weight="700" fill="var(--perro)">Perra: 5 pares = 10</text>
+<text x="330" y="288" text-anchor="middle" font-weight="700" fill="var(--gato)">Gata: 4 pares = 8</text>
+<text x="220" y="20" text-anchor="middle" font-size="12" fill="var(--mute)">vista ventral · craneal ↑</text>
+</svg>
+<div>
+<p style="margin-top:0">La <b>mama</b> es la glándula productora de <b>leche</b>. Están a ambos lados (<b>bilateral</b>), de forma <b>simétrica</b> y paralela a la <b>línea media</b> de la pared ventral. Se clasifican en <b>torácicas</b>, <b>abdominales</b> e <b>inguinales</b> (de craneal a caudal).</p>
+<div class="hook" style="--c:var(--perro)"><h3>PERRA tiene 5 letras → 5 pares</h3><p><b>10</b> mamas. Algunas tienen <b>4, 6 o incluso 7</b> pares.</p></div>
+<div class="hook" style="--c:var(--gato);margin-top:10px"><h3>GATA tiene 4 letras → 4 pares</h3><p><b>8</b> mamas. Algunas tienen <b>3 o 5</b> pares.</p></div>
+<p style="margin-bottom:0">En las dos, alguna mama puede faltar o ser <b>vestigial</b> (sin desarrollar). Los <b>machos</b> también tienen pezones, menos desarrollados. En las hembras, las mamas se desarrollan desde el <b>primer celo</b>, por los <b>estrógenos</b> y la <b>progesterona</b>.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band band--soft cz" id="ug-pat-uri"><div class="wrap">
+<h2>Patologías urinarias</h2>
+<p style="margin-top:-4px">La <b>insuficiencia renal</b>: los riñones pierden parcial o totalmente su capacidad para <b>filtrar</b> la sangre, eliminar <b>desechos</b> y regular <b>líquidos</b>, electrolitos y el equilibrio <b>ácido-base</b>. Puede ser <b>aguda</b> o <b>crónica</b>; afecta a perros y gatos.</p>
+<div class="ugir">
+<div style="--c:var(--ira)"><h3>Aguda (IRA)</h3><p class="sp">Rápida: horas o días</p><dl>
+<dt>Causas</dt><dd><b>Toxinas</b> (medicamentos, plantas), <b>infecciones</b> graves, <b>obstrucción</b> urinaria, <b>deshidratación</b> severa.</dd>
+<dt>Signos</dt><dd>Al principio <b>oliguria</b> (poca orina) y <b>azotemia</b> (más urea y creatinina en sangre). Puede pasar a <b>poliuria</b> y bajar la azotemia. Inespecíficos: <b>vómitos</b>, letargo, anorexia, debilidad, diarrea, dolor abdominal.</dd>
+<dt>Tratamiento</dt><dd><b>Revertir</b> el daño: <b>hidratación intravenosa</b>, manejo de toxinas y soporte general.</dd></dl></div>
+<div style="--c:var(--irc)"><h3>Crónica (IRC)</h3><p class="sp">Lenta: meses o años</p><dl>
+<dt>Quién</dt><dd>Más en <b>gatos mayores</b>; también perros de edad avanzada.</dd>
+<dt>Causas</dt><dd>Enfermedad renal primaria (<b>glomerulonefritis</b>), malformaciones <b>congénitas</b>, daño <b>acumulativo</b>.</dd>
+<dt>Signos</dt><dd>Al inicio discretos: más <b>sed</b> y más <b>orina</b>, pérdida de peso, apatía, <b>mal aliento</b>. Luego: generales, digestivos, <b>poliuria-polidipsia</b> u oliguria, <b>oculares</b> (retinopatía, ceguera), <b>hipertensión</b> y <b>disnea</b>.</dd>
+<dt>Tratamiento</dt><dd>Crónico: <b>dieta renal</b>, control de la <b>presión arterial</b>, de la <b>anemia</b> y suplementos. Objetivo: <b>ralentizar</b> y dar calidad de vida.</dd></dl></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="hook" style="--c:var(--rin)"><h3>Diagnóstico: sangre y orina</h3><p>Suben la <b>urea</b>, la <b>creatinina</b> y el <b>fósforo</b>. En gatos la IRC es <b>silenciosa</b>: se detecta en <b>revisiones rutinarias</b> (anuales o semestrales).</p></div>
+<div class="hook" style="--c:var(--irc)"><h3>Prevención</h3><p>Evitar <b>toxinas</b>, <b>chequeos</b> en animales mayores y enseñar al dueño a vigilar <b>más sed</b> o cambios de apetito.</p></div>
+</div>
+
+<div class="scroll" style="margin-top:24px">
+<table class="stack pat ugpat">
+<thead><tr><th>Patología</th><th>Qué es</th><th>Diagnóstico</th><th>Tratamiento</th></tr></thead>
+<tbody>
+<tr><td>Infección del tracto urinario inferior<span class="pk"><b>Clave:</b> orina a menudo y con sangre</span></td>
+<td><b>Inflamación-infección</b> de la <b>vejiga</b> y la <b>uretra</b>, por bacterias del <b>colon</b> o de la uretra distal.</td>
+<td>Signos: <b>polaquiuria</b> (orinar más a menudo) y <b>hematuria</b> (sangre en la orina). Hematología, ecografía, <b>urianálisis con cultivo</b> y <b>antibiograma</b>.</td>
+<td><b>Antibioterapia específica</b> según el antibiograma; antiinflamatorios y/o analgésicos.</td></tr>
+<tr><td>Urolitiasis<span class="pk"><b>Clave:</b> piedras en la orina</span></td>
+<td>Formación de <b>cálculos</b> en el sistema urinario. Sobre todo de <b>estruvita</b>; también <b>oxalato cálcico</b>, <b>urato amónico</b> o <b>cistina</b>.</td>
+<td><b>Urianálisis</b>, analítica sanguínea, <b>radiografía</b> y/o ecografía.</td>
+<td>Disolver o extirpar y <b>prevenir</b>. Médico: <b>dieta</b> (acidificante para estruvita; alcalinizante y <b>alopurinol</b> para uratos) y luego dieta de mantenimiento. Quirúrgico según dónde esté.</td></tr>
+</tbody></table>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="hook" style="--c:var(--ure)"><h3>Causas de los cálculos</h3><p><b>Estruvita</b>: <b>pH alcalino</b> e infección bacteriana → dieta <b>acidificante</b>. <b>Oxalato cálcico</b>: aumento de <b>calcio</b> en orina.</p></div>
+<div class="hook" style="--c:var(--utr)"><h3>Poli, oligo, polaqui, hemat-</h3><p><b>Poliuria</b>: mucha orina. <b>Oliguria</b>: poca. <b>Polaquiuria</b>: muchas veces. <b>Hematuria</b>: con sangre. <b>Polidipsia</b>: mucha sed.</p></div>
+</div>
+<h3 style="margin-top:22px">La cirugía se llama según dónde está el cálculo: órgano + -tomía (corte)</h3>
+<div class="ugcut">
+<div style="--c:var(--rin)"><b>Nefrotomía</b><small>nefro = riñón</small></div>
+<div style="--c:var(--ure)"><b>Ureterotomía</b><small>en el uréter</small></div>
+<div style="--c:var(--vej)"><b>Cistotomía</b><small>cisto = vejiga</small></div>
+<div style="--c:var(--utr)"><b>Uretrotomía</b><small>en la uretra</small></div>
+</div>
+</div></section>
+
+<section class="band cz" id="ug-pat-rep"><div class="wrap">
+<h2>Patologías reproductoras: la esterilización previene casi todas</h2>
+<div class="scroll">
+<table class="stack pat ugpat">
+<thead><tr><th>Patología</th><th>Qué es</th><th>Signos y diagnóstico</th><th>Tratamiento</th></tr></thead>
+<tbody>
+<tr><td>Criptorquidia<br><span class="pill" style="--c:var(--tes)">Macho</span><span class="pk"><b>Clave:</b> cripto = oculto, orquis = testículo</span></td>
+<td><b>Ausencia</b> de uno o ambos testículos en el <b>escroto</b>. Bajan del abdomen a partir de las <b>8 semanas</b>; desde los <b>3 meses</b> se ve o se palpa. Puede quedarse en la <b>ingle</b> (inguinal) o en el <b>abdomen</b> (abdominal).</td>
+<td>A simple vista o por <b>palpación</b>.</td>
+<td><b>Extirpar</b> el testículo no descendido (evita <b>tumores</b> y rotaciones) y <b>esterilizar</b>: es <b>hereditaria</b>.</td></tr>
+<tr><td>Piometra<br><span class="pill" style="--c:var(--art)">Urgencia</span><span class="pk"><b>Clave:</b> pio = pus, metra = útero</span></td>
+<td><b>Infección grave</b> del útero en hembras adultas <b>no esterilizadas</b>, tras el <b>celo</b>: la <b>progesterona</b> engrosa el endometrio y baja las defensas. Más en <b>perras</b>.</td>
+<td><b>Letargo</b>, no come, más <b>sed</b> y más <b>orina</b>, vómitos, abdomen <b>distendido</b>; si es abierta, <b>secreción purulenta</b> por la vulva. Sangre (<b>leucocitosis</b>, función renal), ecografía, radiografías.</td>
+<td><b>Ovariohisterectomía urgente</b>. En jóvenes seleccionadas, antibióticos y prostaglandinas (poco éxito, recae). Sin tratar: insuficiencia renal, <b>septicemia</b>, muerte.</td></tr>
+<tr><td>Pseudogestación<br><span class="pill" style="--c:var(--prog)">Fisiológica</span><span class="pk"><b>Clave:</b> el cuerpo lúteo engaña</span></td>
+<td>"Embarazo psicológico", pero <b>no es psicológico</b>: es un estado <b>fisiológico</b> y normal (desajuste hormonal) <b>1–2 meses</b> tras el celo. La sufre un <b>60 %</b> de las perras no esterilizadas.</td>
+<td>Como una gestante sin parto: <b>aumento de peso</b>, mamas y abdomen hinchados, anorexia, <b>leche</b>, irritabilidad, <b>adopta objetos</b>.</td>
+<td>Suele pasar en unos <b>10 días</b>. Si no: <b>menos agua</b>, <b>más ejercicio</b>, evitar que se <b>lama</b> las mamas y retirar los peluches. Mucha leche: <b>antiprolactínicos</b>.</td></tr>
+<tr><td>Mastitis<br><span class="pill" style="--c:var(--vej)">Posparto</span></td>
+<td><b>Infección</b> de la mama, normalmente en perras en el <b>posparto</b>.</td>
+<td>Mama con <b>dolor</b>, hinchazón, <b>calor</b> y secreción <b>más oscura</b> que la leche.</td>
+<td><b>Antibióticos</b>.</td></tr>
+<tr><td>Tumores de mama<br><span class="pill" style="--c:var(--art)">Desde los 6 años</span></td>
+<td>De los tumores <b>más frecuentes</b> en perras y gatas. Factores <b>genéticos</b> y <b>hormonales</b>. Un <b>nódulo</b> aislado o tejido a lo largo de la <b>cadena mamaria</b>, de tamaño muy variable.</td>
+<td>Explorar bien las mamas desde los <b>6 años</b>: el <b>diagnóstico precoz</b> es fundamental.</td>
+<td><b>Extirpación</b> quirúrgica y <b>biopsia</b>. Si son malignos metastatizan a <b>ganglios</b> y <b>pulmón</b>: <b>radiografías de tórax</b> y seguimiento.</td></tr>
+</tbody></table>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="hook" style="--c:var(--vej)"><h3>Piometra abierta: el pus sale</h3><p><b>Cérvix</b> parcialmente <b>dilatado</b>: sale secreción <b>purulenta</b> por la vulva, así que se <b>detecta antes</b>.</p></div>
+<div class="hook" style="--c:var(--art)"><h3>Piometra cerrada: el pus se queda</h3><p><b>Cérvix cerrado</b>: el pus queda <b>atrapado</b>, hay menos signos y <b>más riesgo de shock séptico</b>. Es la más peligrosa.</p></div>
+<div class="hook" style="--c:var(--prog)"><h3>Esterilizar = prevenir</h3><p>La esterilización (extirpar <b>útero</b> y <b>ovarios</b>, siempre con <b>anestesia general</b>) elimina la <b>piometra</b> y previene los <b>tumores de mama</b>, sobre todo antes del <b>primer celo</b>. La edad ideal aún se investiga (raza, peso, genética).</p></div>
+</div>
+</div></section>
+
+<section class="band band--soft"><div class="wrap quiz" data-quiz="urogenital">
+<h2>Ponte a prueba: sistema urogenital</h2>
+</div></section>
+
+</div>
+
+<!-- ============ 9. GLOSARIO ============
      Los términos están en js/temas/glosario.js: de ahí salen la lista,
      las flashcards y el test. -->
 <div class="panel" id="p-glosario" hidden>
