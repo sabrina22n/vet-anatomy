@@ -224,6 +224,7 @@ const G = [
   ["Histología", "Rama de la anatomía que estudia los tejidos."],
   ["Homeostasis", "Equilibrio del medio interno del organismo."],
   ["Ictericia", "Coloración amarillenta de piel y mucosas, a menudo por un trastorno hepático."],
+  ["Idiopático", "De causa desconocida: se dice de la enfermedad que aparece sin un origen que se pueda identificar; p. ej., algunas epilepsias en perros jóvenes o el síndrome vestibular en perros mayores (idio = propio, -pático = enfermedad)."],
   ["Letargo", "Estado de somnolencia y decaimiento: el animal está apático, se mueve poco y responde lentamente a los estímulos."],
   ["Leucocitosis", "Aumento de glóbulos blancos en sangre; sugiere inflamación, infección, estrés o excitación."],
   ["Leucopenia", "Disminución de glóbulos blancos; dificulta la respuesta inflamatoria tras una cirugía."],
