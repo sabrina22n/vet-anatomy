@@ -69,6 +69,7 @@ th { font-family: Manrope; font-weight: 700; }
   .stack thead { display: none; }
   .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
   .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; text-align: start; }
+  table.stack td:first-child { width: auto; }
   .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; white-space: normal; font-weight: 600; color: var(--mute); }
   .stack td:empty { display: none; }
 }

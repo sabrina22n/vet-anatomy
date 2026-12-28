@@ -14,6 +14,8 @@ css/
   temas/<tema>.css         solo lo propio de cada tema (colores y su lámina)
 js/
   core.js                  espacio de nombres Anatomia: utilidades (shuffle, norm) y preguntas
+  lamina.js                láminas con Explorar / ¿Dónde está? / ¿Qué es? (Anatomia.lamina)
+  juegos.js                ordenar y clasificar (Anatomia.ordena, Anatomia.clasifica)
   temas/<tema>.js          lámina interactiva del tema + sus preguntas de test
   quiz.js                  motor del test, igual para todos los temas
   repaso.js                Modo repaso: tapa los <b> dentro de .cz
@@ -31,6 +33,8 @@ js/
 | Regla mnemotécnica                    | `<div class="hook" style="--c:…"><h3>…</h3><p>…</p></div>`  |
 | Que entre en el Modo repaso           | clase `cz` en la sección; se tapan sus `<b>`               |
 | Tabla que se apila en el móvil        | `<table class="stack">`                                     |
+| Lámina con 3 modos                    | `<div class="uglam" id="…">` + `Anatomia.lamina(id, …)`    |
+| Juego de clasificar                   | `<div class="clasif" id="…">` + `Anatomia.clasifica(id, …)`|
 | Test                                  | `<div class="wrap quiz" data-quiz="tema"><h2>…</h2></div>` |
 
 ## Añadir un tema nuevo
@@ -43,7 +47,7 @@ js/
    enlazado en el `<head>` antes de `quiz.js`.
 
 Las pestañas, el paginador, el test y el Modo repaso funcionan solos con eso.
-(El menú es una rejilla de 9 columnas en `css/layout.css`: súbela si añades otro tema.)
+(El menú es una rejilla de 10 columnas en `css/layout.css`: súbela si añades otro tema.)
 
 ## Glosario
 
@@ -55,5 +59,5 @@ las flashcards y un test de 20 preguntas al azar. Para añadir un término, aña
 ## Tamaños de pantalla
 
 - Móvil (< 700 px): el menú es una tira que se desliza.
-- Tablet (700–1099 px): las 9 pestañas siempre visibles; en iPad vertical la ficha y la lista quedan lado a lado bajo la lámina.
-- Escritorio (≥ 1500 px): pestañas con el nombre completo.
+- Tablet (700–1099 px): las 10 pestañas siempre visibles; en iPad vertical la ficha y la lista quedan lado a lado bajo la lámina.
+- Escritorio muy ancho (≥ 1900 px): pestañas con el nombre completo.

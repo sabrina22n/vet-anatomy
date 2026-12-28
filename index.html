@@ -22,10 +22,13 @@
 <link rel="stylesheet" href="css/temas/respiratorio.css">
 <link rel="stylesheet" href="css/temas/digestivo.css">
 <link rel="stylesheet" href="css/temas/urogenital.css">
+<link rel="stylesheet" href="css/temas/nervioso.css">
 <link rel="stylesheet" href="css/temas/glosario.css">
 
 <!-- Scripts (defer = se ejecutan en este orden cuando el HTML ya está cargado) -->
 <script defer src="js/core.js"></script>
+<script defer src="js/lamina.js"></script>
+<script defer src="js/juegos.js"></script>
 <script defer src="js/temas/regiones.js"></script>
 <script defer src="js/temas/esqueleto.js"></script>
 <script defer src="js/temas/cardiovascular.js"></script>
@@ -34,6 +37,7 @@
 <script defer src="js/temas/respiratorio.js"></script>
 <script defer src="js/temas/digestivo.js"></script>
 <script defer src="js/temas/urogenital.js"></script>
+<script defer src="js/temas/nervioso.js"></script>
 <script defer src="js/temas/glosario.js"></script>
 <script defer src="js/quiz.js"></script>
 <script defer src="js/repaso.js"></script>
@@ -63,6 +67,7 @@
 <symbol id="t-respiratorio" viewBox="0 0 24 24"><path d="M12 3v8M12 9l-2.5 2.5M12 9l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 8.8C6 8.6 3.5 13.5 3.5 17.4c0 2 1.4 3 3.4 2.6 2.4-.5 3.6-2 3.6-4V10zM14 8.8c4-.2 6.5 4.7 6.5 8.6 0 2-1.4 3-3.4 2.6-2.4-.5-3.6-2-3.6-4V10z" fill="currentColor"/></symbol>
 <symbol id="t-digestivo" viewBox="0 0 24 24"><path d="M9 2.5v4c0 2.2-3.8 3.4-3.8 8.2a5.8 5.8 0 0 0 10.3 3.7c1.6-1.7 2.3-4.2 1-5.4-1.4-1.3-3.2-.3-4.1.7-1 1-2.4.3-2.4-1.3V2.5M16.6 13.5c1.5-.6 2.7.2 3.4 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="t-urogenital" viewBox="0 0 24 24"><path d="M12 2.5C4.5 2.5 4.5 16 12 16c4.4 0 5.6-4 2.8-5.6-1.3-.8-1.3-2 0-2.8C17.6 6.4 16.4 2.5 12 2.5z" fill="currentColor"/><path d="M12.5 16.5c0 2.5 1.2 3.4 3.5 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 16.6c2.6 0 3.6 1.3 3.6 3s-1 3-3.6 3-3.6-1.3-3.6-3 1-3 3.6-3z" fill="currentColor"/></symbol>
+<symbol id="t-nervioso" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8.5L4 3.5M8.5 8.5L2.5 9.5M8.5 8.5L6 15M8.5 8.5L13 3M8.5 8.5C13 12 13 15 17 17.5M17 17.5L21.5 16M17 17.5L16.5 21.5M17 17.5L21 20.5"/></g><circle cx="8.5" cy="8.5" r="3.8" fill="currentColor"/></symbol>
 <symbol id="t-glosario" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="currentColor"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 11.5h5" stroke="var(--deep)" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 <ol class="tabs__list">
@@ -74,7 +79,8 @@
 <li><a class="tab" href="#respiratorio" style="--tc:#5fd0f0"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-respiratorio"/></svg><span class="tab__num">6</span></span><span class="tab__long">Sistema respiratorio</span><span class="tab__short">Respiratorio</span><span class="tab__tiny">Respira</span></a></li>
 <li><a class="tab" href="#digestivo" style="--tc:#68d391"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-digestivo"/></svg><span class="tab__num">7</span></span><span class="tab__long">Sistema digestivo</span><span class="tab__short">Digestivo</span></a></li>
 <li><a class="tab" href="#urogenital" style="--tc:#4fd1c5"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-urogenital"/></svg><span class="tab__num">8</span></span><span class="tab__long">Sistema urogenital</span><span class="tab__short">Urogenital</span><span class="tab__tiny">Urogen.</span></a></li>
-<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">9</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
+<li><a class="tab" href="#nervioso" style="--tc:#fcd34d"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-nervioso"/></svg><span class="tab__num">9</span></span><span class="tab__long">Sistema nervioso</span><span class="tab__short">Nervioso</span></a></li>
+<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">10</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
 </ol>
 </nav>
 
@@ -1503,7 +1509,7 @@
 <button type="button" data-p="hembra" aria-pressed="false">Hembra: ovario → vulva</button>
 </div></div>
 <ol class="ugseq" id="ugseq"></ol>
-<div class="chips" id="ugpool"></div>
+<div class="chips ugpool" id="ugpool"></div>
 <p class="ugstat" id="ugostat" aria-live="polite"></p>
 </div></section>
 
@@ -1829,7 +1835,282 @@
 
 </div>
 
-<!-- ============ 9. GLOSARIO ============
+<!-- ============ 9. SISTEMA NERVIOSO ============
+     Láminas, ordenar, clasificar y test: js/temas/nervioso.js -->
+<div class="panel" id="p-nervioso" hidden>
+
+<section class="band band--dark nvlt cz"><div class="wrap">
+<h2>Sistema nervioso: percibir, decidir y reaccionar</h2>
+<p class="sub">Para <b>sobrevivir</b>, todo organismo debe reaccionar apropiadamente a los <b>cambios de su entorno</b>. De regular esas reacciones se encarga el sistema nervioso. Es un <b>todo integrado</b>, pero para estudiarlo se divide en dos.</p>
+<div class="nvdos">
+<div style="--c:var(--snc)"><h3>Central (SNC)</h3><p class="do"><b>Decide</b></p>
+<div class="parts">
+<div class="part" style="--c:var(--enc)"><h3>Encéfalo</h3><p class="ex">La <b>oficina central</b>, dentro del cráneo.</p></div>
+<div class="part" style="--c:var(--med)"><h3>Médula espinal</h3><p class="ex">El <b>cable principal</b>, dentro de la columna.</p></div>
+</div></div>
+<div style="--c:var(--snp)"><h3>Periférico (SNP)</h3><p class="do"><b>Lleva y trae mensajes</b>, con sus <b>ganglios</b> asociados</p>
+<div class="parts">
+<div class="part" style="--c:var(--ncr)"><h3>Nervios craneales</h3><p class="ex"><b>Cabeza</b> y sentidos.</p></div>
+<div class="part" style="--c:var(--nes)"><h3>Nervios espinales</h3><p class="ex"><b>Tronco</b> y patas.</p></div>
+<div class="part" style="--c:var(--sna)"><h3>Sistema autónomo</h3><p class="ex"><b>Órganos</b>, en automático.</p></div>
+</div></div>
+</div>
+<p class="hint">Los colores son los de tus subrayados: central en rojo, periférico en marrón, y cada parte del encéfalo y cada meninge con el suyo.</p>
+</div></section>
+
+<section class="band" id="nv-sistema"><div class="wrap">
+<h2>El sistema completo: una oficina, un cable y muchos nervios</h2>
+<p class="lead">Toca cada parte o su número. Cuando lo tengas, pasa a <b>¿Dónde está?</b> o a <b>¿Qué es?</b>: lo que falles vuelve a salir al final.</p>
+<div class="uglam" id="nv-l-sis">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 620 385" role="group" aria-label="Perro de perfil, mirando a la izquierda, con el encéfalo, la médula espinal, los nervios craneales y espinales, los plexos y el sistema autónomo. Cada parte se puede pulsar.">
+<g class="nvdog">
+<path d="M506 150 Q556 160 574 222" fill="none" stroke-width="13"/>
+<path d="M286 230 L292 352 M452 226 L444 280 L450 352" fill="none" stroke-width="24" stroke-opacity=".6"/>
+<path d="M252 220 L252 356 M480 206 Q498 254 476 298 L474 356" fill="none" stroke-width="34"/>
+<path d="M32 130 Q30 108 62 104 L106 90 Q118 50 158 48 Q198 50 214 86 Q238 124 286 126 L446 124 Q500 122 510 172 Q512 214 488 238 Q440 220 400 230 Q330 268 268 254 Q222 240 210 198 Q198 160 166 150 Q146 148 118 152 Q60 162 40 150 Q32 144 32 130 Z"/>
+</g>
+<path d="M176 62 Q206 74 200 132 Q188 142 178 124 Z" fill="var(--dogl)" fill-opacity=".45"/>
+<circle cx="104" cy="106" r="4" fill="var(--ink)"/><ellipse cx="35" cy="122" rx="7" ry="8" fill="var(--ink)"/>
+<text class="note" x="8" y="20">← craneal</text>
+<text class="note" x="612" y="20" text-anchor="end">caudal →</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info nvlt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+<h3 style="margin-top:30px">¿Central o periférico?</h3>
+<div class="clasif" id="nv-c-sn"></div>
+<div class="hook" style="--c:var(--snc);margin-top:16px"><h3>Si es un nervio, es periférico</h3><p>Central es solo lo que va <strong>dentro de hueso</strong>: encéfalo (cráneo) y médula (columna). Todo lo que sale de ahí es periférico, aunque nazca en el encéfalo.</p></div>
+</div></section>
+
+<section class="band band--soft" id="nv-encefalo"><div class="wrap">
+<h2>El encéfalo: TE · DI · ME · ROM</h2>
+<p class="lead">De delante atrás: <b>TE</b>lencéfalo, <b>DI</b>encéfalo, <b>ME</b>sencéfalo y <b>ROM</b>bencéfalo. Cada parte tiene una función.</p>
+<div class="uglam" id="nv-l-enc">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 580 362" role="group" aria-label="Encéfalo visto en corte, con el hocico a la izquierda: telencéfalo, diencéfalo, hipotálamo, mesencéfalo, puente, cerebelo, bulbo espinal y médula espinal. Cada parte se puede pulsar." style="background:var(--bg)">
+<text class="note" x="10" y="352">← rostral</text>
+<text class="note" x="570" y="20" text-anchor="end">caudal →</text>
+<g class="ugdyn"></g>
+<g class="nvsur"><path d="M92 158 Q112 138 104 116 M128 206 Q150 178 136 150 Q130 130 150 112 M232 76 Q222 102 240 122 Q250 140 236 152 M286 68 Q276 96 298 112 Q314 130 300 148 M344 92 Q330 116 350 134 Q362 150 352 170"/><path d="M460 236 V200 M428 150 Q436 176 424 208 M490 148 Q482 174 496 208 M448 134 Q445 146 448 154 M474 133 Q475 146 472 154"/></g>
+</svg>
+</div>
+<div class="side"><div class="info nvlt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+
+<h3 style="margin-top:28px">Tres bloques, de delante atrás</h3>
+<div class="nvenc cz">
+<div><h4>Prosencéfalo<small>el de delante</small></h4><div class="in">
+<div style="--c:var(--tel)"><strong>Telencéfalo</strong><b>Aprende, percibe y decide</b></div>
+<div style="--c:var(--die)"><strong>Diencéfalo</strong>Con el hipotálamo: el <b>termostato</b></div></div></div>
+<div><h4>Mesencéfalo<small>cerebro medio</small></h4><div class="in">
+<div style="--c:var(--mes)"><strong>Mesencéfalo</strong><b>Reflejos</b> de vista y oído</div></div></div>
+<div><h4>Rombencéfalo<small>encéfalo posterior</small></h4><div class="in">
+<div style="--c:var(--pue)"><strong>Puente</strong><b>Conecta</b></div>
+<div style="--c:var(--bul)"><strong>Bulbo espinal</strong><b>Respira</b></div>
+<div style="--c:var(--cer)"><strong>Cerebelo</strong><b>Equilibrio</b></div></div></div>
+</div>
+<p class="mute" style="font-size:14px">En la figura de tus apuntes, el rombencéfalo se divide en <strong>metencéfalo</strong> (puente y cerebelo) y <strong>mielencéfalo</strong> (bulbo espinal).</p>
+
+<div class="comp nvcards nvcinco cz">
+<div class="cc" style="--c:var(--tel)"><h4>Telencéfalo</h4><p class="vb">Decide</p><p>Un par de <b>hemisferios</b> y la <b>lámina terminal gris</b>. Los hemisferios adultos son <b>semiovoides</b> y forman la <b>mayor parte</b> del cerebro.</p></div>
+<div class="cc" style="--c:var(--die)"><h4>Diencéfalo</h4><p class="vb">Regula</p><p>La parte más <b>rostral</b> del tronco del encéfalo. Solo se ve por fuera su parte más <b>ventral</b>, el <b>hipotálamo</b>: regula <b>temperatura, hambre y sed</b>.</p></div>
+<div class="cc" style="--c:var(--mes)"><h4>Mesencéfalo</h4><p class="vb">Reacciona</p><p>O <b>cerebro medio</b>. Porción <b>corta</b> que se ve en la superficie <b>ventral</b>. Participa en los reflejos de la <b>vista</b> y el <b>oído</b>.</p></div>
+<div class="cc" style="--c:var(--bul)"><h4>Bulbo espinal y puente</h4><p class="vb">Mantienen la vida</p><p><b>Preceden</b> a la médula espinal: conectan con ella y controlan <b>funciones básicas</b>, como <b>respirar</b>.</p></div>
+<div class="cc" style="--c:var(--cer)"><h4>Cerebelo</h4><p class="vb">Equilibra</p><p>Masa <b>globosa</b> llena de <b>hendiduras</b>, sobre el puente y el bulbo. Controla el <b>equilibrio</b> y coordina la <b>postura</b> y la <b>locomoción</b>.</p></div>
+</div>
+</div></section>
+
+<section class="band cz" id="nv-medula"><div class="wrap">
+<h2>La médula espinal: un cable con dos bultos y una punta</h2>
+<p>Estructura <b>elongada</b> y más o menos <b>cilíndrica</b> que recorre la <b>columna vertebral</b>. De delante atrás te encuentras:</p>
+<div class="flow">
+<span style="--c:var(--bul)">Bulbo espinal</span><i>→</i>
+<span style="--c:var(--eng)">1.er engrosamiento: nervios de las patas <b>anteriores</b></span><i>→</i>
+<span style="--c:var(--eng)">2.º engrosamiento: nervios de las patas <b>posteriores</b></span><i>→</i>
+<span style="--c:var(--cau)"><b>Estrechamiento caudal</b> final</span>
+</div>
+<div class="hook" style="--c:var(--eng);margin-top:16px"><h3>Dos bultos, dos pares de patas</h3><p>El cable <b>engorda</b> donde tiene que sacar más nervios. El primer engrosamiento da el <b style="color:var(--ple)">plexo braquial</b> y el segundo, el <b style="color:var(--ple)">plexo lumbosacro</b>.</p></div>
+</div></section>
+
+<section class="band band--soft" id="nv-meninges"><div class="wrap">
+<h2>Las meninges: D · A · P, de fuera adentro</h2>
+<p class="lead">Tres membranas continuas que envuelven y protegen el encéfalo y la médula espinal: <b>D</b>uramadre, <b>A</b>racnoides y <b>P</b>iamadre.</p>
+<div class="uglam" id="nv-l-men">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 520 352" role="group" aria-label="Corte de las capas que protegen el encéfalo: hueso, duramadre, aracnoides, espacio subaracnoideo con líquido, piamadre y encéfalo. Cada capa se puede pulsar." style="background:var(--bg)">
+<text class="note" x="30" y="15">fuera ↑</text>
+<text class="note" x="30" y="348">dentro ↓</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info nvlt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+
+<div class="comp nvcards cz">
+<div class="cc" style="--c:var(--dur)"><h4>1. Duramadre</h4><p class="vb">Resiste</p><p>La más <b>externa</b>. <b>Gruesa</b> y resistente: es <strong>dura</strong>.</p></div>
+<div class="cc" style="--c:var(--ara)"><h4>2. Aracnoides</h4><p class="vb">Teje</p><p>La del <b>medio</b>, como una <b>telaraña</b>. Debajo queda el espacio <b>subaracnoideo</b>.</p></div>
+<div class="cc" style="--c:var(--lcr)"><h4>Líquido cefalorraquídeo</h4><p class="vb">Amortigua y limpia</p><p>Fluido <b>transparente e incoloro</b>. Rodea el encéfalo y la médula y llena las <b>cavidades internas</b> del SNC. Es un <b>colchón</b> biológico y un sistema de <b>limpieza</b>.</p></div>
+<div class="cc" style="--c:var(--pia)"><h4>3. Piamadre</h4><p class="vb">Se pega</p><p><b>Finísima</b>, <b>unida</b> a la superficie del encéfalo y la médula: <strong>pía</strong>, pegada.</p></div>
+</div>
+<p class="cz" style="margin-bottom:0">Las meninges son de tejido <b>conectivo</b>. Hacen de <b>barrera protectora</b>, sostienen estructuras, contienen el <b>líquido cefalorraquídeo</b> y albergan <b>vasos sanguíneos</b>.</p>
+</div></section>
+
+<section class="band" id="nv-ordena"><div class="wrap">
+<h2>Ponlo en orden</h2>
+<p class="lead">Toca las piezas en orden. Si te equivocas, la ficha tiembla y sigues intentándolo.</p>
+<div class="tools"><div class="seg" id="nvoseg" role="group" aria-label="Qué ordenar">
+<button type="button" data-p="meninges" aria-pressed="true">Meninges: de fuera adentro</button>
+<button type="button" data-p="encefalo" aria-pressed="false">Encéfalo: de delante atrás</button>
+</div></div>
+<ol class="ugseq" id="nvseq"></ol>
+<div class="chips ugpool" id="nvpool"></div>
+<p class="ugstat" id="nvostat" aria-live="polite"></p>
+</div></section>
+
+<section class="band band--soft" id="nv-periferico"><div class="wrap">
+<h2>Sistema nervioso periférico: cabeza, cuerpo y vísceras</h2>
+<div class="comp nvcards cz">
+<div class="cc" style="--c:var(--ncr)"><h4>Nervios craneales</h4><p class="vb">12 pares · la cabeza</p><p>Son <b>doce pares</b>, relacionados con:</p><ul><li>los <b>sentidos</b></li><li>los músculos <b>internos del cráneo</b></li><li>los músculos <b>externos</b> de la cara y la cabeza</li></ul></div>
+<div class="cc" style="--c:var(--nes)"><h4>Nervios espinales</h4><p class="vb">El tronco y las patas</p><p>Ramas <b>dorsales</b> y <b>ventrales</b> que salen de cada porción medular a través de la columna, y dos redes:</p><ul><li><b>Plexo braquial</b>: casi todo el miembro <b>anterior</b></li><li><b>Plexo lumbosacro</b>: nervios del miembro <b>posterior</b></li></ul></div>
+<div class="cc" style="--c:var(--sna)"><h4>Sistema autónomo (SNA)</h4><p class="vb">Los órganos internos</p><p>Regula las actividades <b>viscerales</b>, en automático. Tiene dos partes: <b>simpático</b> y <b>parasimpático</b>.</p></div>
+</div>
+<h3 style="margin-top:30px">El autónomo: un acelerador y un freno</h3>
+<div class="nvsna cz">
+<div style="--c:var(--sim)"><h4>Simpático</h4><p class="ped">El acelerador</p><ul><li><b>Alerta</b></li><li><b>Lucha</b></li><li><b>Huida</b></li></ul></div>
+<div style="--c:var(--par)"><h4>Parasimpático</h4><p class="ped">El freno</p><ul><li><b>Descanso</b></li><li><b>Digestión</b></li><li><b>Recuperación</b></li></ul></div>
+</div>
+<div class="clasif" id="nv-c-sna"></div>
+<div class="grid2" style="margin-top:16px">
+<div class="hook" style="--c:var(--sim)"><h3>Simpático: Susto</h3><p>Los dos empiezan por <strong>S</strong>. Un susto acelera al animal: se pone alerta y lucha o huye.</p></div>
+<div class="hook" style="--c:var(--par)"><h3>Parasimpático: Para</h3><p>Lleva la palabra <strong>para</strong> dentro: el cuerpo se detiene, descansa y digiere.</p></div>
+</div>
+</div></section>
+
+<section class="band cz" id="nv-patologias"><div class="wrap">
+<h2>Patologías neurológicas más comunes</h2>
+<div class="scroll">
+<table class="stack pat">
+<thead><tr><th>Patología</th><th>Qué falla</th><th>Signo estrella</th><th>Quién</th></tr></thead>
+<tbody>
+<tr><td style="color:var(--ivd)">Disco intervertebral</td><td>El disco comprime la <b>médula espinal</b></td><td><b>Dolor vertebral</b> y parálisis</td><td>Perros <b>condrodistróficos</b></td></tr>
+<tr><td style="color:var(--epi)">Epilepsia</td><td>Actividad <b>eléctrica</b> anormal del cerebro</td><td><b>Convulsiones</b> recurrentes</td><td>Idiopática: <b>jóvenes</b> o de mediana edad</td></tr>
+<tr><td style="color:var(--ves)">Síndrome vestibular</td><td>El sistema del <b>equilibrio</b></td><td><b>Cabeza inclinada</b> y nistagmo</td><td>Perros y gatos; idiopático en <b>perros mayores</b></td></tr>
+<tr><td style="color:var(--cog)">Disfunción cognitiva</td><td><b>Envejecimiento</b> del sistema nervioso</td><td><b>Desorientación</b></td><td><b>Geriátricos</b>, sobre todo perros</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<section class="band band--soft cz" id="nv-pat-detalle"><div class="wrap">
+<h2>Una por una</h2>
+
+<article class="nvpat" style="--c:var(--ivd)"><h3>Enfermedad del disco intervertebral</h3>
+<p class="cl">El disco se sale y aprieta el cable.</p>
+<div class="dosc">
+<svg viewBox="0 0 460 226" role="img" aria-label="Columna de perfil: un disco sano entre dos vértebras y un disco herniado que sube y comprime la médula espinal">
+<path d="M20 74 H278 Q300 74 312 62 Q324 74 346 74 H440 V100 H346 Q326 100 312 80 Q298 100 278 100 H20 Z" fill="var(--med)" fill-opacity=".6" stroke="var(--med)" stroke-width="2"/>
+<g fill="var(--bone)" stroke="var(--bline)" stroke-width="1.5"><rect x="22" y="108" width="122" height="62" rx="10"/><rect x="168" y="108" width="128" height="62" rx="10"/><rect x="328" y="108" width="112" height="62" rx="10"/><path d="M48 66 L66 26 H104 L112 66 Z M196 66 L214 26 H252 L260 66 Z M352 58 L366 26 H404 L412 66 Z"/></g>
+<rect x="147" y="110" width="18" height="58" rx="7" fill="var(--ivd)" fill-opacity=".55" stroke="var(--ivd)" stroke-width="2"/>
+<path d="M302 166 V114 Q292 92 312 84 Q332 92 322 114 V166 Q312 172 302 166 Z" fill="var(--art)" fill-opacity=".7" stroke="var(--art)" stroke-width="2"/>
+<text x="30" y="92">Médula espinal</text>
+<text x="156" y="194" text-anchor="middle">Disco sano</text>
+<text x="312" y="194" text-anchor="middle">Disco herniado:</text><text x="312" y="212" text-anchor="middle">comprime la médula</text>
+</svg>
+<dl>
+<dt>Qué es</dt><dd><b>Degeneración</b> o <b>herniación</b> de los discos situados entre las vértebras. Se desplazan, <b>comprimen la médula</b> y alteran los <b>impulsos nerviosos</b>.</dd>
+<dt>Signos</dt><dd><b>Dolor vertebral</b>, <b>ataxia</b> (descoordinación), <b>debilidad o parálisis</b> y pérdida de <b>propiocepción</b>.</dd>
+<dt>Gravedad</dt><dd>Según el <b>grado de compresión</b> y la <b>localización</b>: de molestias leves a no poder moverse.</dd>
+<dt>Razas</dt><dd><b>Condrodistróficas</b>: <b>teckel</b>, <b>bulldog francés</b>, <b>beagle</b> y <b>cocker spaniel</b>. Aparece a edades más <b>tempranas</b>: hay que detectarla pronto.</dd>
+</dl>
+</div>
+<div class="nvtip">
+<div><h4>Condro = cartílago</h4><p>Condrodistrófica: con una <b>alteración en el desarrollo del cartílago</b>.</p></div>
+<div><h4>Propiocepción</h4><p>Saber dónde está cada parte del cuerpo <b>sin mirarla</b>.</p></div>
+</div>
+</article>
+
+<article class="nvpat" style="--c:var(--epi)"><h3>Epilepsia</h3>
+<p class="cl">Una tormenta eléctrica en el cerebro que se repite.</p>
+<dl>
+<dt>Qué es</dt><dd>Trastorno especialmente común en <b>perros</b>, con crisis convulsivas <b>recurrentes</b> por una <b>actividad eléctrica anormal</b> en el cerebro.</dd>
+<dt>En la crisis</dt><dd><b>Convulsiones</b>, pérdida de <b>conciencia</b>, <b>salivación</b> excesiva y movimientos <b>tónico-clónicos</b>. La intensidad y la duración varían.</dd>
+</dl>
+<div class="nvtip">
+<div><h4>Idiopática: la más frecuente</h4><p><b>Sin causa estructural</b> detectable. Suele tener un componente <b>genético</b>. Animales <b>jóvenes</b> o de mediana edad.</p></div>
+<div style="--c:var(--art)"><h4>Secundaria: por otra enfermedad</h4><p><b>Tumores</b>, procesos <b>inflamatorios</b> o <b>traumatismos</b>. Hay que <b>identificar y tratar la causa</b>.</p></div>
+</div>
+</article>
+
+<article class="nvpat" style="--c:var(--ves)"><h3>Síndrome vestibular</h3>
+<p class="cl">Como bajarse de un tiovivo: todo da vueltas.</p>
+<dl>
+<dt>Qué es</dt><dd>Alteración muy frecuente en <b>perros y gatos</b>. Afecta al sistema vestibular, que mantiene el <b>equilibrio</b> y la <b>orientación espacial</b>. Se pierde el <b>control postural</b>.</dd>
+<dt>Signos</dt><dd><b>Inclinación de la cabeza</b>, <b>nistagmo</b> (movimientos involuntarios de los ojos), <b>ataxia</b> vestibular, pérdida de equilibrio y <b>vómitos</b> por mareo. Aparecen de forma <b>aguda</b> y muy llamativa.</dd>
+</dl>
+<div class="nvtip">
+<div style="--c:var(--snp)"><h4>Periférico</h4><p>Lesión en el <b>oído interno</b>.</p></div>
+<div style="--c:var(--snc)"><h4>Central</h4><p>Lesión en el <b>tronco encefálico</b>.</p></div>
+<div><h4>Idiopático geriátrico</h4><p>Perros <b>mayores</b>, <b>sin causa</b> concreta. Muchas veces evoluciona de forma <b>favorable</b>.</p></div>
+</div>
+</article>
+
+<article class="nvpat" style="--c:var(--cog)"><h3>Síndrome de disfunción cognitiva</h3>
+<p class="cl">El alzhéimer del perro mayor.</p>
+<dl>
+<dt>Qué es</dt><dd>Trastorno <b>neurodegenerativo</b> de animales <b>geriátricos</b>, sobre todo <b>perros</b>. Las funciones cognitivas se deterioran de forma <b>progresiva</b> por el <b>envejecimiento</b> del sistema nervioso.</dd>
+<dt>Signos</dt><dd><b>Desorientación</b>, cambios en el <b>sueño</b> (más actividad nocturna), pérdida de <b>aprendizaje o hábitos</b> y cambios en la <b>interacción social</b>: más apáticos, menos receptivos o más irritables.</dd>
+<dt>Manejo</dt><dd><b>No tiene cura</b>. El <b>diagnóstico precoz</b> permite aplicar medidas de <b>manejo</b>, cambios en el <b>entorno</b> y tratamientos que <b>ralentizan</b> la evolución.</dd>
+</dl>
+</article>
+
+<h3 style="margin-top:30px">¿Qué patología es?</h3>
+<div class="clasif" id="nv-c-pat"></div>
+</div></section>
+
+<section class="band" id="nv-dishaa"><div class="wrap">
+<h2>El test DISHAA: seis preguntas para el dueño</h2>
+<p class="cz">Evalúa el <b>deterioro cognitivo</b> en <b>perros</b>. Con <b>preguntas al propietario</b> se analizan los cambios de comportamiento y se asigna una <b>puntuación</b>, que estima el <b>grado de afectación</b> y orienta el manejo clínico.</p>
+<ol class="nvdis cz">
+<li style="--c:var(--dD)"><span class="l">D</span><span class="w"><b>Desorientación</b></span><p>Se queda <b>atascado</b> con objetos y puertas, mira fijamente a la pared, no reconoce a familiares, <b>se pierde</b> en casa y reacciona menos a lo que ve u oye.</p></li>
+<li style="--c:var(--dI)"><span class="l">I</span><span class="w"><b>Interacción social</b></span><p>Más <b>irritable</b>, con miedo o agresividad hacia familiares u otros animales. Menos interés por las <b>caricias</b>.</p></li>
+<li style="--c:var(--dS)"><span class="l">S</span><span class="w"><b>Sueño-vigilia</b></span><p>Duerme menos, se despierta <b>de noche</b>, está inquieto, camina de un lado a otro y <b>ladra</b>.</p></li>
+<li style="--c:var(--dH)"><span class="l">H</span><span class="w"><b>Higiene</b><small>eliminación, aprendizaje y memoria</small></span><p>Hace sus necesidades <b>dentro de casa</b> sin avisar. Le cuesta <b>aprender</b>, responder a su nombre y prestar atención.</p></li>
+<li style="--c:var(--dA)"><span class="l">A</span><span class="w"><b>Actividad</b></span><p>Menos interés en <b>explorar o jugar</b>, o bien deambula <b>sin rumbo</b>. Conductas <b>repetitivas</b>: lamer, masticar, dar vueltas.</p></li>
+<li style="--c:var(--dX)"><span class="l">A</span><span class="w"><b>Ansiedad</b></span><p>Peor al <b>separarse</b> de sus dueños. Más miedo a lo que ve u oye y a los <b>lugares nuevos</b>.</p></li>
+</ol>
+<h3>¿Qué letra es?</h3>
+<div class="clasif" id="nv-c-dis"></div>
+</div></section>
+
+<section class="band band--soft"><div class="wrap quiz" data-quiz="nervioso">
+<h2>Ponte a prueba: sistema nervioso</h2>
+</div></section>
+
+</div>
+
+<!-- ============ 10. GLOSARIO ============
      Los términos están en js/temas/glosario.js: de ahí salen la lista,
      las flashcards y el test. -->
 <div class="panel" id="p-glosario" hidden>

@@ -10,9 +10,9 @@
 /* ---------- Menú de temas ----------
    Cada pestaña: icono con el color del tema (--tc) + número + nombre.
    Tres nombres posibles según el ancho:
-     .tab__long  (≥1500px)  "Sistema cardiovascular"
+     .tab__long  (≥1900px)  "Sistema cardiovascular"
      .tab__short (por defecto) "Cardiovascular"
-     .tab__tiny  (opcional, tablet estrecha) "Cardio"                 */
+     .tab__tiny  (opcional, tablet) "Cardio"                 */
 .tabs {
   position: sticky; top: 0; z-index: 5;
   background: var(--deep);
@@ -22,8 +22,8 @@
 .tabs__list {
   position: relative;
   list-style: none; margin: 0 auto; padding: 0;
-  max-width: 1100px;
-  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px;
+  max-width: 1240px;
+  display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px;
 }
 .tab {
   --tc: #9fb6cf;
@@ -64,17 +64,18 @@
   height: 3px; border-radius: 3px; background: var(--acc);
 }
 
-/* tablet estrecha (iPad vertical) */
-@media (max-width: 899px) {
+/* tablet (iPad vertical y horizontal): nombres cortos para que quepan las 10 */
+@media (max-width: 1299px) {
   .tab { font-size: 13.5px; }
+  .tabs__list { gap: 4px; }
   .tab:has(.tab__tiny) .tab__short { display: none; }
   .tab__tiny { display: inline; }
 }
 
 /* escritorio ancho: fila con icono al lado y nombre completo */
-@media (min-width: 1500px) {
+@media (min-width: 1900px) {
   :root { --tabs-h: 70px; }
-  .tabs__list { display: flex; }
+  .tabs__list { display: flex; max-width: none; }
   .tabs__list > li { flex: 1 1 auto; min-width: min-content; }
   .tab { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 54px; padding: 8px 14px; font-size: 15.5px; text-align: left; }
   .tab__short { display: none; }

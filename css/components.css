@@ -13,7 +13,9 @@
      7. Tabla de patologías (.pat)
      8. Test (.quiz)
      9. Modo repaso (.cz b)
-    10. Tablet y pantallas táctiles
+    10. Láminas con 3 modos (.uglam, js/lamina.js)
+    11. Juegos: ordenar (.ugseq) y clasificar (.clasif, js/juegos.js)
+    12. Tablet y pantallas táctiles
    ========================================================= */
 
 
@@ -127,7 +129,7 @@
 
 /* ---------- 7. Tabla de patologías ---------- */
 .pat td:first-child { font-family: Manrope; font-weight: 700; width: 14em; }
-@media (max-width: 1000px) {
+@media (min-width: 601px) and (max-width: 1000px) {
   .pat { font-size: 15px; }
   .pat td:first-child { width: auto; min-width: 8em; }
   .pat th, .pat td { padding: 10px 8px; }
@@ -157,7 +159,70 @@
 .panel.recall .cz b.peek { background: color-mix(in srgb, var(--acc) 20%, transparent); border-radius: 5px; }
 
 
-/* ---------- 10. Tablet y pantallas táctiles ---------- */
+/* ---------- 10. Láminas con 3 modos (js/lamina.js) ---------- */
+.uglam svg .body { fill: var(--dog); stroke: var(--dogl); stroke-width: 1.2; }
+.uglam svg .note { font: 500 12px Inter, sans-serif; fill: var(--mute); pointer-events: none; }
+.ugst { cursor: pointer; outline: none; }
+.ugst .m { fill: var(--c); fill-opacity: .6; stroke: var(--c); stroke-width: 1.6; transition: opacity .2s; }
+.ugst .m.t { fill: none; stroke-opacity: .9; stroke-linecap: round; stroke-linejoin: round; }
+.ugst .h { fill: transparent; stroke: transparent; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.ugst .h.t { fill: none; }
+.ugst:hover .m { fill-opacity: .85; stroke-opacity: 1; }
+.ugst.on .m { stroke: var(--acc); stroke-opacity: 1; }
+.ugst.on .m:not(.t) { fill: var(--acc); fill-opacity: .9; }
+.ugst.ok .m { stroke: var(--ok); stroke-opacity: 1; }
+.ugst.ok .m:not(.t) { fill: var(--ok); fill-opacity: .9; }
+.ugst.bad .m { stroke: var(--art); stroke-opacity: 1; }
+.ugst.bad .m:not(.t) { fill: var(--art); fill-opacity: .9; }
+.uglam svg.nocol .ugst:not(.on, .ok, .bad) .m { stroke: var(--mute); stroke-opacity: .6; }
+.uglam svg.nocol .ugst:not(.on, .ok, .bad) .m:not(.t) { fill: var(--dogl); fill-opacity: .4; }
+.uglam svg.nocol .ugnum:not(.on, .ok, .bad) circle.v { stroke: var(--mute); }
+.ugnum { cursor: pointer; outline: none; }
+.ugnum circle.v { fill: var(--bg); stroke: var(--c); stroke-width: 2.5; }
+.ugnum text { font: 700 12.5px Inter, sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.ugnum:hover circle.v { stroke-width: 4; }
+.ugnum:focus-visible circle.v { stroke: var(--acc); stroke-width: 4; }
+.ugnum.on circle.v { fill: var(--acc); stroke: var(--acc); }
+.ugnum.ok circle.v { fill: var(--ok); stroke: var(--ok); }
+.ugnum.bad circle.v { fill: var(--art); stroke: var(--art); }
+.ugnum.on text, .ugnum.ok text, .ugnum.bad text { fill: #fff; }
+.ugl { display: none; pointer-events: none; }
+.ugl.show { display: inline; }
+.ugl text { font: 600 13.5px Inter, sans-serif; fill: var(--ink); paint-order: stroke; stroke: var(--soft); stroke-width: 4px; stroke-linejoin: round; }
+.ugl line { stroke: var(--mute); stroke-width: 1.2; }
+.ugl.hot text { fill: var(--acc); }
+.ugl.hot line { stroke: var(--acc); stroke-width: 2; }
+.uglist .chips button { border-left: 5px solid var(--c); }
+.uglist .chips button .k { font-weight: 700; margin-right: 4px; }
+/* láminas más altas que anchas: la columna del dibujo, algo más estrecha */
+.uglam .sk.tall { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.uglam .sk.tall svg { max-height: 78vh; }
+@media (max-width: 900px) { .uglam .sk.tall { grid-template-columns: 1fr; } .uglam .sk.tall svg { max-height: none; max-width: 560px; margin: 0 auto; } }
+.ugtabs { margin-bottom: 14px; }
+
+/* ---------- 11. Juegos: ordenar y clasificar (js/juegos.js) ---------- */
+.ugseq { list-style: none; margin: 14px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; counter-reset: s; }
+.ugseq li { counter-increment: s; min-height: 48px; display: flex; align-items: center; gap: 8px; border: 2px dashed var(--line); border-radius: 10px; padding: 6px 10px; font-weight: 600; font-size: 15px; color: var(--mute); }
+.ugseq li::before { content: counter(s); display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--line); color: var(--ink); font: 700 12px Inter; }
+.ugseq li.f { border: 2px solid var(--c); border-left-width: 6px; background: color-mix(in srgb, var(--c) 10%, var(--bg)); color: var(--ink); }
+.ugseq li.f::before { background: var(--c); color: #fff; }
+.ugpool button { min-height: 44px; font-size: 15px; }
+.ugpool button.bad { border-color: var(--art); color: var(--art); animation: ugsh .35s; }
+@keyframes ugsh { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.ugstat { font-family: Manrope; font-weight: 700; margin: 8px 0; }
+.clasif { background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px 18px 18px; max-width: 760px; }
+.clasif__s { margin: 0; font-size: 14px; }
+.clasif__q { font: 700 21px/1.3 Manrope, sans-serif; margin: 4px 0 14px; }
+.clasif__o { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.clasif__o button { min-height: 52px; padding: 8px 12px; border: 2px solid var(--c); border-left-width: 7px; border-radius: 10px; background: color-mix(in srgb, var(--c) 10%, var(--bg)); color: var(--ink); font-weight: 600; font-size: 15px; text-align: left; }
+.clasif__o button:not(:disabled):hover { background: color-mix(in srgb, var(--c) 24%, var(--bg)); }
+.clasif__o button.ok { background: #2f855a; border-color: #2f855a; color: #fff; }
+.clasif__o button.bad { background: #b42318; border-color: #b42318; color: #fff; }
+.clasif__o button.off { opacity: .45; }
+.clasif__r p { margin: 12px 0 10px; }
+
+
+/* ---------- 12. Tablet y pantallas táctiles ---------- */
 /* Lámina a todo el ancho; debajo, ficha y lista lado a lado (iPad vertical) */
 @media (max-width: 900px) {
   .sk { grid-template-columns: 1fr; }

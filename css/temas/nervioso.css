@@ -1,0 +1,111 @@
+/* =========================================================
+   9. Sistema nervioso
+   Solo lo propio de este tema. Láminas (.uglam), juegos (.ugseq,
+   .clasif), tarjetas (.part, .cc) y .hook están en components.css.
+   ========================================================= */
+
+/* ---------- Colores: los mismos subrayados que en los apuntes ---------- */
+#p-nervioso {
+  /* central = rojo · periférico = marrón */
+  --snc: light-dark(#c53030, #fc8181);  --snp: light-dark(#85603a, #d6b48c);
+  --enc: light-dark(#c53030, #fc8181);  --med: light-dark(#c2503f, #fda493);
+  --eng: light-dark(#9f1239, #fb7185);  --cau: light-dark(#7c2d12, #fdba74);
+  --ncr: light-dark(#a16207, #fcd34d);  --nes: light-dark(#78552f, #d6b48c);
+  --ple: light-dark(#c026d3, #f0abfc);  --sna: light-dark(#0f766e, #5eead4);
+  /* encéfalo: amarillo, naranja, rosa y morados */
+  --tel: light-dark(#8f6d00, #fde047);  --telf: light-dark(#eab308, #fde047);  --die: light-dark(#c2620c, #fdba74);
+  --hip: light-dark(#9a3412, #fb923c);  --mes: light-dark(#db2777, #f9a8d4);
+  --pue: light-dark(#a21caf, #e879f9);  --bul: light-dark(#7e22ce, #c084fc);
+  --cer: light-dark(#6554c8, #c4b5fd);
+  /* meninges: verde, lila y azul; el líquido en fucsia */
+  --hue: light-dark(#57534e, #e7e5e4);  --dur: light-dark(#0f766e, #5eead4);
+  --ara: light-dark(#7050cc, #c4b5fd);  --lcr: light-dark(#c026d3, #f0abfc);
+  --pia: light-dark(#0369a1, #7dd3fc);
+  /* autónomo: rojo acelera, verde frena */
+  --sim: light-dark(#c53a2b, #fca091);  --par: light-dark(#3f7d20, #86efac);
+  /* patologías */
+  --ivd: light-dark(#1d4ed8, #93c5fd);  --epi: light-dark(#a16207, #fde047);
+  --ves: light-dark(#0f766e, #5eead4);  --cog: light-dark(#6d28d9, #c4b5fd);
+  /* DISHAA, como la figura */
+  --dD: light-dark(#2470b3, #7db8ee);   --dI: light-dark(#1f7f92, #6fcbdc);
+  --dS: light-dark(#23755f, #6cc9ae);   --dH: light-dark(#43803a, #93d48a);
+  --dA: light-dark(#946c0c, #ecc662);   --dX: light-dark(#b45a1e, #f2a26c);
+}
+/* sobre fondo oscuro (banda de entrada, ficha .info): siempre la versión clara */
+#p-nervioso .nvlt {
+  --snc:#fc8181; --snp:#d6b48c; --enc:#fc8181; --med:#fda493; --eng:#fb7185; --cau:#fdba74;
+  --ncr:#fcd34d; --nes:#d6b48c; --ple:#f0abfc; --sna:#5eead4;
+  --tel:#fde047; --die:#fdba74; --hip:#fb923c; --mes:#f9a8d4; --pue:#e879f9; --bul:#c084fc; --cer:#c4b5fd;
+  --hue:#e7e5e4; --dur:#5eead4; --ara:#c4b5fd; --lcr:#f0abfc; --pia:#7dd3fc;
+}
+
+/* ---------- Banda de entrada: central y periférico ---------- */
+.nvdos { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px; margin-top: 18px; }
+@media (max-width: 899px) { .nvdos { grid-template-columns: 1fr; } }
+.nvdos > div { border: 2px solid var(--c); border-radius: 18px; padding: 14px 16px 16px; background: color-mix(in srgb, var(--c) 9%, #0a2440); }
+.nvdos > div > h3 { margin: 0; font-size: 22px; color: var(--c); }
+.nvdos .do { margin: 0; color: #e6edf3; }
+.nvdos .parts { margin: 12px 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.nvdos .part { grid-template-columns: 1fr; }
+.nvdos .part .ex { grid-column: 1; }
+
+/* ---------- Láminas ---------- */
+.nvdog { fill: var(--dog); stroke: var(--dog); stroke-linecap: round; stroke-linejoin: round; }
+.nvsur { fill: none; stroke: var(--ink); stroke-opacity: .28; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+/* al marcar una parte, las demás se atenúan para que destaque */
+#p-nervioso .uglam svg:has(.ugst.on) .ugst:not(.on) { opacity: .5; }
+
+/* ---------- Tarjetas de estructura ---------- */
+.nvcards { margin-top: 20px; }
+.nvcinco { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.band:not(.band--soft) .nvcards .cc { background: color-mix(in srgb, var(--c) 7%, var(--bg)); }
+.nvcards .cc p { margin: 0; font-size: 15px; }
+.nvcards .cc p.vb { margin: 2px 0 6px; font-size: 14px; }
+.nvcards .cc h4 { color: var(--c); }
+.nvcards .cc ul { margin-top: 6px; }
+
+/* encéfalo: tres bloques de delante atrás */
+.nvenc { display: grid; grid-template-columns: 2.2fr 1fr 2.2fr; gap: 12px; margin-top: 12px; }
+@media (max-width: 899px) { .nvenc { grid-template-columns: 1fr; } }
+.nvenc > div { border-radius: 14px; background: var(--bg); padding: 12px 14px; }
+.nvenc h4 { margin: 0 0 8px; font: 800 16px Manrope, sans-serif; }
+.nvenc h4 small { display: block; font: 500 13px Inter, sans-serif; color: var(--mute); }
+.nvenc .in { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 8px; }
+.nvenc .in div { border-top: 5px solid var(--c); border-radius: 10px; background: color-mix(in srgb, var(--c) 13%, var(--bg)); padding: 8px 10px; font-size: 14.5px; }
+.nvenc .in strong { display: block; font-family: Manrope, sans-serif; color: var(--c); }
+
+/* ---------- Autónomo: acelerador y freno ---------- */
+.nvsna { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 20px; }
+@media (max-width: 640px) { .nvsna { grid-template-columns: 1fr; } }
+.nvsna > div { border-radius: 16px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 10%, var(--bg)); padding: 14px 18px; }
+.nvsna h4 { margin: 0; font: 800 20px Manrope, sans-serif; color: var(--c); }
+.nvsna .ped { margin: 0 0 8px; font: 700 15px Manrope, sans-serif; }
+.nvsna ul { margin: 0; padding-left: 1.1em; }
+
+/* ---------- Patologías ---------- */
+.nvpat { border-top: 6px solid var(--c); border-radius: 16px; background: var(--bg); padding: 18px 20px 20px; margin-top: 20px; }
+.nvpat > h3 { color: var(--c); font-size: 23px; margin-bottom: 4px; }
+.nvpat .cl { margin: 0 0 12px; font-weight: 600; }
+.nvpat .dosc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 800px) { .nvpat .dosc { grid-template-columns: 1fr; } }
+.nvpat svg { width: 100%; height: auto; display: block; background: var(--soft); border-radius: 12px; }
+.nvpat svg text { font: 600 13px Inter, sans-serif; fill: var(--ink); }
+.nvpat dl { margin: 0; display: grid; grid-template-columns: 6.6em 1fr; gap: 8px 12px; font-size: 15.5px; }
+.nvpat dt { font: 700 15px Manrope, sans-serif; color: var(--c); }
+.nvpat dd { margin: 0; }
+.nvtip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin-top: 14px; }
+.nvtip > div { border-left: 5px solid var(--c); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--c) 9%, var(--bg)); padding: 10px 14px; font-size: 15px; }
+.nvtip h4 { margin: 0 0 2px; font: 700 16px Manrope, sans-serif; }
+.nvtip p { margin: 0; }
+
+/* ---------- DISHAA ---------- */
+.nvdis { list-style: none; margin: 14px 0 22px; padding: 0; display: grid; gap: 8px; }
+.nvdis li { display: grid; grid-template-columns: 58px minmax(0, 11em) minmax(0, 1fr); gap: 4px 14px; align-items: center; background: color-mix(in srgb, var(--c) 10%, var(--bg)); border-left: 7px solid var(--c); border-radius: 12px; padding: 10px 14px; }
+.nvdis .l { font: 800 38px/1 Manrope, sans-serif; color: var(--c); text-align: center; }
+.nvdis .w { font: 700 17px/1.2 Manrope, sans-serif; }
+.nvdis .w small { display: block; font: 500 13px Inter, sans-serif; color: var(--mute); }
+.nvdis p { margin: 0; font-size: 15px; }
+@media (max-width: 640px) {
+  .nvdis li { grid-template-columns: 44px minmax(0, 1fr); }
+  .nvdis p { grid-column: 1 / -1; }
+}
