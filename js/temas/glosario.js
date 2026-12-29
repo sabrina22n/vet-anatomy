@@ -1,5 +1,5 @@
 /* =========================================================
-   10. Glosario
+   11. Glosario
    Una sola fuente de datos (G) para las tres formas de estudiar:
      - la lista ordenada (#gllist), que entra en el Modo repaso
      - las flashcards (#glfc), con "No la sé" / "Lo sé", por rondas

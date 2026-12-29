@@ -1,0 +1,107 @@
+/* =========================================================
+   10. Piel
+   Solo lo propio de este tema. Láminas (.uglam), juegos (.ugseq,
+   .clasif), tarjetas (.cc) y .hook están en components.css.
+   ========================================================= */
+
+/* ---------- Colores: los mismos subrayados que en los apuntes ---------- */
+#p-piel {
+  /* capas: índigo, rosa, lila y verde */
+  --epd: light-dark(#434eb0, #a5b0ff);  --mba: light-dark(#c72c8c, #ff9ad8);
+  --der: light-dark(#7c5ce0, #c9b8ff);  --hpd: light-dark(#0f7d63, #5fdcb8);
+  --fib: light-dark(#9f3a4c, #f79aa8);
+  /* células de la epidermis */
+  --cor: light-dark(#64748b, #b6c2d1);  --qsu: light-dark(#5a78d6, #9dbcff);
+  --mel: light-dark(#7c4a21, #dfa878);  --lan: light-dark(#0e7490, #67d5ea);
+  --mer: light-dark(#b45309, #fbbf6b);
+  /* anejos: apocrina naranja, ecrina verde lima */
+  --pel: light-dark(#85522b, #dcae85);  --fol: light-dark(#a8327e, #f5a3d5);
+  --seb: light-dark(#957000, #fbd84f);  --apo: light-dark(#c8441f, #ffa283);
+  --ecr: light-dark(#4d7c0f, #b9ee56);  --ere: light-dark(#b3261e, #ff938b);
+  --sud: light-dark(#0b7285, #6fd6e5);  --ner: light-dark(#8a6a00, #f5d060);
+  --esp: light-dark(#6b4fa3, #cdb7f7);
+  /* perro naranja, gato azul */
+  --per: light-dark(#b45f06, #fdba74);  --gat: light-dark(#0b7a94, #7ddcf0);
+  /* funciones: un color por verbo */
+  --fpr: light-dark(#434eb0, #a5b0ff);  --fre: light-dark(#c8441f, #ffa283);
+  --fmu: light-dark(#0f7d63, #5fdcb8);  --fpo: light-dark(#957000, #fbd84f);
+  --fin: light-dark(#c72c8c, #ff9ad8);
+}
+/* sobre fondo oscuro (banda de entrada, ficha .info): siempre la versión clara */
+#p-piel .pilt {
+  --epd:#a5b0ff; --mba:#ff9ad8; --der:#c9b8ff; --hpd:#5fdcb8; --fib:#f79aa8;
+  --cor:#b6c2d1; --qsu:#9dbcff; --mel:#dfa878; --lan:#67d5ea; --mer:#fbbf6b;
+  --pel:#dcae85; --fol:#f5a3d5; --seb:#fbd84f; --ere:#ff938b; --sud:#6fd6e5; --ner:#f5d060;
+  --art:#f07167;
+}
+
+/* ---------- Banda de entrada: la piel en corte ---------- */
+.picorte { list-style: none; margin: 18px 0 0; padding: 0; border-radius: 18px; overflow: hidden; border: 2px solid #ffffff2e; }
+.picorte li { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); gap: 4px 20px; align-items: center; padding: 16px 20px; background: color-mix(in srgb, var(--c) 20%, #0a2440); border-left: 10px solid var(--c); --czb: color-mix(in srgb, var(--c) 55%, transparent); }
+.picorte li.fina { padding-block: 8px; background: color-mix(in srgb, var(--c) 34%, #0a2440); }
+.picorte li.media { padding-block: 26px; }
+.picorte h3 { margin: 0; color: var(--c); font-size: 20px; }
+.picorte h3 small { display: block; font: 500 13px Inter, sans-serif; color: #c4d4e6; }
+.picorte p { margin: 0; color: #e6edf3; }
+@media (max-width: 640px) { .picorte li { grid-template-columns: 1fr; padding-inline: 14px; } }
+
+/* ---------- Láminas ---------- */
+#p-piel .uglam svg { background: var(--bg); border: 1px solid var(--line); }
+#p-piel .ugl text { stroke: var(--bg); }
+/* al marcar una parte, las demás se atenúan para que destaque */
+#p-piel .uglam svg:has(.ugst.on) .ugst:not(.on) { opacity: .45; }
+
+/* ---------- Tarjetas ---------- */
+.picards { margin-top: 20px; }
+.band:not(.band--soft) .picards .cc { background: color-mix(in srgb, var(--c) 7%, var(--bg)); }
+.picards .cc p { margin: 0 0 6px; font-size: 15px; }
+.picards .cc p.vb { font-size: 14px; }
+.picards .cc h4 { color: var(--c); }
+
+/* ---------- La piel en números ---------- */
+.pinum { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-top: 16px; }
+.pinum > div { border: 1.5px solid var(--line); border-top: 5px solid var(--c); border-radius: var(--radius); padding: 14px 16px; }
+.pinum h3 { font-size: 16px; margin-bottom: 4px; }
+.pinum .n { margin: 0 0 4px; font: 800 28px/1.2 Manrope, sans-serif; color: var(--c); }
+.pinum p { margin: 0; font-size: 15px; }
+.piesp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; max-width: 760px; margin: 12px 0 4px; }
+.piesp strong { color: var(--c); font-family: Manrope, sans-serif; }
+.piesp .v { white-space: nowrap; font-weight: 600; }
+.piesp .bar { position: relative; height: 22px; border-radius: 6px; background: var(--soft); }
+.piesp .bar i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--c); }
+.pigro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 14px; }
+.pigro > div { border-radius: var(--radius); background: var(--soft); padding: 14px 18px; }
+.pigro h4 { margin: 0 0 6px; font: 700 17px Manrope, sans-serif; }
+.pigro ul { margin: 0; padding-left: 1.1em; }
+
+/* ---------- Funciones ---------- */
+.pifun { display: grid; gap: 10px; margin-top: 16px; }
+.pifun > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 4px 18px; align-items: center; background: var(--bg); border-left: 8px solid var(--c); border-radius: 12px; padding: 12px 18px; --czb: color-mix(in srgb, var(--c) 45%, transparent); }
+.pifun h3 { margin: 0; color: var(--c); font-size: 20px; }
+.pifun h3 span { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 50%; background: var(--c); color: var(--bg); font-size: 15px; }
+.pifun ul { margin: 0; padding-left: 1.1em; }
+@media (max-width: 640px) { .pifun > div { grid-template-columns: 1fr; } }
+
+/* ---------- Manto piloso: el pelo se eriza ---------- */
+.pifrio { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: center; margin: 16px 0 4px; }
+@media (max-width: 800px) { .pifrio { grid-template-columns: 1fr; } }
+.pifrio svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius); }
+.pifrio svg text { font: 600 14px Inter, sans-serif; fill: var(--ink); }
+.pifrio .h { stroke: var(--pel); stroke-width: 5; stroke-linecap: round; transform: rotate(66deg); transition: transform .6s; }
+.pifrio .m { stroke: var(--ere); stroke-width: 6; stroke-linecap: round; transition: stroke-width .6s; }
+.pifrio .air { fill: var(--gat); fill-opacity: .22; transform-origin: 0 130px; transform: scaleY(.35); transition: transform .6s; }
+.pifrio .on .h { transform: rotate(8deg); }
+.pifrio .on .m { stroke-width: 11; }
+.pifrio .on .air { transform: none; }
+.pifrio .frio, .pifrio .on .calor { display: none; }
+.pifrio .on .frio { display: inline; }
+.pifrio p { margin: 10px 0 0; }
+
+/* ---------- Apocrina y ecrina frente a frente ---------- */
+.pivs th:nth-child(2), .pivs td:nth-child(2) { background: color-mix(in srgb, var(--apo) 10%, var(--bg)); --czb: color-mix(in srgb, var(--apo) 45%, transparent); }
+.pivs th:nth-child(3), .pivs td:nth-child(3) { background: color-mix(in srgb, var(--ecr) 12%, var(--bg)); --czb: color-mix(in srgb, var(--ecr) 45%, transparent); }
+.pivs th:nth-child(2) { color: var(--apo); }
+.pivs th:nth-child(3) { color: var(--ecr); }
+.pivs td:first-child { font: 700 16px Manrope, sans-serif; }
+@media (max-width: 600px) { .pivs.stack td:first-child { padding-inline-start: 0; } .pivs.stack td:first-child::before { display: none; } }
+.pihooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 16px; }

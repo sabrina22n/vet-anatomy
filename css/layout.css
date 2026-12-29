@@ -23,7 +23,7 @@
   position: relative;
   list-style: none; margin: 0 auto; padding: 0;
   max-width: 1240px;
-  display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px;
+  display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px;
 }
 .tab {
   --tc: #9fb6cf;
@@ -64,12 +64,19 @@
   height: 3px; border-radius: 3px; background: var(--acc);
 }
 
-/* tablet (iPad vertical y horizontal): nombres cortos para que quepan las 10 */
+/* tablet (iPad vertical y horizontal): nombres cortos para que quepan las 11 */
 @media (max-width: 1299px) {
   .tab { font-size: 13.5px; }
   .tabs__list { gap: 4px; }
   .tab:has(.tab__tiny) .tab__short { display: none; }
   .tab__tiny { display: inline; }
+}
+
+/* iPad vertical: con 11 temas, letra y márgenes algo más ajustados */
+@media (min-width: 700px) and (max-width: 999px) {
+  .tabs { padding-inline: 10px; }
+  .tabs__list { gap: 2px; }
+  .tab { font-size: 12.5px; padding-inline: 2px; }
 }
 
 /* escritorio ancho: fila con icono al lado y nombre completo */

@@ -47,7 +47,7 @@ js/
    enlazado en el `<head>` antes de `quiz.js`.
 
 Las pestañas, el paginador, el test y el Modo repaso funcionan solos con eso.
-(El menú es una rejilla de 10 columnas en `css/layout.css`: súbela si añades otro tema.)
+(El menú es una rejilla de 11 columnas en `css/layout.css`: súbela si añades otro tema.)
 
 ## Glosario
 
@@ -59,5 +59,5 @@ las flashcards y un test de 20 preguntas al azar. Para añadir un término, aña
 ## Tamaños de pantalla
 
 - Móvil (< 700 px): el menú es una tira que se desliza.
-- Tablet (700–1099 px): las 10 pestañas siempre visibles; en iPad vertical la ficha y la lista quedan lado a lado bajo la lámina.
+- Tablet (700–1099 px): las 11 pestañas siempre visibles; en iPad vertical la ficha y la lista quedan lado a lado bajo la lámina.
 - Escritorio muy ancho (≥ 1900 px): pestañas con el nombre completo.

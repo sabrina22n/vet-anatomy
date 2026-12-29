@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="css/temas/digestivo.css">
 <link rel="stylesheet" href="css/temas/urogenital.css">
 <link rel="stylesheet" href="css/temas/nervioso.css">
+<link rel="stylesheet" href="css/temas/piel.css">
 <link rel="stylesheet" href="css/temas/glosario.css">
 
 <!-- Scripts (defer = se ejecutan en este orden cuando el HTML ya está cargado) -->
@@ -38,6 +39,7 @@
 <script defer src="js/temas/digestivo.js"></script>
 <script defer src="js/temas/urogenital.js"></script>
 <script defer src="js/temas/nervioso.js"></script>
+<script defer src="js/temas/piel.js"></script>
 <script defer src="js/temas/glosario.js"></script>
 <script defer src="js/quiz.js"></script>
 <script defer src="js/repaso.js"></script>
@@ -68,6 +70,7 @@
 <symbol id="t-digestivo" viewBox="0 0 24 24"><path d="M9 2.5v4c0 2.2-3.8 3.4-3.8 8.2a5.8 5.8 0 0 0 10.3 3.7c1.6-1.7 2.3-4.2 1-5.4-1.4-1.3-3.2-.3-4.1.7-1 1-2.4.3-2.4-1.3V2.5M16.6 13.5c1.5-.6 2.7.2 3.4 1.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="t-urogenital" viewBox="0 0 24 24"><path d="M12 2.5C4.5 2.5 4.5 16 12 16c4.4 0 5.6-4 2.8-5.6-1.3-.8-1.3-2 0-2.8C17.6 6.4 16.4 2.5 12 2.5z" fill="currentColor"/><path d="M12.5 16.5c0 2.5 1.2 3.4 3.5 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 16.6c2.6 0 3.6 1.3 3.6 3s-1 3-3.6 3-3.6-1.3-3.6-3 1-3 3.6-3z" fill="currentColor"/></symbol>
 <symbol id="t-nervioso" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8.5L4 3.5M8.5 8.5L2.5 9.5M8.5 8.5L6 15M8.5 8.5L13 3M8.5 8.5C13 12 13 15 17 17.5M17 17.5L21.5 16M17 17.5L16.5 21.5M17 17.5L21 20.5"/></g><circle cx="8.5" cy="8.5" r="3.8" fill="currentColor"/></symbol>
+<symbol id="t-piel" viewBox="0 0 24 24"><path d="M2.5 11h19v3q-2.4 2-4.8 0t-4.7 0-4.7 0-4.8 0z" fill="currentColor"/><path d="M2.5 20.5h19M9.5 18.5L15.5 2.5M6 8.5L8.5 3M17 8.5L20 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="t-glosario" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="currentColor"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 11.5h5" stroke="var(--deep)" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 <ol class="tabs__list">
@@ -80,7 +83,8 @@
 <li><a class="tab" href="#digestivo" style="--tc:#68d391"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-digestivo"/></svg><span class="tab__num">7</span></span><span class="tab__long">Sistema digestivo</span><span class="tab__short">Digestivo</span></a></li>
 <li><a class="tab" href="#urogenital" style="--tc:#4fd1c5"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-urogenital"/></svg><span class="tab__num">8</span></span><span class="tab__long">Sistema urogenital</span><span class="tab__short">Urogenital</span><span class="tab__tiny">Urogen.</span></a></li>
 <li><a class="tab" href="#nervioso" style="--tc:#fcd34d"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-nervioso"/></svg><span class="tab__num">9</span></span><span class="tab__long">Sistema nervioso</span><span class="tab__short">Nervioso</span></a></li>
-<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">10</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
+<li><a class="tab" href="#piel" style="--tc:#eab8a0"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-piel"/></svg><span class="tab__num">10</span></span><span class="tab__long">Piel</span><span class="tab__short">Piel</span></a></li>
+<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">11</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
 </ol>
 </nav>
 
@@ -2110,7 +2114,232 @@
 
 </div>
 
-<!-- ============ 10. GLOSARIO ============
+<!-- ============ 10. PIEL ============
+     Láminas, ordenar, clasificar y test: js/temas/piel.js -->
+<div class="panel" id="p-piel" hidden>
+
+<section class="band band--dark pilt cz"><div class="wrap">
+<h2>Piel: la barrera entre el animal y el ambiente</h2>
+<p class="sub">Es el <b>órgano más extenso</b> del cuerpo y una barrera <b>anatómica y fisiológica</b>. En cada orificio se continúa con la <b>membrana mucosa</b> correspondiente: genital, digestiva, ocular, respiratoria… Tiene tres capas, y una zona que une las dos primeras.</p>
+<ol class="picorte">
+<li style="--c:var(--epd)"><h3>Epidermis<small>epi = encima</small></h3><p><b>Protege</b>. Células apretadas que se renuevan cada <b>20-22 días</b>.</p></li>
+<li class="fina" style="--c:var(--mba)"><h3>Membrana basal</h3><p><b>Ancla</b> la epidermis a la dermis.</p></li>
+<li class="media" style="--c:var(--der)"><h3>Dermis<small>o corion</small></h3><p><b>Da elasticidad y resistencia</b>. Aquí están el <b>pelo</b>, las <b>glándulas</b>, los vasos y los nervios.</p></li>
+<li style="--c:var(--hpd)"><h3>Hipodermis<small>hipo = debajo · tejido subcutáneo</small></h3><p><b>Acolcha y abriga</b>. Tejido conectivo laxo y <b>grasa</b>.</p></li>
+</ol>
+<p class="hint">Los colores son los de tus subrayados: epidermis en índigo, dermis en lila e hipodermis en verde.</p>
+</div></section>
+
+<section class="band" id="pi-corte"><div class="wrap">
+<h2>La piel en corte: capas y contenido</h2>
+<p class="lead">Toca cada parte o su número. Cuando lo tengas, pasa a <strong>¿Dónde está?</strong> o a <strong>¿Qué es?</strong>: lo que falles vuelve a salir al final.</p>
+<div class="uglam" id="pi-l-cor">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 700 446" role="group" aria-label="Bloque de piel cortado: epidermis, membrana basal, dermis, estrato adiposo y estrato fibroso, con un pelo en su folículo, glándulas, músculo erector, vasos y corpúsculos nerviosos. Cada parte se puede pulsar.">
+<text class="note" x="10" y="20">superficie ↑</text>
+<text class="note" x="10" y="436">profundo ↓</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info pilt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band band--soft" id="pi-funciones"><div class="wrap">
+<h2>Funciones de la piel: cinco verbos</h2>
+<p class="lead">Uno por cada dedo de la mano con la que tocas al animal.</p>
+<div class="pifun cz">
+<div style="--c:var(--fpr)"><h3><span>1</span>Protege</h3><ul><li>Mantiene la <b>integridad</b> del cuerpo: evita que se pierdan <b>agua y sales</b>.</li><li>Frena <b>golpes</b>, <b>microorganismos</b> y <b>sustancias nocivas</b>.</li><li>Participa en el <b>sistema inmunológico</b>.</li><li>La <b>pigmentación</b> protege de la <b>radiación solar</b>.</li></ul></div>
+<div style="--c:var(--fre)"><h3><span>2</span>Regula</h3><ul><li>La <b>temperatura</b>, con el <b>tejido subcutáneo</b>, la <b>sudoración</b> y los cambios en la <b>circulación</b> de la piel.</li><li>Es <b>reserva</b> de agua, grasas, vitaminas y otros nutrientes.</li></ul></div>
+<div style="--c:var(--fmu)"><h3><span>3</span>Mueve</h3><ul><li>Es <b>flexible</b>: permite el <b>movimiento</b> y ayuda a mantener la <b>forma</b> del cuerpo.</li></ul></div>
+<div style="--c:var(--fpo)"><h3><span>4</span>Produce</h3><ul><li>Sus anexos: <b>pelo, uñas y cuernos</b>.</li><li><b>Vitamina D</b>, gracias al sol.</li></ul></div>
+<div style="--c:var(--fin)"><h3><span>5</span>Informa</h3><ul><li>Al animal: percibe el <b>tacto</b> y la <b>presión</b>.</li><li>A ti: refleja el <b>estado de salud</b>. Un cambio de aspecto puede indicar una <b>enfermedad interna</b>.</li></ul></div>
+</div>
+<h3 style="margin-top:28px">¿Qué verbo es?</h3>
+<div class="clasif" id="pi-c-fun"></div>
+</div></section>
+
+<section class="band" id="pi-manto"><div class="wrap">
+<h2>Funciones del manto piloso: TE · CA · CO · SE</h2>
+<p class="lead">El manto piloso es el conjunto de pelos del animal.</p>
+<div class="pifrio" id="pi-frio">
+<svg viewBox="0 0 520 220" role="img" aria-label="Pelos sobre la piel. Con frío se erizan y dejan entre ellos una capa de aire aislante.">
+<rect class="air" x="0" y="50" width="520" height="80"/>
+<rect x="0" y="130" width="520" height="90" fill="var(--der)" fill-opacity=".18"/><rect x="0" y="130" width="520" height="12" fill="var(--epd)" fill-opacity=".5"/>
+<path class="m" d="M22 178 L52 148"/><line class="h" x1="30" y1="134" x2="30" y2="58" style="transform-origin:30px 134px"/>
+<path class="m" d="M70 178 L100 148"/><line class="h" x1="78" y1="134" x2="78" y2="58" style="transform-origin:78px 134px"/>
+<path class="m" d="M118 178 L148 148"/><line class="h" x1="126" y1="134" x2="126" y2="58" style="transform-origin:126px 134px"/>
+<path class="m" d="M166 178 L196 148"/><line class="h" x1="174" y1="134" x2="174" y2="58" style="transform-origin:174px 134px"/>
+<path class="m" d="M214 178 L244 148"/><line class="h" x1="222" y1="134" x2="222" y2="58" style="transform-origin:222px 134px"/>
+<path class="m" d="M262 178 L292 148"/><line class="h" x1="270" y1="134" x2="270" y2="58" style="transform-origin:270px 134px"/>
+<path class="m" d="M310 178 L340 148"/><line class="h" x1="318" y1="134" x2="318" y2="58" style="transform-origin:318px 134px"/>
+<path class="m" d="M358 178 L388 148"/><line class="h" x1="366" y1="134" x2="366" y2="58" style="transform-origin:366px 134px"/>
+<path class="m" d="M406 178 L436 148"/><line class="h" x1="414" y1="134" x2="414" y2="58" style="transform-origin:414px 134px"/>
+<path class="m" d="M454 178 L484 148"/><line class="h" x1="462" y1="134" x2="462" y2="58" style="transform-origin:462px 134px"/>
+<text class="calor" x="12" y="24">Pelo tumbado: poco aire</text><text class="frio" x="12" y="24">Pelo erizado: capa de aire aislante</text>
+<text x="12" y="210">Músculo erector</text>
+</svg>
+<div>
+<div class="seg" role="group" aria-label="Temperatura"><button type="button" data-t="normal" aria-pressed="true">Temperatura normal</button><button type="button" data-t="frio" aria-pressed="false">Hace frío</button></div>
+<p class="cz">Con frío, los músculos del pelo se <b>contraen</b>, el pelo se <b>eriza</b> y queda una <b>capa de aire</b> que aísla y conserva el <b>calor</b>.</p>
+</div>
+</div>
+<div class="comp picards cz">
+<div class="cc" style="--c:var(--fre)"><h4>TErmorregula</h4><p class="vb">Abriga</p><p>El pelo erizado atrapa <b>aire</b>, que actúa como <b>aislante</b>.</p></div>
+<div class="cc" style="--c:var(--fmu)"><h4>CAmufla</h4><p class="vb">Esconde</p><p><b>Mimetización</b> con el entorno: pasa desapercibido ante <b>depredadores o presas</b>.</p></div>
+<div class="cc" style="--c:var(--fpo)"><h4>COmunica</h4><p class="vb">Habla</p><p>Comunicación <b>social y sexual</b>: el <b>aspecto, color o postura</b> del pelo informa a otros de su especie.</p></div>
+<div class="cc" style="--c:var(--fin)"><h4>SEnsorial</h4><p class="vb">Toca</p><p>Las <b>vibrisas</b>, como los <b>bigotes</b>, son pelos especializados que funcionan como <b>receptores del tacto</b>.</p></div>
+</div>
+</div></section>
+
+<section class="band band--soft" id="pi-epidermis"><div class="wrap">
+<h2>La epidermis: células que suben, mueren y se caen</h2>
+<p class="lead">De 2 a 5 capas de células, unidas entre sí y a la membrana basal por anclajes.</p>
+<div class="uglam" id="pi-l-epi">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 740 376" role="group" aria-label="Epidermis ampliada: queratinocitos basales, queratinocitos que suben, células cornificadas, melanocito, célula de Langerhans, célula de Merkel, membrana basal y dermis. Cada parte se puede pulsar.">
+<text class="note" x="548" y="22">superficie ↑</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info pilt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+<div class="comp picards cz">
+<div class="cc" style="--c:var(--epd)"><h4>Queratinocitos</h4><p class="vb">Endurecen</p><p>Acumulan <b>queratina</b>. Son el <b>85&nbsp;%</b>.</p></div>
+<div class="cc" style="--c:var(--mel)"><h4>Melanocitos</h4><p class="vb">Colorean</p><p>Acumulan <b>melanina</b>. Son el <b>5&nbsp;%</b>.</p></div>
+<div class="cc" style="--c:var(--lan)"><h4>Células de Langerhans</h4><p class="vb">Defienden</p><p class="mute">Tus apuntes solo las nombran. Son células de defensa.</p></div>
+<div class="cc" style="--c:var(--mer)"><h4>Células de Merkel</h4><p class="vb">Tocan</p><p class="mute">Tus apuntes solo las nombran. Participan en el tacto.</p></div>
+</div>
+<div class="hook" style="--c:var(--epd);margin-top:16px"><h3>Queridas Mascotas: Lamer Mola</h3><p><strong>Q</strong>ueratinocitos, <strong>M</strong>elanocitos, <strong>L</strong>angerhans y <strong>M</strong>erkel: los 4 tipos de células, en el orden de tus apuntes.</p></div>
+<h3 style="margin-top:28px">Queratinización: un viaje de 20 a 22 días</h3>
+<div class="flow cz">
+<span style="--c:var(--epd)">Se <b>divide</b> abajo</span><i>→</i>
+<span style="--c:var(--qsu)"><b>Asciende</b></span><i>→</i>
+<span style="--c:var(--qsu)">Se <b>aplana</b> y acumula <b>queratina</b></span><i>→</i>
+<span style="--c:var(--cor)">Célula <b>cornificada</b>: muerta y <b>anucleada</b></span><i>→</i>
+<span style="--c:var(--cor)">Se <b>desprende</b></span>
+</div>
+</div></section>
+
+<section class="band" id="pi-capas"><div class="wrap">
+<h2>Membrana basal, dermis e hipodermis</h2>
+<div class="comp picards cz">
+<div class="cc" style="--c:var(--mba)"><h4>Membrana basal</h4><p class="vb">Ancla</p><ul><li>Zona de <b>unión</b> entre dermis y epidermis.</li><li>Más espesa en zonas <b>sin pelo</b> y en las uniones <b>muco-cutáneas</b>.</li><li>Mantiene la <b>arquitectura tisular</b>.</li><li>Interviene en la <b>cicatrización</b>.</li></ul></div>
+<div class="cc" style="--c:var(--der)"><h4>Dermis o corion</h4><p class="vb">Resiste y estira</p><ul><li>Tejido <b>conectivo</b>: <b>células</b>, <b>fibras</b> y <b>sustancia fundamental amorfa</b>.</li><li><b>Más gruesa</b> que la epidermis, con las células <b>menos compactadas</b>.</li><li>Fibras de <b>colágeno</b> y <b>elastina</b>.</li><li>Contiene <b>folículos</b>, <b>glándulas</b>, músculos <b>erectores</b>, <b>vasos</b> sanguíneos y linfáticos y <b>terminaciones nerviosas</b>.</li></ul></div>
+<div class="cc" style="--c:var(--hpd)"><h4>Hipodermis o tejido subcutáneo</h4><p class="vb">Acolcha</p><ul><li>La capa más <b>profunda</b>: tejido conectivo <b>laxo</b> y <b>adiposo</b>.</li><li>El laxo permite que la piel se <b>desplace</b>.</li><li>El adiposo es <b>reserva energética</b>, <b>sostén</b>, <b>termorregulación</b> y <b>acolchado</b>.</li><li>Dos capas: estrato <b>adiposo</b> y, más profundo, estrato <b>fibroso</b>.</li></ul></div>
+<div class="cc" style="--c:var(--fib)"><h4>Músculo cutáneo o panículo</h4><p class="vb">Sacude</p><ul><li>Está en el estrato <b>fibroso</b>.</li><li>Movimientos <b>voluntarios</b>: <b>sacude</b> la piel ante algo irritante.</li><li>En la cara mueve los <b>bigotes</b> y da <b>expresión</b>.</li><li>Muy relacionado con la <b>circulación cutánea</b>: en <b>cirugía</b> hay que preservarlo.</li></ul></div>
+</div>
+<p class="cz">La <strong>sustancia fundamental amorfa</strong> llena los espacios entre fibras y células. Lleva <b>agua</b>, <b>sales</b>, <b>proteínas plasmáticas</b> y <b>mucopolisacáridos</b>.</p>
+<div class="hook cz" style="--c:var(--hpd);margin-top:16px"><h3>¿Dónde no hay hipodermis? Alrededor de los agujeros</h3><p>Boca, ojo, oreja y ano: <b>labios</b>, <b>párpados</b>, <b>oído externo</b> y <b>ano</b>.</p></div>
+<h3 style="margin-top:28px">¿De qué capa hablo?</h3>
+<div class="clasif" id="pi-c-cap"></div>
+</div></section>
+
+<section class="band band--soft" id="pi-ordena"><div class="wrap">
+<h2>Ponlo en orden</h2>
+<p class="lead">Toca las piezas en orden. Si te equivocas, la ficha tiembla y sigues intentándolo.</p>
+<div class="tools"><div class="seg" id="pioseg" role="group" aria-label="Qué ordenar" style="background:var(--bg)">
+<button type="button" data-p="capas" aria-pressed="true">Capas: de fuera adentro</button>
+<button type="button" data-p="queratina" aria-pressed="false">Queratinización: de principio a fin</button>
+</div></div>
+<ol class="ugseq" id="piseq"></ol>
+<div class="chips ugpool" id="pipool"></div>
+<p class="ugstat" id="piostat" aria-live="polite"></p>
+</div></section>
+
+<section class="band" id="pi-numeros"><div class="wrap">
+<h2>La piel en números</h2>
+<div class="pinum cz">
+<div style="--c:var(--mba)"><h3>Peso corporal</h3><p class="n"><b>24 %</b> → <b>12 %</b></p><p>Piel, pelo y tejido subcutáneo: del <strong>cachorro</strong> al <strong>adulto</strong>. Justo la mitad.</p></div>
+<div style="--c:var(--fre)"><h3>pH</h3><p class="n"><b>5,5</b> a <b>7,5</b></p><p>En perro y gato. En los mamíferos con pelo es, en general, <b>ácido</b>.</p></div>
+<div style="--c:var(--epd)"><h3>Epidermis</h3><p class="n"><b>2-5</b> capas</p><p>De células, de <b>4</b> tipos distintos.</p></div>
+<div style="--c:var(--cor)"><h3>Queratinización</h3><p class="n"><b>20-22</b> días</p><p>Desde que nace la célula hasta que se cae.</p></div>
+</div>
+<h3 style="margin-top:28px">Espesor de la piel</h3>
+<div class="piesp cz">
+<strong style="--c:var(--per)">Perro</strong><span class="bar" style="--c:var(--per)" aria-hidden="true"><i style="left:10%;width:90%"></i></span><span class="v"><b>0,5 a 5 mm</b></span>
+<strong style="--c:var(--gat)">Gato</strong><span class="bar" style="--c:var(--gat)" aria-hidden="true"><i style="left:8%;width:32%"></i></span><span class="v"><b>0,4 a 2 mm</b></span>
+</div>
+<p class="mute">Varía según especie, raza, sexo, edad, individuo y área corporal.</p>
+<div class="pigro cz">
+<div><h4>Toda la piel</h4><ul><li>En el tronco disminuye de <b>dorsal</b> a <b>ventral</b>.</li><li>En las extremidades disminuye de <b>proximal</b> a <b>distal</b>.</li></ul></div>
+<div><h4>Solo la epidermis</h4><ul><li>Mínima en <b>axilas e ingles</b>.</li><li>Mayor en las regiones <b>dorsales</b>.</li><li>Máxima en <b>almohadillas y plano nasal</b>: donde más <b>roce</b> hay.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band band--soft" id="pi-foliculo"><div class="wrap">
+<h2>Anejos cutáneos: el folículo piloso</h2>
+<p class="cz">El pelo se produce en los <b>folículos pilosos</b> y está formado por <b>queratinocitos muertos</b>. En el perro y el gato los folículos son <b>compuestos</b>. Así se agrupan en el perro:</p>
+<div class="uglam" id="pi-l-fol">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 620 390" role="group" aria-label="Folículo compuesto del perro: folículo primario central con glándula sebácea, glándula sudorípara y músculo erector, y dos folículos secundarios a los lados. Cada parte se puede pulsar.">
+<rect x="20" y="92" width="580" height="262" fill="var(--der)" fill-opacity=".1"/><rect x="20" y="92" width="580" height="18" fill="var(--epd)" fill-opacity=".3"/>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info pilt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+<div class="comp picards cz">
+<div class="cc" style="--c:var(--pel)"><h4>Pelo primario</h4><p class="vb">El abrigo</p><p>De <b>cobertura</b>, <b>protector</b>. Sale del folículo <b>central</b>.</p></div>
+<div class="cc" style="--c:var(--qsu)"><h4>Pelo secundario</h4><p class="vb">El forro</p><p>Es el <b>subpelo</b>. Sale de los <b>dos</b> folículos <b>laterales</b>, que pueden llevar una glándula <b>sebácea</b>.</p></div>
+</div>
+<div class="hook" style="--c:var(--fol);margin-top:16px"><h3>El primario lleva SE · SU · MU</h3><p>Glándula <strong>SE</strong>bácea, glándula <strong>SU</strong>dorípara y <strong>MÚ</strong>sculo erector.</p></div>
+</div></section>
+
+<section class="band" id="pi-glandulas"><div class="wrap">
+<h2>Anejos cutáneos: las glándulas</h2>
+<div class="comp picards cz">
+<div class="cc" style="--c:var(--seb)"><h4>Sebáceas</h4><p class="vb">Engrasan</p><ul><li>Células productoras de <b>lípidos</b>, <b>anexas al pelo</b>.</li><li>Control <b>hormonal</b>.</li><li>Secreción <b>oleosa</b>: mantiene la piel <b>flexible</b>.</li><li>Se difunde en el estrato <b>córneo</b> y retiene la <b>humedad</b>.</li></ul></div>
+<div class="cc" style="--c:var(--sud)"><h4>Sudoríparas</h4><p class="vb">Sudan (poco)</p><ul><li>Dos tipos: <b>apocrinas</b> y <b>ecrinas</b>.</li><li>Secreción con propiedades <b>feromonales</b> y <b>antimicrobianas</b>, rica en <b>pigmentos</b> y <b>lípidos</b>.</li><li>Papel <b>no significativo</b> en la termorregulación de perros y gatos.</li></ul></div>
+<div class="cc" style="--c:var(--esp)"><h4>Especializadas</h4><p class="vb">Oído, ano y cola</p><ul><li>Glándulas del <b>conducto auditivo externo</b>.</li><li><b>Sacos anales</b>.</li><li>Glándula de la <b>cola</b>.</li></ul></div>
+</div>
+<h3 style="margin-top:28px">Apocrina o ecrina</h3>
+<table class="stack pivs cz">
+<thead><tr><th></th><th>Apocrina</th><th>Ecrina</th></tr></thead>
+<tbody>
+<tr><td>Cantidad en el perro</td><td>Las <b>más abundantes</b></td><td><b>Mucho menos</b> numerosas</td></tr>
+<tr><td>Dónde</td><td><b>Casi toda</b> la piel</td><td>Sobre todo en las <b>almohadillas plantares</b></td></tr>
+<tr><td>Secreción</td><td><b>Espesa</b>, no acuosa</td><td>Más <b>acuosa</b></td></tr>
+<tr><td>Función</td><td><b>Comunicación química</b>: feromonas y reconocimiento entre individuos</td><td>Contribuye <b>ligeramente</b> a la termorregulación</td></tr>
+</tbody>
+</table>
+<div class="pihooks">
+<div class="hook" style="--c:var(--apo)"><h3>Apocrina: A de Abundante y de Aroma</h3><p>Está por casi todo el cuerpo y su olor sirve para reconocerse.</p></div>
+<div class="hook" style="--c:var(--ecr)"><h3>Ecrina: E de Escasa</h3><p>Piensa en las huellas húmedas de las almohadillas: poco sudor y acuoso.</p></div>
+</div>
+<div class="hook" style="--c:var(--fre);margin-top:14px"><h3>Ojo con el sudor en el examen</h3><p>La sudoración aparece entre las formas de regular la temperatura de <strong>la piel en general</strong>. Pero en <strong>perros y gatos</strong> las glándulas sudoríparas casi no cuentan.</p></div>
+<h3 style="margin-top:28px">¿Qué glándula es?</h3>
+<div class="clasif" id="pi-c-gla"></div>
+</div></section>
+
+<section class="band band--soft"><div class="wrap quiz" data-quiz="piel">
+<h2>Ponte a prueba: piel</h2>
+</div></section>
+
+</div>
+
+<!-- ============ 11. GLOSARIO ============
      Los términos están en js/temas/glosario.js: de ahí salen la lista,
      las flashcards y el test. -->
 <div class="panel" id="p-glosario" hidden>
