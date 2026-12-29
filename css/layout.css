@@ -23,7 +23,7 @@
   position: relative;
   list-style: none; margin: 0 auto; padding: 0;
   max-width: 1240px;
-  display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
 }
 .tab {
   --tc: #9fb6cf;
@@ -64,7 +64,7 @@
   height: 3px; border-radius: 3px; background: var(--acc);
 }
 
-/* tablet (iPad vertical y horizontal): nombres cortos para que quepan las 11 */
+/* tablet (iPad vertical y horizontal): nombres cortos para que quepan las 12 */
 @media (max-width: 1299px) {
   .tab { font-size: 13.5px; }
   .tabs__list { gap: 4px; }
@@ -72,11 +72,13 @@
   .tab__tiny { display: inline; }
 }
 
-/* iPad vertical: con 11 temas, letra y márgenes algo más ajustados */
+/* iPad vertical: 12 temas no caben en una fila legible, así que van en dos filas de 6 */
 @media (min-width: 700px) and (max-width: 999px) {
-  .tabs { padding-inline: 10px; }
-  .tabs__list { gap: 2px; }
-  .tab { font-size: 12.5px; padding-inline: 2px; }
+  :root { --tabs-h: 110px; }
+  .tabs { padding: 6px 10px; }
+  .tabs__list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px 4px; }
+  .tab { flex-direction: row; justify-content: flex-start; gap: 9px; min-height: 48px; padding: 5px 4px; }
+  .tab__icon { width: 28px; height: 28px; }
 }
 
 /* escritorio ancho: fila con icono al lado y nombre completo */
@@ -84,10 +86,10 @@
   :root { --tabs-h: 70px; }
   .tabs__list { display: flex; max-width: none; }
   .tabs__list > li { flex: 1 1 auto; min-width: min-content; }
-  .tab { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 54px; padding: 8px 14px; font-size: 15.5px; text-align: left; }
+  .tab { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 54px; padding: 8px 10px; font-size: 15.5px; text-align: left; }
   .tab__short { display: none; }
   .tab__long { display: inline; }
-  .tab[aria-current=page]::after { left: 14px; right: auto; width: 32px; }
+  .tab[aria-current=page]::after { left: 10px; right: auto; width: 32px; }
 }
 
 /* móvil: tira que se desplaza en horizontal, con sombras en los bordes */

@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/temas/urogenital.css">
 <link rel="stylesheet" href="css/temas/nervioso.css">
 <link rel="stylesheet" href="css/temas/piel.css">
+<link rel="stylesheet" href="css/temas/oido.css">
 <link rel="stylesheet" href="css/temas/glosario.css">
 
 <!-- Scripts (defer = se ejecutan en este orden cuando el HTML ya está cargado) -->
@@ -40,6 +41,7 @@
 <script defer src="js/temas/urogenital.js"></script>
 <script defer src="js/temas/nervioso.js"></script>
 <script defer src="js/temas/piel.js"></script>
+<script defer src="js/temas/oido.js"></script>
 <script defer src="js/temas/glosario.js"></script>
 <script defer src="js/quiz.js"></script>
 <script defer src="js/repaso.js"></script>
@@ -71,6 +73,7 @@
 <symbol id="t-urogenital" viewBox="0 0 24 24"><path d="M12 2.5C4.5 2.5 4.5 16 12 16c4.4 0 5.6-4 2.8-5.6-1.3-.8-1.3-2 0-2.8C17.6 6.4 16.4 2.5 12 2.5z" fill="currentColor"/><path d="M12.5 16.5c0 2.5 1.2 3.4 3.5 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 16.6c2.6 0 3.6 1.3 3.6 3s-1 3-3.6 3-3.6-1.3-3.6-3 1-3 3.6-3z" fill="currentColor"/></symbol>
 <symbol id="t-nervioso" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8.5L4 3.5M8.5 8.5L2.5 9.5M8.5 8.5L6 15M8.5 8.5L13 3M8.5 8.5C13 12 13 15 17 17.5M17 17.5L21.5 16M17 17.5L16.5 21.5M17 17.5L21 20.5"/></g><circle cx="8.5" cy="8.5" r="3.8" fill="currentColor"/></symbol>
 <symbol id="t-piel" viewBox="0 0 24 24"><path d="M2.5 11h19v3q-2.4 2-4.8 0t-4.7 0-4.7 0-4.8 0z" fill="currentColor"/><path d="M2.5 20.5h19M9.5 18.5L15.5 2.5M6 8.5L8.5 3M17 8.5L20 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="t-oido" viewBox="0 0 24 24"><path d="M6 9.5a6.3 6.3 0 0 1 12.6 0c0 4.6-4.3 5.2-4.6 8.6-.3 4.4-6.200 4.700-6.800.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9.600 10a2.800 2.800 0 0 1 5.500 0c0 2.300-2.700 2.200-2.700 4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="t-glosario" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="currentColor"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 11.5h5" stroke="var(--deep)" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 <ol class="tabs__list">
@@ -84,7 +87,8 @@
 <li><a class="tab" href="#urogenital" style="--tc:#4fd1c5"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-urogenital"/></svg><span class="tab__num">8</span></span><span class="tab__long">Sistema urogenital</span><span class="tab__short">Urogenital</span><span class="tab__tiny">Urogen.</span></a></li>
 <li><a class="tab" href="#nervioso" style="--tc:#fcd34d"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-nervioso"/></svg><span class="tab__num">9</span></span><span class="tab__long">Sistema nervioso</span><span class="tab__short">Nervioso</span></a></li>
 <li><a class="tab" href="#piel" style="--tc:#eab8a0"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-piel"/></svg><span class="tab__num">10</span></span><span class="tab__long">Piel</span><span class="tab__short">Piel</span></a></li>
-<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">11</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
+<li><a class="tab" href="#oido" style="--tc:#b9e45c"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-oido"/></svg><span class="tab__num">11</span></span><span class="tab__long">Oído</span><span class="tab__short">Oído</span></a></li>
+<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">12</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
 </ol>
 </nav>
 
@@ -2339,7 +2343,193 @@
 
 </div>
 
-<!-- ============ 11. GLOSARIO ============
+<!-- ============ 11. OÍDO ============
+     Láminas, ordenar, clasificar y test: js/temas/oido.js -->
+<div class="panel" id="p-oido" hidden>
+
+<section class="band band--dark oilt cz"><div class="wrap">
+<h2>Oído: para oír y para no caerse</h2>
+<p class="sub">Su nombre correcto es <b>órgano vestíbulo-coclear</b>, porque interviene en la <b>audición</b> y también en el <b>equilibrio</b>. Las dos funciones están en el <b>oído interno</b>. Tiene tres partes, de fuera adentro:</p>
+<ol class="oitres">
+<li style="--c:var(--ext)"><h3>Oído externo</h3><p class="vb">Capta</p><p>La <b>oreja</b> y el <b>conducto auditivo</b>. Es lo único <b>visible</b>.</p></li>
+<li style="--c:var(--med)"><h3>Oído medio</h3><p class="vb">Amplifica</p><p>El <b>tímpano</b> y los <b>huesecillos</b>, en una cavidad con <b>aire</b>.</p></li>
+<li style="--c:var(--int)"><h3>Oído interno</h3><p class="vb">Traduce</p><p>La <b>cóclea</b> y el <b>aparato vestibular</b>, con <b>líquido</b> dentro.</p></li>
+</ol>
+<p class="hint">Los colores son los de tus subrayados: externo en verde, medio en azul e interno en morado.</p>
+</div></section>
+
+<section class="band" id="oi-completo"><div class="wrap">
+<h2>El oído completo: 10 partes</h2>
+<p class="lead">Toca cada parte o su número. Cuando lo tengas, pasa a <strong>¿Dónde está?</strong> o a <strong>¿Qué es?</strong>: lo que falles vuelve a salir al final.</p>
+<p class="oiley"><span style="--c:var(--ext)"><i></i>Oído externo</span><span style="--c:var(--med)"><i></i>Oído medio</span><span style="--c:var(--int)"><i></i>Oído interno</span></p>
+<div class="uglam" id="oi-l-ear">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 740 540" role="group" aria-label="Corte del oído: pabellón auricular, conducto auditivo en forma de L, tímpano, huesecillos, cavidad y bulla timpánicas, trompa auditiva, cóclea y aparato vestibular. Cada parte se puede pulsar.">
+<path class="fondo" d="M0 540 V190 Q180 90 462 130 L474 240 H546 Q606 256 610 340 Q610 450 566 540 Z"/>
+<path class="hueso" d="M66 262 Q150 226 236 262 Q286 300 284 334 L280 420 Q288 506 206 508 Q126 506 128 424 L80 420 Q56 350 66 262 Z"/>
+<text class="note" x="12" y="20">← interior del cráneo</text>
+<text class="note" x="728" y="20" text-anchor="end">exterior →</text>
+<text class="note" x="284" y="262">hueso temporal</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info oilt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+<p class="mute">Solo están las partes que explican o destacan tus apuntes. El hueso temporal aparece como fondo porque protege el oído medio y el interno.</p>
+</div></section>
+
+<section class="band band--soft" id="oi-partes"><div class="wrap">
+<h2>Externo, medio e interno: las diferencias</h2>
+<table class="stack oivs cz">
+<thead><tr><th></th><th>Externo</th><th>Medio</th><th>Interno</th></tr></thead>
+<tbody>
+<tr><td>Dónde está</td><td>Fuera: la única parte <b>visible</b></td><td>Dentro del hueso <b>temporal</b></td><td>Dentro del hueso <b>temporal</b></td></tr>
+<tr><td>Qué tiene</td><td><b>Pabellón auricular</b> y <b>conducto auditivo externo</b></td><td><b>Tímpano</b>, <b>huesecillos</b> y <b>trompa auditiva</b></td><td>Laberinto: <b>cóclea</b> y <b>aparato vestibular</b></td></tr>
+<tr><td>Qué hace</td><td><b>Capta y dirige</b> las ondas sonoras</td><td><b>Transmite y amplifica</b> las vibraciones</td><td><b>Transforma</b> los estímulos en <b>impulsos nerviosos</b></td></tr>
+<tr><td>Dato clave</td><td>Conducto en forma de <b>L</b></td><td>Lleno de <b>aire</b></td><td>Lleno de <b>líquido</b></td></tr>
+</tbody>
+</table>
+<div class="oihooks">
+<div class="hook" style="--c:var(--med)"><h3>Dos fronteras: tímpano y ventana</h3><p>Entre externo y medio, el <strong>tímpano</strong>. Entre medio e interno, la <strong>ventana oval</strong>.</p></div>
+<div class="hook" style="--c:var(--int)"><h3>CAP · AMP · TRA</h3><p>El externo <strong>CAP</strong>ta, el medio <strong>AMP</strong>lifica y el interno <strong>TRA</strong>nsforma.</p></div>
+</div>
+<h3 style="margin-top:28px">¿De qué parte hablo?</h3>
+<div class="clasif" id="oi-c-par"></div>
+</div></section>
+
+<section class="band" id="oi-externo"><div class="wrap">
+<h2>Oído externo: la oreja y el conducto en L</h2>
+<div class="comp oicards cz">
+<div class="cc" style="--c:var(--pab)"><h4>Pabellón auricular</h4><p class="vb">Capta y dirige</p><ul><li>Tiene forma de <b>embudo</b>.</li><li>Es muy <b>móvil</b>, gracias a numerosos <b>músculos</b>.</li><li>Se orienta hacia la <b>fuente del sonido</b>.</li><li>Cada oreja se mueve de forma <b>independiente</b>: así <b>localiza</b> mejor los sonidos.</li></ul></div>
+<div class="cc" style="--c:var(--cho)"><h4>Conducto auditivo externo</h4><p class="vb">Conduce</p><ul><li>También se llama <b>meato acústico externo</b>.</li><li>Forma de <b>L</b>: tramo <b>vertical</b> y tramo <b>horizontal</b>.</li><li>Acumula <b>suciedad y humedad</b>.</li><li>Por eso perros y gatos son propensos a la <b>otitis</b>.</li></ul></div>
+</div>
+<h3 style="margin-top:28px">¿Por qué hay más otitis con las orejas caídas?</h3>
+<div class="oiore" id="oi-oreja">
+<svg viewBox="0 0 520 270" role="img" aria-label="Conducto auditivo en forma de L. Con la oreja erguida la entrada queda abierta; con la oreja caída queda tapada y se acumulan humedad y suciedad en el codo.">
+<path class="tubo v" d="M330 104 V198"/><path class="tubo" d="M347 215 H150"/>
+<path d="M146 194 L138 236" fill="none" stroke="var(--tim)" stroke-width="7" stroke-linecap="round"/>
+<text x="20" y="220">Tímpano</text>
+<g class="ergu"><path class="pab" d="M312 102 Q290 56 322 14 Q372 40 350 102 Z"/><path class="aire" d="M448 62 Q400 66 378 92 M378 92 l2 -14 M378 92 l14 -3 M330 112 V168 M330 168 l-7 -10 M330 168 l7 -10"/><text x="404" y="50">Entra aire</text></g>
+<g class="caida"><path class="pab" d="M310 104 Q318 62 368 68 Q424 82 418 190 Q402 206 386 184 Q382 118 350 104 Z"/><path class="gota" d="M322 178 q-8 13 0 17 q8 -4 0 -17 M342 190 q-8 13 0 17 q8 -4 0 -17 M306 204 q-8 13 0 17 q8 -4 0 -17 M326 136 q-6 10 0 13 q6 -3 0 -13"/><path class="suc" d="M330 222 a5 5 0 1 0 .1 0 M290 220 a4 4 0 1 0 .1 0 M312 226 a3 3 0 1 0 .1 0"/><text x="190" y="50">Entrada tapada</text><text x="230" y="258">Humedad y suciedad</text></g>
+</svg>
+<div>
+<div class="seg" role="group" aria-label="Forma de la oreja"><button type="button" data-t="erguida" aria-pressed="true">Oreja erguida</button><button type="button" data-t="caida" aria-pressed="false">Oreja caída</button></div>
+<p data-x="erguida">La entrada queda abierta y el conducto se ventila mejor. Aun así, la L ya retiene algo de suciedad.</p>
+<p data-x="caida" hidden>La oreja tapa la entrada: se ventila peor y se acumulan más <strong>suciedad y humedad</strong>. Resultado: más riesgo de <strong>otitis</strong>.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band band--soft" id="oi-dentro"><div class="wrap">
+<h2>Oído medio e interno, de cerca</h2>
+<p class="lead">Del 1 al 6, los números siguen el camino del sonido.</p>
+<div class="uglam" id="oi-l-med">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 740 430" role="group" aria-label="Oído medio e interno ampliados: tímpano, martillo, yunque, estribo, ventana oval, cóclea, aparato vestibular, cavidad timpánica y trompa auditiva. Cada parte se puede pulsar.">
+<path d="M572 176 H740 V286 H570 Q552 228 572 176 Z" fill="var(--ext)" fill-opacity=".18"/>
+<text class="note" x="728" y="236" text-anchor="end">← entra el sonido</text>
+<text class="note" x="12" y="20">← interior del cráneo</text>
+<text class="note" x="270" y="420" text-anchor="end">hacia la nasofaringe</text>
+<path d="M150 250 Q110 240 60 240 M60 240 l10 -6 M60 240 l10 6" fill="none" stroke="var(--mute)" stroke-width="2" stroke-linecap="round"/>
+<text class="note" x="12" y="226">impulsos al cerebro</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info oilt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+<h3 style="margin-top:28px;color:var(--med)">Oído medio</h3>
+<div class="comp oicards cz" style="margin-top:10px">
+<div class="cc" style="--c:var(--tim)"><h4>Tímpano</h4><p class="vb">Vibra</p><p>O <b>membrana timpánica</b>. Separa el oído <b>externo</b> del <b>medio</b>.</p></div>
+<div class="cc" style="--c:var(--mar)"><h4>Huesecillos</h4><p class="vb">Amplifican</p><p><b>Martillo</b>, <b>yunque</b> y <b>estribo</b>: una cadena del <b>tímpano</b> a la <b>ventana oval</b>.</p></div>
+<div class="cc" style="--c:var(--tro)"><h4>Trompa auditiva</h4><p class="vb">Equilibra la presión</p><p>O trompa de <b>Eustaquio</b>. Conecta con la <b>nasofaringe</b>. Puede ser vía de entrada de <b>infecciones</b>.</p></div>
+</div>
+<h3 style="margin-top:28px;color:var(--int)">Oído interno: el laberinto</h3>
+<p class="cz">Es un sistema <b>cerrado</b> de conductos y cavidades <b>membranosas</b> que contiene <b>líquido</b>. Transforma el sonido y los cambios de <b>posición de la cabeza</b> en <b>impulsos nerviosos</b>, que interpreta el <b>cerebro</b>.</p>
+<div class="comp oicards cz" style="margin-top:10px">
+<div class="cc" style="--c:var(--coc)"><h4>Cóclea</h4><p class="vb">Oye</p><p>Responsable de la <b>audición</b>.</p><p>El oído de perros y gatos es muy <b>sensible</b>: percibe frecuencias mucho <b>más altas</b> que el humano.</p></div>
+<div class="cc" style="--c:var(--ves)"><h4>Aparato vestibular</h4><p class="vb">Equilibra</p><p>Mantiene la <b>orientación</b>, el <b>equilibrio</b>, la <b>postura</b> y la <b>coordinación</b> de movimientos.</p><p>Si falla: <b>pérdida de equilibrio</b>, <b>cabeza inclinada</b> o <b>nistagmo</b> (los ojos se mueven de forma anormal).</p></div>
+</div>
+<div class="oihooks">
+<div class="hook" style="--c:var(--mar)"><h3>MA · YU · ES</h3><p>El <strong>MA</strong>rtillo golpea el <strong>YU</strong>nque y el <strong>ES</strong>tribo pisa la ventana.</p></div>
+<div class="hook" style="--c:var(--int)"><h3>Caracol y Vertical</h3><p><strong>C</strong>óclea = <strong>C</strong>aracol, el que oye. <strong>V</strong>estibular = <strong>V</strong>ertical, el que te mantiene derecho.</p></div>
+</div>
+<p style="margin-top:16px">El fallo del equilibrio ya lo viste en <a href="#nervioso" style="color:var(--ves)">sistema nervioso</a>: es el síndrome vestibular. Si la lesión está en el oído interno, es periférico.</p>
+<h3 style="margin-top:28px">¿Cóclea o aparato vestibular?</h3>
+<div class="clasif" id="oi-c-int"></div>
+</div></section>
+
+<section class="band" id="oi-camino"><div class="wrap">
+<h2>El camino del sonido</h2>
+<div class="flow oiflow cz">
+<span style="--c:var(--pab)"><b>Pabellón</b><small>capta</small></span><i>→</i>
+<span style="--c:var(--cve)"><b>Conducto en L</b><small>conduce</small></span><i>→</i>
+<span style="--c:var(--tim)"><b>Tímpano</b><small>vibra</small></span><i>→</i>
+<span style="--c:var(--mar)"><b>Martillo</b><small>transmite</small></span><i>→</i>
+<span style="--c:var(--yun)"><b>Yunque</b><small>transmite</small></span><i>→</i>
+<span style="--c:var(--est)"><b>Estribo</b><small>transmite</small></span><i>→</i>
+<span style="--c:var(--ova)"><b>Ventana oval</b><small>deja pasar</small></span><i>→</i>
+<span style="--c:var(--coc)"><b>Cóclea</b><small>traduce a impulsos</small></span><i>→</i>
+<span style="--c:var(--int)"><b>Cerebro</b><small>interpreta</small></span>
+</div>
+<h3 style="margin-top:28px">Ahora, de memoria</h3>
+<p class="mute">Toca las piezas en orden. Si te equivocas, la ficha tiembla y sigues intentándolo.</p>
+<div class="tools"><div class="seg" id="oioseg" role="group" aria-label="Qué ordenar">
+<button type="button" data-p="sonido" aria-pressed="true">Sonido: de la oreja al cerebro</button>
+<button type="button" data-p="equilibrio" aria-pressed="false">Equilibrio: del giro al cerebro</button>
+</div></div>
+<ol class="ugseq" id="oiseq"></ol>
+<div class="chips ugpool" id="oipool"></div>
+<p class="ugstat" id="oiostat" aria-live="polite"></p>
+</div></section>
+
+<section class="band band--soft" id="oi-otitis"><div class="wrap">
+<h2>Otitis: la inflamación del oído</h2>
+<p class="cz">Es muy frecuente en <b>perros</b> y también se da en <b>gatos</b>. Se llama según la parte afectada:</p>
+<div class="comp oicards cz" style="margin-top:10px">
+<div class="cc" style="--c:var(--ext)"><h4>Otitis externa</h4><p>Oído <b>externo</b>. Es la <b>más común</b>.</p></div>
+<div class="cc" style="--c:var(--med)"><h4>Otitis media</h4><p>Oído <b>medio</b>. Caso <b>más grave</b>.</p></div>
+<div class="cc" style="--c:var(--int)"><h4>Otitis interna</h4><p>Oído <b>interno</b>. Caso <b>más grave</b>.</p></div>
+</div>
+<h3 style="margin-top:28px">Causas: ¡VA el CHIP!</h3>
+<ul class="oichip cz">
+<li><strong>V</strong><span>Mala <b>ventilación</b> del conducto</span></li>
+<li><strong>A</strong><span><b>Alergias</b></span></li>
+<li><strong>C</strong><span><b>Cuerpos extraños</b>, como las <b>espigas</b></span></li>
+<li><strong>H</strong><span>Exceso de <b>humedad</b></span></li>
+<li><strong>I</strong><span><b>Infecciones</b> por <b>bacterias</b> o <b>levaduras</b></span></li>
+<li><strong>P</strong><span><b>Parásitos</b>, como los <b>ácaros</b></span></li>
+</ul>
+<h3 style="margin-top:28px">Signos y tratamiento</h3>
+<div class="comp oicards cz" style="margin-top:10px">
+<div class="cc" style="--c:var(--ext)"><h4>Signos frecuentes</h4><p class="vb">Se ve, se huele, duele</p><ul><li>Lo ves: <b>sacude la cabeza</b>, se <b>rasca</b>, <b>enrojecimiento</b> y <b>secreción</b>.</li><li>Lo hueles: <b>mal olor</b>.</li><li>Lo siente el animal: <b>dolor</b>.</li></ul></div>
+<div class="cc" style="--c:var(--oti)"><h4>Casos más graves</h4><p class="vb">Se tuerce y se cae</p><ul><li>Afectan al oído <b>medio o interno</b>.</li><li><b>Pérdida de equilibrio</b>.</li><li><b>Inclinación de la cabeza</b>.</li></ul></div>
+<div class="cc" style="--c:var(--int)"><h4>Tratamiento</h4><p class="vb">Según la causa</p><ul><li><b>Limpieza</b> del oído.</li><li><b>Medicamentos</b> específicos.</li><li>Un buen <b>diagnóstico</b> evita complicaciones y <b>recurrencias</b>.</li></ul></div>
+</div>
+<h3 style="margin-top:28px">¿Causa, signo o tratamiento?</h3>
+<div class="clasif" id="oi-c-oti"></div>
+</div></section>
+
+<section class="band"><div class="wrap quiz" data-quiz="oido">
+<h2>Ponte a prueba: oído</h2>
+</div></section>
+
+</div>
+
+<!-- ============ 12. GLOSARIO ============
      Los términos están en js/temas/glosario.js: de ahí salen la lista,
      las flashcards y el test. -->
 <div class="panel" id="p-glosario" hidden>

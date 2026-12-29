@@ -1,0 +1,93 @@
+/* =========================================================
+   11. Oído
+   Solo lo propio de este tema. Láminas (.uglam), juegos (.ugseq,
+   .clasif), tarjetas (.cc) y .hook están en components.css.
+   ========================================================= */
+
+/* ---------- Colores: los mismos subrayados que en los apuntes ----------
+   externo = verdes, medio = azules, interno = morados y rosas */
+#p-oido {
+  --ext: light-dark(#1b7a4b, #7fdcab);  --pab: light-dark(#4b8f3a, #a9e08f);
+  --cve: light-dark(#1b7a4b, #7fdcab);  --cho: light-dark(#0c6b5f, #5fd6c4);
+  --med: light-dark(#3a4fc4, #a3b4ff);  --tim: light-dark(#0b6fb8, #7cc8ff);
+  --mar: light-dark(#1d4ed8, #8fb4ff);  --yun: light-dark(#0e7490, #67d5ea);
+  --est: light-dark(#4f46a5, #b8b2ff);  --ova: light-dark(#0f5e9c, #a5d8ff);
+  --cav: light-dark(#5a78d6, #9dbcff);  --bul: light-dark(#475a8f, #b6c6ee);
+  --tro: light-dark(#2b7fa3, #8ad7f5);
+  --int: light-dark(#8a35b0, #dba6f5);  --coc: light-dark(#b0268f, #ff9fe3);
+  --ves: light-dark(#7440c9, #c9b0ff);
+  --oti: light-dark(#b3261e, #ff938b);  --agu: light-dark(#0b7a94, #7ddcf0);
+}
+/* sobre fondo oscuro (banda de entrada, ficha .info): siempre la versión clara */
+#p-oido .oilt {
+  --ext:#7fdcab; --pab:#a9e08f; --cve:#7fdcab; --cho:#5fd6c4;
+  --med:#a3b4ff; --tim:#7cc8ff; --mar:#8fb4ff; --yun:#67d5ea; --est:#b8b2ff;
+  --ova:#a5d8ff; --cav:#9dbcff; --bul:#b6c6ee; --tro:#8ad7f5;
+  --int:#dba6f5; --coc:#ff9fe3; --ves:#c9b0ff;
+}
+
+/* ---------- Banda de entrada: de fuera adentro ---------- */
+.oitres { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 18px; overflow: hidden; border: 2px solid #ffffff2e; }
+.oitres li { padding: 18px 20px; background: color-mix(in srgb, var(--c) 20%, #0a2440); border-top: 10px solid var(--c); --czb: color-mix(in srgb, var(--c) 55%, transparent); }
+.oitres h3 { margin: 0 0 4px; color: var(--c); font-size: 20px; }
+.oitres .vb { margin: 0 0 8px; font: 800 24px/1.1 Manrope, sans-serif; color: #fff; }
+.oitres p { margin: 0; color: #e6edf3; }
+@media (max-width: 640px) { .oitres { grid-template-columns: 1fr; } .oitres li { border-top: 0; border-left: 10px solid var(--c); padding: 14px; } }
+
+/* ---------- Láminas ---------- */
+#p-oido .uglam svg { background: var(--bg); border: 1px solid var(--line); }
+#p-oido .ugl text { stroke: var(--bg); }
+#p-oido .uglam .hueso { fill: var(--bone); stroke: var(--bline); stroke-width: 1.2; }
+#p-oido .uglam .fondo { fill: var(--dog); fill-opacity: .45; }
+/* oído completo: con tres colores, los rellenos van suaves para que se vean las piezas de encima */
+#oi-l-ear .ugst:not(.on, .ok, .bad) .m:not(.t) { fill-opacity: .32; }
+#oi-l-ear .ugst .m.t { stroke-opacity: 1; }
+.oiley { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; font-weight: 600; }
+.oiley span { display: inline-flex; align-items: center; gap: 8px; color: var(--c); }
+.oiley i { width: 16px; height: 16px; border-radius: 4px; background: var(--c); }
+/* al marcar una parte, las demás se atenúan para que destaque */
+#p-oido .uglam svg:has(.ugst.on) .ugst:not(.on) { opacity: .45; }
+
+/* ---------- Tarjetas ---------- */
+.oicards { margin-top: 20px; }
+.band:not(.band--soft) .oicards .cc { background: color-mix(in srgb, var(--c) 7%, var(--bg)); }
+.oicards .cc p { margin: 0 0 6px; font-size: 15px; }
+.oicards .cc p.vb { font-size: 14px; }
+.oicards .cc h4 { color: var(--c); }
+.oihooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 16px; }
+
+/* ---------- Las tres partes frente a frente ---------- */
+.oivs { --a: var(--ext); --b: var(--med); --d: var(--int); }
+.oivs :is(th, td):nth-child(2) { background: color-mix(in srgb, var(--a) 10%, var(--bg)); --czb: color-mix(in srgb, var(--a) 45%, transparent); }
+.oivs :is(th, td):nth-child(3) { background: color-mix(in srgb, var(--b) 10%, var(--bg)); --czb: color-mix(in srgb, var(--b) 45%, transparent); }
+.oivs :is(th, td):nth-child(4) { background: color-mix(in srgb, var(--d) 10%, var(--bg)); --czb: color-mix(in srgb, var(--d) 45%, transparent); }
+.oivs th:nth-child(2) { color: var(--a); }
+.oivs th:nth-child(3) { color: var(--b); }
+.oivs th:nth-child(4) { color: var(--d); }
+.oivs td:first-child { font: 700 16px Manrope, sans-serif; }
+@media (max-width: 600px) { .oivs.stack td:first-child { padding-inline-start: 0; } .oivs.stack td:first-child::before { display: none; } }
+
+/* ---------- Oreja erguida / caída ---------- */
+.oiore { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; margin: 14px 0 4px; }
+@media (max-width: 800px) { .oiore { grid-template-columns: 1fr; } }
+.oiore svg { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+.oiore svg text { font: 600 14px Inter, sans-serif; fill: var(--ink); }
+.oiore .tubo { fill: none; stroke: var(--cho); stroke-width: 34; stroke-linejoin: round; stroke-opacity: .45; }
+.oiore .tubo.v { stroke: var(--cve); }
+.oiore .pab { fill: var(--pab); fill-opacity: .6; stroke: var(--pab); stroke-width: 2; }
+.oiore .aire { fill: none; stroke: var(--agu); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.oiore .gota { fill: var(--agu); }
+.oiore .suc { fill: #8a5a2b; }
+.oiore .caida, .oiore .on .ergu { display: none; }
+.oiore .on .caida { display: inline; }
+.oiore p { margin: 10px 0 0; }
+
+/* ---------- Camino del sonido ---------- */
+.oiflow { gap: 8px 6px; }
+.oiflow span { --czb: color-mix(in srgb, var(--c) 45%, transparent); }
+.oiflow small { display: block; font-weight: 500; font-size: 13px; color: var(--mute); }
+
+/* ---------- Otitis: causas (VA CHIP) ---------- */
+.oichip { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.oichip li { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.oichip strong { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--oti); color: var(--bg); font: 800 20px Manrope, sans-serif; }
