@@ -10,7 +10,7 @@
 /* ---------- Menú de temas ----------
    Cada pestaña: icono con el color del tema (--tc) + número + nombre.
    Tres nombres posibles según el ancho:
-     .tab__long  (≥1900px)  "Sistema cardiovascular"
+     .tab__long  (≥2100px)  "Sistema cardiovascular"
      .tab__short (por defecto) "Cardiovascular"
      .tab__tiny  (opcional, tablet) "Cardio"                 */
 .tabs {
@@ -23,7 +23,7 @@
   position: relative;
   list-style: none; margin: 0 auto; padding: 0;
   max-width: 1240px;
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px;
+  display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px;
 }
 .tab {
   --tc: #9fb6cf;
@@ -64,25 +64,30 @@
   height: 3px; border-radius: 3px; background: var(--acc);
 }
 
-/* tablet (iPad vertical y horizontal): nombres cortos para que quepan las 12 */
+/* tablet (iPad vertical y horizontal): nombres cortos para que quepan las 13 */
 @media (max-width: 1299px) {
-  .tab { font-size: 13.5px; }
+  .tabs { padding-inline: 10px; }
+  .tab { font-size: 13.5px; padding-inline: 2px; }
   .tabs__list { gap: 4px; }
+}
+@media (max-width: 1699px) {
   .tab:has(.tab__tiny) .tab__short { display: none; }
   .tab__tiny { display: inline; }
 }
 
-/* iPad vertical: 12 temas no caben en una fila legible, así que van en dos filas de 6 */
+/* iPad vertical: 13 temas no caben en una fila legible, así que van en dos filas (7 + 6) */
 @media (min-width: 700px) and (max-width: 999px) {
-  :root { --tabs-h: 110px; }
+  :root { --tabs-h: 128px; }
   .tabs { padding: 6px 10px; }
-  .tabs__list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px 4px; }
-  .tab { flex-direction: row; justify-content: flex-start; gap: 9px; min-height: 48px; padding: 5px 4px; }
+  .tabs__list { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px 4px; }
+  .tab { gap: 3px; min-height: 54px; padding: 4px 2px 7px; }
   .tab__icon { width: 28px; height: 28px; }
 }
 
+@media (min-width: 1700px) { .tabs__list { max-width: 1640px; } }
+
 /* escritorio ancho: fila con icono al lado y nombre completo */
-@media (min-width: 1900px) {
+@media (min-width: 2100px) {
   :root { --tabs-h: 70px; }
   .tabs__list { display: flex; max-width: none; }
   .tabs__list > li { flex: 1 1 auto; min-width: min-content; }

@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/temas/nervioso.css">
 <link rel="stylesheet" href="css/temas/piel.css">
 <link rel="stylesheet" href="css/temas/oido.css">
+<link rel="stylesheet" href="css/temas/ojo.css">
 <link rel="stylesheet" href="css/temas/glosario.css">
 
 <!-- Scripts (defer = se ejecutan en este orden cuando el HTML ya está cargado) -->
@@ -42,6 +43,7 @@
 <script defer src="js/temas/nervioso.js"></script>
 <script defer src="js/temas/piel.js"></script>
 <script defer src="js/temas/oido.js"></script>
+<script defer src="js/temas/ojo.js"></script>
 <script defer src="js/temas/glosario.js"></script>
 <script defer src="js/quiz.js"></script>
 <script defer src="js/repaso.js"></script>
@@ -74,6 +76,7 @@
 <symbol id="t-nervioso" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 8.5L4 3.5M8.5 8.5L2.5 9.5M8.5 8.5L6 15M8.5 8.5L13 3M8.5 8.5C13 12 13 15 17 17.5M17 17.5L21.5 16M17 17.5L16.5 21.5M17 17.5L21 20.5"/></g><circle cx="8.5" cy="8.5" r="3.8" fill="currentColor"/></symbol>
 <symbol id="t-piel" viewBox="0 0 24 24"><path d="M2.5 11h19v3q-2.4 2-4.8 0t-4.7 0-4.7 0-4.8 0z" fill="currentColor"/><path d="M2.5 20.5h19M9.5 18.5L15.5 2.5M6 8.5L8.5 3M17 8.5L20 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="t-oido" viewBox="0 0 24 24"><path d="M6 9.5a6.3 6.3 0 0 1 12.6 0c0 4.6-4.3 5.2-4.6 8.6-.3 4.4-6.200 4.700-6.800.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9.600 10a2.800 2.800 0 0 1 5.500 0c0 2.300-2.700 2.200-2.700 4.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="t-ojo" viewBox="0 0 24 24"><path d="M1.500 12Q12 0 22.500 12Q12 24 1.500 12Z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
 <symbol id="t-glosario" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="currentColor"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 11.5h5" stroke="var(--deep)" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 <ol class="tabs__list">
@@ -88,7 +91,8 @@
 <li><a class="tab" href="#nervioso" style="--tc:#fcd34d"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-nervioso"/></svg><span class="tab__num">9</span></span><span class="tab__long">Sistema nervioso</span><span class="tab__short">Nervioso</span></a></li>
 <li><a class="tab" href="#piel" style="--tc:#eab8a0"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-piel"/></svg><span class="tab__num">10</span></span><span class="tab__long">Piel</span><span class="tab__short">Piel</span></a></li>
 <li><a class="tab" href="#oido" style="--tc:#b9e45c"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-oido"/></svg><span class="tab__num">11</span></span><span class="tab__long">Oído</span><span class="tab__short">Oído</span></a></li>
-<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">12</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
+<li><a class="tab" href="#ojo" style="--tc:#dbe7f5"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-ojo"/></svg><span class="tab__num">12</span></span><span class="tab__long">Ojo</span><span class="tab__short">Ojo</span></a></li>
+<li><a class="tab" href="#glosario" style="--tc:#f9a8d4"><span class="tab__icon" aria-hidden="true"><svg><use href="#t-glosario"/></svg><span class="tab__num">13</span></span><span class="tab__long">Glosario</span><span class="tab__short">Glosario</span></a></li>
 </ol>
 </nav>
 
@@ -2529,7 +2533,241 @@
 
 </div>
 
-<!-- ============ 12. GLOSARIO ============
+<!-- ============ 12. OJO ============
+     Láminas, ordenar, clasificar y test: js/temas/ojo.js -->
+<div class="panel" id="p-ojo" hidden>
+
+<section class="band band--dark ojlt cz"><div class="wrap">
+<h2>Ojo: sigue la luz y lo entenderás</h2>
+<p class="sub">Es el <b>órgano de la visión</b>. Lo forman el <b>globo ocular</b> y sus <b>anejos</b> (músculos oculares, párpados y aparato lagrimal), alojados casi todos en la <b>órbita ocular</b>. La luz atraviesa el globo en este orden:</p>
+<ol class="ojluz">
+<li style="--c:var(--cor)"><h3>1. Córnea</h3><p>La <b>ventana</b>: deja entrar la luz.</p></li>
+<li style="--c:var(--acu)"><h3>2. Humor acuoso</h3><p>El <b>agua</b>: mantiene la <b>presión</b>.</p></li>
+<li style="--c:var(--iri)"><h3>3. Iris</h3><p>La <b>cortina</b>: regula cuánta luz entra.</p></li>
+<li style="--c:var(--cri)"><h3>4. Cristalino</h3><p>La <b>lente</b>: cambia de <b>forma</b>.</p></li>
+<li style="--c:var(--vit)"><h3>5. Humor vítreo</h3><p>El <b>relleno</b>: sujeta la <b>retina</b>.</p></li>
+<li style="--c:var(--ret)"><h3>6. Retina</h3><p>La <b>pantalla</b>: recibe la luz.</p></li>
+</ol>
+<p class="hint">Los colores son los de tus subrayados. Más abajo, cada enfermedad lleva el color de la parte del ojo que falla.</p>
+</div></section>
+
+<section class="band" id="oj-globo"><div class="wrap">
+<h2>El globo ocular por dentro</h2>
+<p class="lead">Toca cada parte o su número. Cuando lo tengas, pasa a <strong>¿Dónde está?</strong> o a <strong>¿Qué es?</strong>: lo que falles vuelve a salir al final.</p>
+<div class="uglam" id="oj-l-glo">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 760 500" role="group" aria-label="Corte del globo ocular: córnea, humor acuoso, iris, cristalino, humor vítreo, retina, tapetum lucidum, pupila, cuerpo ciliar, coroides, esclerótica y nervio óptico. Cada parte se puede pulsar.">
+<text class="note" x="12" y="255">luz →</text><path d="M56 251H150M140 244l10 7l-10 7" fill="none" stroke="var(--acu)" stroke-width="3" stroke-linecap="round"/>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info ojlt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+<div class="hook" style="--c:var(--cor);margin-top:16px"><h3>Cada Amigo Invita: Café, Vino y Ron</h3><p><strong>C</strong>órnea, humor <strong>A</strong>cuoso, <strong>I</strong>ris, <strong>C</strong>ristalino, humor <strong>V</strong>ítreo y <strong>R</strong>etina: el orden de la luz.</p></div>
+</div></section>
+
+<section class="band band--soft" id="oj-partes"><div class="wrap">
+<h2>Parte por parte</h2>
+<div class="comp ojcards cz">
+<div class="cc" style="--c:var(--cor)"><h4>Córnea</h4><p class="vb">Deja pasar</p><p>La zona <b>más externa</b>. Membrana <b>gruesa y transparente</b>.</p></div>
+<div class="cc" style="--c:var(--iri)"><h4>Iris</h4><p class="vb">Regula</p><p>Parte de la estructura <b>vascular</b>. Está entre la <b>córnea</b> y el <b>cristalino</b>.</p></div>
+<div class="cc" style="--c:var(--cri)"><h4>Cristalino</h4><p class="vb">Cambia de forma</p><p><b>Sólido</b>, <b>elástico</b> y <b>biconvexo</b>. Sus fibras forman capas <b>concéntricas</b>, como una <b>cebolla</b>.</p></div>
+<div class="cc" style="--c:var(--tap)"><h4>Tapetum lucidum</h4><p class="vb">Refleja</p><p>En el fondo del ojo. <b>Celular</b> y <b>avascular</b>. Refleja la luz en <b>muchos colores</b>: <b>adaptación nocturna</b>.</p></div>
+</div>
+<h3 style="margin-top:28px">Los dos humores</h3>
+<table class="stack ojvs cz">
+<thead><tr><th></th><th>Humor acuoso</th><th>Humor vítreo</th></tr></thead>
+<tbody>
+<tr><td>Dónde</td><td>Entre la <b>córnea</b> y el <b>cristalino</b></td><td>Entre el <b>cristalino</b> y la <b>retina</b></td></tr>
+<tr><td>Qué hace</td><td>Mantiene la <b>presión intraocular</b></td><td>Sujeta la retina contra la <b>coroides</b></td></tr>
+<tr><td>¿Se renueva?</td><td><b>Sí</b>, continuamente</td><td><b>No</b> continuamente</td></tr>
+</tbody>
+</table>
+<div class="ojhooks">
+<div class="hook" style="--c:var(--acu)"><h3>Acuoso: Agua y Adelante</h3><p>Es claro como el agua y está delante del cristalino.</p></div>
+<div class="hook" style="--c:var(--vit)"><h3>Vítreo: Viejo</h3><p>No se reemplaza: es siempre el mismo. Está detrás.</p></div>
+</div>
+<h3 style="margin-top:28px">¿Por qué brillan los ojos de noche?</h3>
+<div class="ojint">
+<svg viewBox="0 0 520 240" data-on="dia" role="img" aria-label="Ojo de frente. De día la pupila es pequeña; de noche es grande y brilla por el reflejo del tapetum.">
+<rect data-v="noche" width="520" height="240" fill="#0b1626"/>
+<path d="M90 124Q260 -24 430 124Q260 262 90 124Z" fill="#f7f4ee" stroke="#4a3a34" stroke-width="6"/>
+<circle cx="260" cy="118" r="70" fill="var(--iri)"/>
+<circle data-v="dia" cx="260" cy="118" r="18" fill="#111"/>
+<g data-v="noche"><circle cx="260" cy="118" r="54" fill="#1b5e4b"/><circle cx="260" cy="118" r="42" fill="#5ff0b0"/><circle cx="260" cy="118" r="22" fill="#e9ffd0"/></g>
+<text data-v="dia" x="16" y="28">Pupila pequeña</text><text data-v="noche" x="16" y="28" style="fill:#fff">Pupila grande y brillo del tapetum</text>
+</svg>
+<div>
+<div class="seg" role="group" aria-label="Cantidad de luz"><button type="button" data-t="dia" aria-pressed="true">De día</button><button type="button" data-t="noche" aria-pressed="false">De noche</button></div>
+<p data-x="dia">Hay mucha luz: el <strong>iris</strong> se cierra y la pupila queda pequeña.</p>
+<p data-x="noche" hidden>Hay poca luz: el <strong>iris</strong> se abre. La que entra rebota en el <strong>tapetum</strong> y pasa otra vez por las células receptoras: se aprovecha dos veces.</p>
+</div>
+</div>
+<h3 style="margin-top:28px">¿De qué parte hablo?</h3>
+<div class="clasif" id="oj-c-ana"></div>
+</div></section>
+
+<section class="band" id="oj-anejos"><div class="wrap">
+<h2>Los anejos: proteger, lubricar y mover</h2>
+<p class="cz">Son la <b>fascia orbitaria</b>, los <b>músculos oculares</b>, los <b>párpados</b> y el <b>aparato lagrimal</b>. Los músculos mueven el globo y están inervados por <b>pares craneales</b>.</p>
+<div class="uglam" id="oj-l-ane">
+<div class="tools">
+<div class="seg" role="group" aria-label="Modo de estudio"><button type="button" data-m="explore" aria-pressed="true">Explorar</button><button type="button" data-m="where" aria-pressed="false">¿Dónde está?</button><button type="button" data-m="which" aria-pressed="false">¿Qué es?</button></div>
+<label><input type="checkbox" class="uglbl"> Mostrar todos los nombres</label>
+<label><input type="checkbox" class="ugcol" checked> Colores</label>
+</div>
+<div class="sk">
+<div>
+<svg viewBox="0 0 720 440" role="group" aria-label="Ojo de frente con sus anejos: párpados superior e inferior, membrana nictitante, glándulas lagrimales, conductos lagrimales y cavidad nasal. Cada parte se puede pulsar.">
+<path d="M270 243Q404 88 578 218Q424 342 270 243Z" fill="#fff" stroke="var(--gri)" stroke-width="2"/><circle cx="432" cy="212" r="60" fill="#9a6b34"/><circle cx="432" cy="212" r="26" fill="#111"/><text class="note" x="12" y="20">← nariz (medial)</text><text class="note" x="708" y="20" text-anchor="end">oreja (lateral) →</text>
+<g class="ugdyn"></g>
+</svg>
+</div>
+<div class="side"><div class="info ojlt" aria-live="polite"></div><div class="uglist"></div></div>
+</div>
+</div>
+<div class="comp ojcards cz">
+<div class="cc" style="--c:var(--par)"><h4>Párpados</h4><p class="vb">Protegen y reparten</p><ul><li>Dos pliegues <b>músculo-fibrosos</b>.</li><li>Nacen en los márgenes <b>óseos</b> de la órbita.</li><li>El <b>superior</b> es más amplio y móvil.</li></ul></div>
+<div class="cc" style="--c:var(--lag)"><h4>Aparato lagrimal</h4><p class="vb">Produce y drena</p><ul><li>La lágrima <b>lubrica</b>, <b>limpia</b> y <b>protege</b>.</li><li>Glándulas: <b>lagrimal principal</b>, de la <b>membrana nictitante</b> y <b>accesorias</b>.</li><li>Drena a la <b>cavidad nasal</b>.</li></ul></div>
+<div class="cc" style="--c:var(--nic)"><h4>Membrana nictitante</h4><p class="vb">El tercer párpado</p><ul><li>Tejido <b>conectivo</b>.</li><li>En el ángulo <b>interno (medial)</b>.</li><li><b>Protege</b> y distribuye la lágrima.</li></ul></div>
+</div>
+<h3 style="margin-top:28px">Las tres capas del párpado, de fuera adentro</h3>
+<div class="flow cz">
+<span style="--c:var(--par)"><b>Piel</b></span><i>→</i>
+<span style="--c:var(--nic)"><b>Músculo-fibrosa</b>: mueve</span><i>→</i>
+<span style="--c:var(--cnj)"><b>Conjuntiva palpebral</b>: mucosa que toca el ojo</span>
+</div>
+</div></section>
+
+<section class="band band--soft" id="oj-ordena"><div class="wrap">
+<h2>Ponlo en orden</h2>
+<p class="lead">Toca las piezas en orden. Si te equivocas, la ficha tiembla y sigues intentándolo.</p>
+<div class="tools"><div class="seg" id="ojoseg" role="group" aria-label="Qué ordenar" style="background:var(--bg)">
+<button type="button" data-p="luz" aria-pressed="true">Camino de la luz</button>
+<button type="button" data-p="lagrima" aria-pressed="false">Camino de la lágrima</button>
+<button type="button" data-p="parpado" aria-pressed="false">Capas del párpado</button>
+</div></div>
+<ol class="ugseq" id="ojseq"></ol>
+<div class="chips ugpool" id="ojpool"></div>
+<p class="ugstat" id="ojostat" aria-live="polite"></p>
+</div></section>
+
+<section class="band" id="oj-idea"><div class="wrap">
+<h2>Patologías: pregunta siempre qué parte falla</h2>
+<p>Si sabes qué hace cada parte, la enfermedad se deduce sola. Y el tratamiento también: consiste en devolverle al ojo lo que ha perdido.</p>
+<table class="stack ojtab cz">
+<thead><tr><th>Patología</th><th>Qué parte falla</th><th>Qué le pasa</th><th>Tratamiento (ampliación)</th></tr></thead>
+<tbody>
+<tr style="--c:var(--cnj)"><td>Conjuntivitis</td><td>Conjuntiva</td><td>Se <b>inflama</b></td><td>Quitar la <b>causa</b> y colirio</td></tr>
+<tr style="--c:var(--acu)"><td>Glaucoma</td><td>Presión del humor acuoso</td><td><b>Sube</b> y daña el nervio</td><td><b>Bajar la presión</b>, urgente</td></tr>
+<tr style="--c:var(--cri)"><td>Catarata</td><td>Cristalino</td><td>Se vuelve <b>opaco</b></td><td><b>Cirugía</b>: cambiar la lente</td></tr>
+<tr style="--c:var(--cor)"><td>Úlcera corneal</td><td>Córnea</td><td>Tiene una <b>herida</b></td><td><b>Antibiótico</b>, analgesia y collar</td></tr>
+<tr style="--c:var(--lag)"><td>Ojo seco</td><td>Lágrima</td><td>Hay <b>poca</b></td><td><b>Ciclosporina</b> y lágrima artificial</td></tr>
+<tr style="--c:var(--par)"><td>Entropión</td><td>Párpado</td><td>Va hacia <b>dentro</b></td><td><b>Cirugía</b></td></tr>
+<tr style="--c:var(--nic)"><td>Ectropión</td><td>Párpado</td><td>Va hacia <b>fuera</b></td><td><b>Lubricar</b>; si es grave, cirugía</td></tr>
+</tbody>
+</table>
+<p class="mute">Tus apuntes explican qué es cada patología, pero no cómo se trata. Todo lo que lleva la etiqueta «Ampliación» es información añadida para que lo entiendas: el tratamiento lo decide siempre el veterinario.</p>
+</div></section>
+
+<section class="band band--soft" id="oj-pat"><div class="wrap">
+<h2>Cinco patologías, una a una</h2>
+<article class="ojpat cz" style="--c:var(--cnj)">
+<div class="hd"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 42 Q60 -8 112 42 Q60 86 8 42Z" fill="#f6a9a2" stroke="#4a3a34" stroke-width="3"/><circle cx="60" cy="39" r="21" fill="#9a6b34"/><circle cx="60" cy="39" r="10" fill="#111"/><circle cx="67" cy="32" r="3" fill="#fff"/><path d="M16 42q8 -6 16 -2M20 47q8 2 14 -2M104 42q-8 -6 -16 -2M100 47q-8 2 -14 -2" fill="none" stroke="#c0261c" stroke-width="1.8"/><path d="M14 50q-6 9 0 12q6 -3 0 -12" fill="#d9c04a"/><path d="M24 57q-6 9 0 12q6 -3 0 -12" fill="#d9c04a"/></svg><div><h3>Conjuntivitis</h3><p class="cl">La funda del ojo está irritada, como una piel quemada por el sol.</p></div></div>
+<div class="dos">
+<dl><dt>Qué falla</dt><dd>La <b>conjuntiva</b>: la membrana que recubre el ojo y el <b>interior de los párpados</b>. Está <b>inflamada</b>.</dd><dt>Por qué</dt><dd><b>Infecciones</b>, <b>alergias</b> o <b>irritantes</b>. Es muy común.</dd><dt>Qué ves</dt><dd><b>Enrojecimiento</b>, <b>secreción</b> y molestias.</dd></dl>
+<div class="ojtra"><h4>Cómo se trata <span class="pill">Ampliación</span></h4><ul><li>Primero, buscar la <b>causa</b> y quitarla: polvo, cuerpo extraño, párpado mal colocado…</li><li>Infección: <b>colirio</b> antibiótico o antiviral, según el microbio. En gatos es frecuente el herpesvirus.</li><li>Alergia: colirio <b>antiinflamatorio</b>, solo si no hay úlcera.</li></ul><p class="pq">Si solo limpias la secreción, vuelve: la causa sigue ahí.</p></div>
+</div>
+</article>
+<article class="ojpat cz" style="--c:var(--acu)">
+<div class="hd"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 42 Q60 -8 112 42 Q60 86 8 42Z" fill="#fbdcd6" stroke="#4a3a34" stroke-width="3"/><circle cx="60" cy="39" r="21" fill="#9a6b34"/><circle cx="60" cy="39" r="15" fill="#24433d"/><circle cx="67" cy="32" r="3" fill="#fff"/><g stroke="#b3261e" stroke-width="3" fill="none" stroke-linecap="round"><path d="M60 21V8M55 12l5 -5l5 5M60 57V72M55 68l5 5l5 -5M40 39H24M29 34l-5 5l5 5M80 39H96M91 34l5 5l-5 5"/></g></svg><div><h3>Glaucoma<span class="ojurg">Urgencia</span></h3><p class="cl">Un lavabo con el grifo abierto y el desagüe atascado.</p></div></div>
+<div class="dos">
+<dl><dt>Qué falla</dt><dd>Aumenta la <b>presión intraocular</b>. Esa presión aplasta y daña poco a poco el <b>nervio óptico</b>.</dd><dt>Qué ves</dt><dd><b>Dolor intenso</b>. El ojo puede verse más grande, como el del cachorro de tus apuntes.</dd><dt>Si no se trata</dt><dd>Pérdida de visión <b>irreversible</b>.</dd></dl>
+<div class="ojtra"><h4>Cómo se trata <span class="pill">Ampliación</span></h4><ul><li><b>Bajar la presión</b> ya: colirios y, si hace falta, medicación en vena.</li><li>Calmar el <b>dolor</b>.</li><li>Si aún ve, puede hacer falta <b>cirugía</b> para controlar la presión.</li><li>Si el ojo ya está ciego y duele, se puede <b>extirpar</b>: el animal deja de sufrir.</li></ul><p class="pq">El humor acuoso se fabrica sin parar. Si no puede salir, se acumula y la presión sube.</p></div>
+</div>
+</article>
+<article class="ojpat cz" style="--c:var(--cri)">
+<div class="hd"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 42 Q60 -8 112 42 Q60 86 8 42Z" fill="#fff" stroke="#4a3a34" stroke-width="3"/><circle cx="60" cy="39" r="21" fill="#9a6b34"/><circle cx="60" cy="39" r="13" fill="#dfe9f2"/><circle cx="67" cy="32" r="3" fill="#fff"/></svg><div><h3>Catarata</h3><p class="cl">La lente de la cámara se ha empañado por dentro.</p></div></div>
+<div class="dos">
+<dl><dt>Qué falla</dt><dd>El <b>cristalino</b> pierde <b>transparencia</b> y la luz no pasa bien.</dd><dt>Por qué</dt><dd>Es frecuente en animales <b>mayores</b> o con <b>diabetes</b>.</dd><dt>Qué ves</dt><dd>La pupila se ve <b>blanquecina</b>. Visión <b>borrosa</b> o incluso <b>ceguera</b>.</dd></dl>
+<div class="ojtra"><h4>Cómo se trata <span class="pill">Ampliación</span></h4><ul><li><b>Cirugía</b>: se deshace y aspira el cristalino opaco y se pone una <b>lente artificial</b>.</li><li>Los colirios acompañan (antes y después), pero <b>no la quitan</b>.</li><li>Si hay <b>diabetes</b>, también hay que controlarla.</li></ul><p class="pq">Un huevo cocido no vuelve a ser transparente: por eso se cambia la lente.</p></div>
+</div>
+</article>
+<article class="ojpat cz" style="--c:var(--cor)">
+<div class="hd"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 42 Q60 -8 112 42 Q60 86 8 42Z" fill="#fde3df" stroke="#4a3a34" stroke-width="3"/><circle cx="60" cy="39" r="21" fill="#9a6b34"/><circle cx="60" cy="39" r="10" fill="#111"/><circle cx="67" cy="32" r="3" fill="#fff"/><path d="M44 40q4 -8 12 -5q5 6 -1 11q-9 3 -11 -6" fill="#59d943" stroke="#1f7a14" stroke-width="1.5"/><path d="M30 58q-6 9 0 12q6 -3 0 -12" fill="#4fb3d9"/><path d="M42 64q-6 9 0 12q6 -3 0 -12" fill="#4fb3d9"/></svg><div><h3>Úlcera corneal<span class="ojurg">Sin esperar</span></h3><p class="cl">Un raspón en el cristal de la ventana.</p></div></div>
+<div class="dos">
+<dl><dt>Qué falla</dt><dd>Hay una <b>herida</b> en la superficie de la <b>córnea</b>.</dd><dt>Por qué</dt><dd><b>Traumatismos</b>, <b>cuerpos extraños</b> o <b>infecciones</b>.</dd><dt>Qué ves</dt><dd><b>Dolor</b>, <b>lagrimeo</b> y <b>cierre del ojo</b>.</dd></dl>
+<div class="ojtra"><h4>Cómo se trata <span class="pill">Ampliación</span></h4><ul><li>Se detecta con <b>fluoresceína</b>, un colorante que brilla en verde donde falta córnea.</li><li>Colirio <b>antibiótico</b> para que no se infecte y <b>analgesia</b>.</li><li><b>Collar isabelino</b> para que no se rasque.</li><li>Nunca <b>corticoides</b>: impiden cicatrizar. Si es profunda, <b>cirugía</b>.</li></ul><p class="pq">El verde del ojo del gato de tus apuntes parece justo eso: la fluoresceína.</p></div>
+</div>
+</article>
+<article class="ojpat cz" style="--c:var(--lag)">
+<div class="hd"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 42 Q60 -8 112 42 Q60 86 8 42Z" fill="#f3ddd0" stroke="#4a3a34" stroke-width="3"/><circle cx="60" cy="39" r="21" fill="#8d7a5e"/><circle cx="60" cy="39" r="10" fill="#111"/><circle cx="67" cy="32" r="3" fill="#fff"/><path d="M46 24l5 8l-4 6l6 8M72 26l-4 7l5 6l-5 9M22 40l7 -3l5 5M98 40l-7 -3l-5 5" fill="none" stroke="#6b5a4a" stroke-width="1.8"/><path d="M104 60q-7 10 0 14q7 -4 0 -14" fill="none" stroke="#0b7a94" stroke-width="2"/><path d="M94 78L114 58" stroke="#b3261e" stroke-width="3"/></svg><div><h3>Queratoconjuntivitis seca (ojo seco)</h3><p class="cl">Un limpiaparabrisas que roza el cristal sin agua.</p></div></div>
+<div class="dos">
+<dl><dt>Qué falla</dt><dd>Se produce <b>poca lágrima</b>.</dd><dt>Qué provoca</dt><dd><b>Sequedad</b>, <b>inflamación</b> y <b>daño</b> en la superficie ocular.</dd><dt>El nombre</dt><dd><strong>Querato</strong> = córnea, <strong>conjuntiv</strong> = conjuntiva, <strong>itis</strong> = inflamación, <strong>seca</strong> = sin lágrima.</dd></dl>
+<div class="ojtra"><h4>Cómo se trata <span class="pill">Ampliación</span></h4><ul><li>Se mide la lágrima con una tirita de papel: el <b>test de Schirmer</b>.</li><li><b>Ciclosporina</b> en colirio o pomada, para que el ojo vuelva a producir lágrima.</li><li><b>Lágrimas artificiales</b> varias veces al día.</li></ul><p class="pq">Casi siempre es un tratamiento de por vida: controla el problema, pero no lo cura.</p></div>
+</div>
+</article>
+</div></section>
+
+<section class="band" id="oj-parp"><div class="wrap">
+<h2>Entropión y ectropión: el párpado mal colocado</h2>
+<p class="lead">El mismo ojo, visto de lado. Cambia el párpado y mira dónde quedan las pestañas.</p>
+<div class="ojint">
+<svg viewBox="0 0 520 290" data-on="normal" role="img" aria-label="Ojo de perfil con el párpado inferior normal, enrollado hacia dentro o caído hacia fuera.">
+<circle cx="190" cy="140" r="92" fill="var(--soft)" stroke="var(--gri)" stroke-width="4"/><path d="M256 76Q326 140 256 204" fill="var(--cor)" fill-opacity=".25" stroke="var(--cor)" stroke-width="7" stroke-linecap="round"/><path class="lid" d="M214 34Q280 42 294 90"/><path class="lash" d="M300 93l20 -6M298 98l20 2"/>
+<g data-v="normal"><path class="lid" d="M214 246Q280 238 294 190"/><path class="lash" d="M300 187l20 8M298 182l22 0"/><text x="346" y="196">Pestañas hacia fuera</text></g>
+<g data-v="entro"><path class="lid" d="M222 258Q318 266 330 214Q332 188 312 188"/><path class="lash" d="M308 184L288 162M302 190L282 172M312 180L294 152" style="stroke:var(--cnj)"/><text x="350" y="172">Rozan la córnea</text></g>
+<g data-v="ectro"><path d="M240 246Q286 236 298 206L352 234Q310 268 240 262Z" fill="var(--cnj)" fill-opacity=".55"/><path class="lid" d="M222 266Q306 278 346 244Q362 232 374 248"/><path class="lash" d="M380 246l18 -6M380 252l18 6"/><text x="350" y="200">Conjuntiva expuesta</text></g>
+<text x="160" y="146">Ojo</text>
+</svg>
+<div>
+<div class="seg" role="group" aria-label="Posición del párpado"><button type="button" data-t="normal" aria-pressed="true">Normal</button><button type="button" data-t="entro" aria-pressed="false">Entropión</button><button type="button" data-t="ectro" aria-pressed="false">Ectropión</button></div>
+<p data-x="normal">El borde del párpado se apoya en el ojo y las pestañas miran hacia fuera.</p>
+<p data-x="entro" hidden><strong>Hacia dentro.</strong> Las pestañas raspan la córnea en cada parpadeo. De ahí la irritación y las úlceras.</p>
+<p data-x="ectro" hidden><strong>Hacia fuera.</strong> El párpado no tapa bien y el ojo queda expuesto a infecciones e irritaciones.</p>
+</div>
+</div>
+<article class="ojpat cz" style="--c:var(--par)">
+<div class="hd"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 42 Q60 -8 112 42 Q60 86 8 42Z" fill="#fff" stroke="#4a3a34" stroke-width="3"/><circle cx="60" cy="39" r="21" fill="#9a6b34"/><circle cx="60" cy="39" r="10" fill="#111"/><circle cx="67" cy="32" r="3" fill="#fff"/><path d="M10 44Q60 92 110 44Q60 66 10 44Z" fill="#c98f7a" stroke="#4a3a34" stroke-width="2"/><path d="M36 57L40 44M48 60L50 46M60 61V47M72 60L70 46M84 57L80 44" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Entropión</h3><p class="cl">Una persiana enrollada hacia dentro que rasca el cristal.</p></div></div>
+<div class="dos">
+<dl><dt>Qué falla</dt><dd>El párpado se enrolla <b>hacia dentro</b>.</dd><dt>Qué provoca</dt><dd>Las <b>pestañas</b> rozan la <b>córnea</b>: <b>irritación</b> o <b>úlceras</b>.</dd></dl>
+<div class="ojtra"><h4>Cómo se trata <span class="pill">Ampliación</span></h4><ul><li><b>Cirugía</b>: se recoloca el borde del párpado.</li><li>Cachorro muy joven: <b>puntos temporales</b> y se espera a que crezca la cabeza.</li><li>Si ya hay úlcera, se trata también.</li></ul><p class="pq">Es un problema mecánico: las gotas alivian, pero no desenrollan el párpado.</p></div>
+</div>
+</article>
+<article class="ojpat cz" style="--c:var(--nic)">
+<div class="hd"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M8 42 Q60 -8 112 42 Q60 86 8 42Z" fill="#fff" stroke="#4a3a34" stroke-width="3"/><circle cx="60" cy="39" r="21" fill="#9a6b34"/><circle cx="60" cy="39" r="10" fill="#111"/><circle cx="67" cy="32" r="3" fill="#fff"/><path d="M14 46Q60 82 106 46Q60 108 14 46Z" fill="#e4685f" stroke="#4a3a34" stroke-width="2"/></svg><div><h3>Ectropión</h3><p class="cl">Una persiana descolgada que deja la ventana abierta.</p></div></div>
+<div class="dos">
+<dl><dt>Qué falla</dt><dd>El párpado se desplaza <b>hacia fuera</b>.</dd><dt>Qué provoca</dt><dd>El ojo queda más <b>expuesto</b>: predispone a <b>infecciones</b> o <b>irritaciones</b>.</dd></dl>
+<div class="ojtra"><h4>Cómo se trata <span class="pill">Ampliación</span></h4><ul><li>Leve: <b>lubricar</b> con gotas o pomada y mantener limpio.</li><li>Grave: <b>cirugía</b> para ajustar el párpado.</li></ul><p class="pq">El perro de tus apuntes lo muestra bien: se ve la conjuntiva roja bajo el ojo.</p></div>
+</div>
+</article>
+<div class="hook" style="--c:var(--par);margin-top:16px"><h3>ENtropión, dENtro. ECtropión, EXterior</h3><p>En los dos falla el párpado, no el ojo.</p></div>
+</div></section>
+
+<section class="band band--soft" id="oj-juegos"><div class="wrap">
+<h2>¿Lo has entendido?</h2>
+<h3>¿Qué patología es?</h3>
+<div class="clasif" id="oj-c-pat"></div>
+<h3 style="margin-top:28px">¿Para qué patología es este tratamiento?</h3>
+<p class="mute">Ampliación: no está en tus apuntes.</p>
+<div class="clasif" id="oj-c-tra"></div>
+<p class="mute" style="margin-top:20px">Fuentes de los tratamientos: Merck Veterinary Manual (<a href="https://www.merckvetmanual.com/emergency-medicine-and-critical-care/ophthalmic-emergencies/glaucoma-in-animals">glaucoma</a>, <a href="https://www.merckvetmanual.com/eye-diseases-and-disorders/ophthalmology/the-conjunctiva-in-animals">conjuntiva</a>, <a href="https://www.merckvetmanual.com/dog-owners/eye-disorders-of-dogs/disorders-of-the-eyelids-in-dogs">párpados</a>), VCA (<a href="https://vcahospitals.com/know-your-pet/corneal-ulcers-in-dogs">úlcera corneal</a>), Universidad de Cornell (<a href="https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/health-topics/canine-health-information/keratoconjunctivitis-sicca-kcs-dogs">ojo seco</a>) y Universidad de Saskatchewan (<a href="https://vmc.usask.ca/services/ophthalmology-cataract-surgery.php">catarata</a>).</p>
+</div></section>
+
+<section class="band"><div class="wrap quiz" data-quiz="ojo">
+<h2>Ponte a prueba: ojo</h2>
+</div></section>
+
+</div>
+
+<!-- ============ 13. GLOSARIO ============
      Los términos están en js/temas/glosario.js: de ahí salen la lista,
      las flashcards y el test. -->
 <div class="panel" id="p-glosario" hidden>

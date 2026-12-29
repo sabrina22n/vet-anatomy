@@ -1,0 +1,84 @@
+/* =========================================================
+   12. Ojo
+   Solo lo propio de este tema. Láminas (.uglam), juegos (.ugseq,
+   .clasif), tarjetas (.cc) y .hook están en components.css.
+   ========================================================= */
+
+/* ---------- Colores: los mismos subrayados que en los apuntes ----------
+   Cada patología usa el color de la parte del ojo que falla. */
+#p-ojo {
+  --cor: light-dark(#1671b8, #7cc4f8);  --acu: light-dark(#8a6a00, #f7d54a);
+  --iri: light-dark(#7440c9, #c9b0ff);  --cri: light-dark(#0c7a61, #5fdcb8);
+  --vit: light-dark(#c2410c, #ffa47a);  --ret: light-dark(#b0235a, #ff8fb5);
+  --tap: light-dark(#8f1d6b, #f59bdc);
+  --par: light-dark(#c2189b, #ff8ee6);  --lag: light-dark(#0b7a94, #7ddcf0);
+  --nic: light-dark(#9d2f7a, #f3a6d8);  --gri: light-dark(#5b6876, #b4c0cc);
+  --cnj: light-dark(#b3261e, #ff938b);
+}
+/* sobre fondo oscuro (banda de entrada, ficha .info): siempre la versión clara */
+#p-ojo .ojlt {
+  --cor:#7cc4f8; --acu:#f7d54a; --iri:#c9b0ff; --cri:#5fdcb8; --vit:#ffa47a;
+  --ret:#ff8fb5; --tap:#f59bdc; --par:#ff8ee6; --lag:#7ddcf0; --nic:#f3a6d8; --gri:#b4c0cc;
+}
+
+/* ---------- Banda de entrada: el viaje de la luz ---------- */
+.ojluz { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-radius: 18px; overflow: hidden; border: 2px solid #ffffff2e; }
+.ojluz li { padding: 14px 14px 16px; background: color-mix(in srgb, var(--c) 20%, #0a2440); border-top: 10px solid var(--c); --czb: color-mix(in srgb, var(--c) 55%, transparent); }
+.ojluz h3 { margin: 0 0 4px; color: var(--c); font-size: 18px; }
+.ojluz p { margin: 0; color: #e6edf3; font-size: 15px; line-height: 1.45; }
+@media (max-width: 1000px) { .ojluz { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ojluz { grid-template-columns: 1fr; } .ojluz li { border-top: 0; border-left: 10px solid var(--c); padding: 10px 14px; } }
+
+/* ---------- Láminas ---------- */
+#p-ojo .uglam svg { background: var(--bg); border: 1px solid var(--line); }
+#p-ojo .ugl text { stroke: var(--bg); }
+#p-ojo .uglam svg:has(.ugst.on) .ugst:not(.on) { opacity: .45; }
+
+/* ---------- Tarjetas ---------- */
+.ojcards { margin-top: 20px; }
+.band:not(.band--soft) .ojcards .cc { background: color-mix(in srgb, var(--c) 7%, var(--bg)); }
+.ojcards .cc p { margin: 0 0 6px; font-size: 15px; }
+.ojcards .cc p.vb { font-size: 14px; }
+.ojcards .cc h4 { color: var(--c); }
+.ojhooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin-top: 16px; }
+
+/* ---------- Humor acuoso frente a humor vítreo ---------- */
+.ojvs :is(th, td):nth-child(2) { background: color-mix(in srgb, var(--acu) 12%, var(--bg)); --czb: color-mix(in srgb, var(--acu) 45%, transparent); }
+.ojvs :is(th, td):nth-child(3) { background: color-mix(in srgb, var(--vit) 10%, var(--bg)); --czb: color-mix(in srgb, var(--vit) 45%, transparent); }
+.ojvs th:nth-child(2) { color: var(--acu); }
+.ojvs th:nth-child(3) { color: var(--vit); }
+.ojvs td:first-child, .ojtab td:first-child { font: 700 16px Manrope, sans-serif; }
+@media (max-width: 600px) { :is(.ojvs, .ojtab).stack td:first-child { padding-inline-start: 0; } :is(.ojvs, .ojtab).stack td:first-child::before { display: none; } }
+.ojtab td:first-child { color: var(--c); }
+.ojtab tr { --czb: color-mix(in srgb, var(--c) 45%, transparent); }
+
+/* ---------- Dibujos con botones: día / noche y párpado ---------- */
+.ojint { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; margin: 14px 0 4px; }
+@media (max-width: 800px) { .ojint { grid-template-columns: 1fr; } }
+.ojint svg { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+.ojint svg text { font: 600 14px Inter, sans-serif; fill: var(--ink); }
+.ojint svg [data-v] { display: none; }
+.ojint svg[data-on=dia] [data-v=dia], .ojint svg[data-on=noche] [data-v=noche],
+.ojint svg[data-on=normal] [data-v=normal], .ojint svg[data-on=entro] [data-v=entro], .ojint svg[data-on=ectro] [data-v=ectro] { display: inline; }
+.ojint p { margin: 10px 0 0; }
+.ojint .lid { fill: none; stroke: var(--par); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.ojint .lash { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+
+/* ---------- Patologías ---------- */
+.ojpat { border-top: 6px solid var(--c); border-radius: 16px; background: var(--bg); padding: 18px 20px 20px; margin-top: 20px; --czb: color-mix(in srgb, var(--c) 40%, transparent); }
+.ojpat .hd { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 6px 18px; align-items: center; margin-bottom: 12px; }
+.ojpat .hd svg { width: 100%; height: auto; border-radius: 12px; background: var(--soft); }
+.ojpat h3 { margin: 0 0 4px; color: var(--c); font-size: 23px; }
+.ojpat .cl { margin: 0; font-weight: 600; }
+.ojpat .dos { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px 20px; align-items: start; }
+@media (max-width: 800px) { .ojpat .dos { grid-template-columns: 1fr; } }
+.ojpat dl { margin: 0; display: grid; grid-template-columns: 6.2em 1fr; gap: 8px 12px; font-size: 15.5px; }
+.ojpat dt { font: 700 15px/1.6 Manrope, sans-serif; color: var(--c); }
+.ojpat dd { margin: 0; }
+.ojtra { border: 1.5px dashed var(--c); border-radius: 12px; padding: 12px 16px 14px; }
+.ojtra h4 { margin: 0 0 6px; font: 700 17px Manrope, sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.ojtra h4 .pill { margin: 0; }
+.ojtra ul { margin: 0; padding-left: 1.1em; font-size: 15.5px; }
+.ojtra .pq { margin: 8px 0 0; font-size: 15px; color: var(--mute); }
+.ojurg { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 99px; background: light-dark(#b3261e, #ff938b); color: var(--bg); font: 700 13px Inter, sans-serif; vertical-align: 3px; }
+@media (max-width: 480px) { .ojpat { padding-inline: 14px; } .ojpat .hd { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; } .ojpat h3 { font-size: 19.5px; } .ojpat dl { grid-template-columns: 1fr; gap: 2px; } .ojpat dd { margin-bottom: 6px; } }
